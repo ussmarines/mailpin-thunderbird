@@ -1,11 +1,11 @@
-# Checklist Add-ons for Thunderbird — MailPin 1.7.13
+# Checklist Add-ons for Thunderbird — MailPin 1.7.14
 
-Dernière release GitHub publique : **1.7.13**. Version source 1.7.13 publiée sur GitHub ; **non soumise à ATN** dans cette opération.
+Dernière release GitHub publique : **1.7.13**. Candidate 1.7.14 non publiée et non soumise à ATN.
 
-- [x] Identité publique, format Manifest V3, permissions et runtime métier inchangés.
-- [x] version source 1.7.13 synchronisée, sans nouvelle dépendance runtime.
-- [x] QA Linux/Windows, smoke réel Thunderbird 160.0 et CodeQL PASS sur la PR #94 puis sur le SHA publié (voir `../VALIDATION_REPORT_1.7.13.md`).
-- [x] Release GitHub v1.7.13 publiée avec XPI, source reviewer et SHA256SUMS ; digests GitHub contrôlés et comparés à la candidate locale.
+- [x] Identité publique, Manifest V3, permissions et runtime métier inchangés dans le diff préparé.
+- [x] version source 1.7.14 synchronisée, aucune nouvelle dépendance runtime.
+- [ ] QA Linux/Windows, smoke réel Thunderbird 161.0 et CodeQL sur candidate et cible finale.
+- [ ] Release GitHub v1.7.14 avec XPI, archive source et SHA256SUMS vérifiés.
 - [ ] Soumission et approbation humaine ATN (procédure indépendante, Experiment privilégiée).
 
-La QA automatisée n'est pas une recette complète multi-plateforme/fournisseur ni un remplacement de la revue ATN.
+Voir `../VALIDATION_REPORT_1.7.14.md`. La QA automatisée ne remplace pas une recette complète multi-plateforme/fournisseur.

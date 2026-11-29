@@ -8,8 +8,8 @@
 [![Install from Thunderbird Add-ons](https://img.shields.io/badge/Thunderbird%20Add--ons-Install%20MailPin-0A84FF?logo=thunderbird&logoColor=white)](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/)
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/release-v1.7.13-4F7F75)](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.13)
-![Source](https://img.shields.io/badge/release-v1.7.13-3D536B)
-![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--160.x-3D536B)
+![Source](https://img.shields.io/badge/candidate-v1.7.14-3D536B)
+![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--161.x-3D536B)
 ![Local first](https://img.shields.io/badge/local--first-no%20telemetry-4F7F75)
 ![License](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
 
@@ -60,15 +60,15 @@ MailPin is aimed at people who use Thunderbird as a working inbox and need more 
 
 ## Compatibility
 
-- **Source version:** `1.7.13` — published
+- **Source version:** `1.7.14` — candidate, not yet released
 - **Latest public release:** `1.7.13`
-- **Thunderbird:** `153.0` to `160.*`
+- **Thunderbird:** `153.0` to `161.*` (candidate; runtime verification pending)
 - **Extension format:** MailExtension Manifest V3
 - **Languages:** English and French
 - **Public extension ID:** `ussmarines.mailpin@addons.thunderbird.net`
 - **Repository:** https://github.com/ussmarines/mailpin-thunderbird
 
-MailPin 1.7.13 supports Thunderbird 160.0 after QA, CodeQL and an actual Linux Thunderbird 160.0 runtime smoke on the published Git target. The privileged Experiment, `about:3pane` integration, SQLite and `PinCompatibility` remain unchanged. See [the validation report](VALIDATION_REPORT_1.7.13.md).
+MailPin 1.7.14 is a source candidate for Thunderbird 161.0. The privileged Experiment, `about:3pane` integration, SQLite and `PinCompatibility` are unchanged. Public release 1.7.13 supports Thunderbird 160.0; the 161.0 runtime gate is pending. See [the validation report](VALIDATION_REPORT_1.7.14.md).
 
 ## Privacy & security
 
@@ -76,8 +76,8 @@ MailPin makes **no runtime network calls** and contains no telemetry, advertisin
 
 - [Privacy policy](PRIVACY.md)
 - [Security policy](SECURITY.md)
-- [Security audit — 1.7.13 ](SECURITY_AUDIT_1.7.13.md)
-- [Validation report — 1.7.13 ](VALIDATION_REPORT_1.7.13.md)
+- [Security audit — 1.7.14 ](SECURITY_AUDIT_1.7.14.md)
+- [Validation report — 1.7.14 ](VALIDATION_REPORT_1.7.14.md)
 - [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
 ## Build from source
@@ -88,10 +88,10 @@ Requirements: Python 3.11+, Node.js 20+ and npm 10+.
 npm run ci
 ```
 
-Reproducible outputs from the published source:
+Reproducible outputs from the candidate source (not published):
 
-- `dist/MailPin_v1.7.13.xpi`
-- `dist/MailPin_GitHub_Repository_v1.7.13.zip`
+- `dist/MailPin_v1.7.14.xpi`
+- `dist/MailPin_GitHub_Repository_v1.7.14.zip`
 - `dist/SHA256SUMS.txt`
 
 ## Documentation
@@ -112,4 +112,4 @@ MailPin is maintained by [ussmarines](https://github.com/ussmarines). Contributi
 
 MailPin is distributed under the **MailPin Source-Available License 1.1**. See [LICENSE](LICENSE).
 
-Release 1.7.13 supports Thunderbird 153.0–160.*. Linux Thunderbird 160.0 smoke, QA, CodeQL and the GitHub release workflow passed on the exact published target. macOS and remote providers remain separate validations. See [validation and remaining limits](VALIDATION_REPORT_1.7.13.md).
+Candidate 1.7.14 declares Thunderbird 153.0–161.*; its runtime and release gates are pending. Public release 1.7.13 remains supported through Thunderbird 160.*. See [validation and remaining limits](VALIDATION_REPORT_1.7.14.md).
