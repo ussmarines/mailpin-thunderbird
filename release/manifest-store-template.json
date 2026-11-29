@@ -1,5 +1,5 @@
 {
-  "note": "MailPin 1.7.14 candidate non publiée pour Thunderbird 153.0 à 161.* ; MailPin 1.7.13 publié sur GitHub pour Thunderbird 153.0 à 160.*. QA, smoke réel 161.0, CodeQL et publication en attente. Revue ATN indépendante.",
+  "note": "MailPin 1.7.14 publié sur GitHub pour Thunderbird 153.0 à 161.* ; QA 46266509645, smoke réel Thunderbird 161.0 Linux 46266510385, CodeQL 46266509603 et release 46266639154 PASS sur 9f9f2976c2c2c394aaf37f499983485246fb2083. Digests GitHub comparés aux builds validés ; revue ATN indépendante et non revendiquée.",
   "browser_specific_settings": {
     "gecko": {
       "id": "ussmarines.mailpin@addons.thunderbird.net",

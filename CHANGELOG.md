@@ -1,11 +1,11 @@
 # Journal des modifications
 
-## 1.7.14 — candidate compatibilité Thunderbird 161 (non publiée)
+## 1.7.14 — compatibilité Thunderbird 161 (29 novembre 2026)
 
 - relève la borne supérieure déclarée de `160.*` à `161.*`, minimum `153.0` inchangé ;
 - cible Thunderbird 161.0 officiel (24 novembre 2026) dans le smoke réel existant avec vérification SHA-256 ;
 - conserve le runtime, l’Experiment, l’identité publique, `PinCompatibility`, les permissions, les schémas, SQLite et la politique locale inchangés ;
-- publication conditionnée à la QA Linux/Windows, au smoke réel Thunderbird 161.0, à CodeQL et à la vérification des artefacts sur la cible Git exacte. Preuves en attente.
+- QA Linux/Windows, smoke réel Thunderbird 161.0 et CodeQL PASS sur PR #96 puis sur `9f9f2976c2c2c394aaf37f499983485246fb2083` ; release GitHub `v1.7.14` publiée par le workflow `46266639154`, digests XPI et source identiques aux builds validés.
 
 ## 1.7.13 — compatibilité Thunderbird 160 (12 novembre 2026)
 

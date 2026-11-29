@@ -1,13 +1,13 @@
 # Mémoire opérationnelle — MailPin
 
 > Version source : **1.7.14**
-> Dernière release publique : **1.7.13**
-> Branche candidate : `fix/thunderbird-161-v1.7.14` ; MailPin 1.7.14 non publiée
+> Dernière release publique : **1.7.14**
+> Branche courante : `main` ; MailPin 1.7.14 publiée
 > Extension ID : `ussmarines.mailpin@addons.thunderbird.net`
 
 ## Résumé
 
-Candidate 1.7.14 pour Thunderbird 161.0 (24 novembre 2026). Borne déclarée `161.*`, smoke officiel 161.0 préparé ; QA, smoke réel et CodeQL sur la candidate restent à vérifier. La release publique 1.7.13 et ses preuves sur Thunderbird 160.0 restent historiques.
+MailPin 1.7.14 est publiée le 29 novembre 2026 sur `v1.7.14`, cible `9f9f2976c2c2c394aaf37f499983485246fb2083`. PR #96 `e7f99537420cb370aecb33e23eaed6b3451326d0` : QA `46266379446`, smoke réel Thunderbird 161.0 `46266379481`, CodeQL `46266377960` PASS. Après squash : QA `46266509645`, smoke `46266510385`, CodeQL `46266509603` PASS ; publisher `46266639154` PASS. XPI SHA-256 `4570bfa819330289ecaec08398feda1917059b658c7d3ad40a8f4c49c2b17fe0`. Runtime métier, permissions, identité, `PinCompatibility` et stockage inchangés. Voir `VALIDATION_REPORT_1.7.14.md`.
 
 MailPin 1.7.13 est publiée sur `v1.7.13`, cible `9bc7a0ef2c28fc2547420ea4d1e6172d50e7cf0d`. PR #94 `092a3afa4d9bf495d7110f3ab0e4550114eb3634` : QA `43236791295`, smoke réel Thunderbird 160.0 `43236791204`, CodeQL `43236785838` PASS. Après squash, QA `43237043214`, smoke `43237043458` et CodeQL `43237043274` PASS ; publisher `43237379954` PASS. XPI SHA-256 `58b734de3bb8835f9fd8dc01b61115bbee3d83e8b2ebbc7ada3ec71ae93b90ec`. Le runtime métier, `PinCompatibility`, les permissions et le stockage sont inchangés. Voir `VALIDATION_REPORT_1.7.13.md`.
 
@@ -79,11 +79,11 @@ La compatibilité Thunderbird 157 a été démontrée sur la candidate `565f5657
 
 ## État technique courant
 
-- source : 1.7.14 candidate ; dernière release publique : 1.7.13 ;
-- Thunderbird : 153.0 à 161.* déclaré ; runtime 161.0 non démontré ;
+- source : 1.7.14 publiée ; dernière release publique : 1.7.14 ;
+- Thunderbird : 153.0 à 161.* ; smoke réel 161.0 Linux PASS ;
 - permission WebExtension : `menus` uniquement ; schémas SQLite 5, settings 8, data 7 ;
 - aucun changement métier, migration, permission, dépendance runtime ou réseau ;
-- QA Linux/Windows, smoke réel Thunderbird 161.0 et CodeQL sur SHA exact en attente.
+- QA Linux/Windows, smoke réel Thunderbird 161.0 et CodeQL PASS sur SHA publié ; release et digests vérifiés.
 
 ## Commandes obligatoires
 

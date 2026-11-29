@@ -8,8 +8,8 @@
 **Email Follow-up & Productivity for Thunderbird**
 
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
-![Release](https://img.shields.io/badge/release-v1.7.13-4F7F75)
-![Source](https://img.shields.io/badge/candidate-v1.7.14-3D536B)
+![Release](https://img.shields.io/badge/release-v1.7.14-4F7F75)
+![Source](https://img.shields.io/badge/release-v1.7.14-3D536B)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--161.x-3D536B)
 ![Licence](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
 </div>
@@ -27,29 +27,29 @@ MailPin transforme les e-mails importants en suivi actionnable **sans remplacer 
 
 ## Interface
 
-La candidate **1.7.14** déclare Thunderbird 161.0 ; le smoke réel reste à valider. La release publique **1.7.13** couvre Thunderbird 160. Permissions, schémas, stockage et runtime inchangés.
+La release **1.7.14** prend en charge Thunderbird 161.0 après un smoke automatisé réel sous Linux, QA et CodeQL PASS sur le commit publié. Permissions, schémas, stockage et runtime inchangés.
 
 ## Compatibilité
 
-- **Version source :** `1.7.14` — candidate non publiée
-- **Dernière release publique :** `1.7.13`
-- **Thunderbird :** `153.0` à `161.*` (candidate ; smoke réel en attente)
+- **Version source :** `1.7.14` — publiée
+- **Dernière release publique :** `1.7.14`
+- **Thunderbird :** `153.0` à `161.*`
 - **Format :** MailExtension Manifest V3
 - **Langues :** français et anglais
 - **ID public :** `ussmarines.mailpin@addons.thunderbird.net`
 - **Fiche Add-ons for Thunderbird :** [MailPin](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/) — le cycle de soumission/revue ATN reste distinct de la release GitHub
 
-MailPin utilise une API Experiment privilégiée pour `about:3pane`, SQLite local et certaines fonctions Messages/Tags/Agenda derrière `PinCompatibility`. La validation de Thunderbird 161.0 reste en attente (voir [le rapport](VALIDATION_REPORT_1.7.14.md)).
+MailPin utilise une API Experiment privilégiée pour `about:3pane`, SQLite local et certaines fonctions Messages/Tags/Agenda derrière `PinCompatibility`. QA, CodeQL et smoke réel Thunderbird 161.0 PASS sur la cible publiée (voir [le rapport](VALIDATION_REPORT_1.7.14.md)).
 
 ## Installation
 
 ### Add-ons for Thunderbird
 
-La [fiche MailPin sur Add-ons for Thunderbird](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/) existe. La publication GitHub 1.7.13 est distincte du cycle de revue Add-ons for Thunderbird.
+La [fiche MailPin sur Add-ons for Thunderbird](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/) existe. La publication GitHub 1.7.14 est distincte du cycle de revue Add-ons for Thunderbird.
 
 ### Release GitHub
 
-1. Téléchargez `MailPin_v1.7.13.xpi` depuis la release `v1.7.13`.
+1. Téléchargez `MailPin_v1.7.14.xpi` depuis la release `v1.7.14`.
 2. Thunderbird → **Extensions et thèmes** → engrenage → **Installer un module depuis un fichier**.
 3. Sélectionnez le XPI.
 
@@ -61,7 +61,7 @@ Prérequis : Python 3.11+ et Node.js 20+.
 npm run ci
 ```
 
-Livrables reproductibles de la candidate (non publiée) :
+Livrables reproductibles de la source publiée :
 
 - `dist/MailPin_v1.7.14.xpi`
 - `dist/MailPin_GitHub_Repository_v1.7.14.zip`
