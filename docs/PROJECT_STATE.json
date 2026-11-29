@@ -2,16 +2,16 @@
   "format": "mailperch-project-state",
   "version": 1,
   "project": "MailPin — Email Follow-up & Productivity",
-  "extensionVersion": "1.7.13",
+  "extensionVersion": "1.7.14",
   "baseGitHub": {
     "branch": "main",
-    "commit": "9bc7a0ef2c28fc2547420ea4d1e6172d50e7cf0d",
-    "role": "MailPin 1.7.13 published release/tag target; exact QA/Thunderbird 160 smoke/CodeQL validated before publication"
+    "commit": "44b884ff1b1c10e693d3c1ad699e89840908862e",
+    "role": "Verified baseline for Thunderbird 161.0 compatibility candidate; 1.7.13 remains published"
   },
   "extensionId": "ussmarines.mailpin@addons.thunderbird.net",
   "thunderbird": {
     "min": "153.0",
-    "max": "160.*"
+    "max": "161.*"
   },
   "schemas": {
     "sqlite": 5,
@@ -91,7 +91,7 @@
     "uiDependencyPolicy": "native HTML plus local Organic Workspace CSS tokens; canonical workspace stylesheet; no runtime patch stylesheet, npm runtime dependency, bundler, CDN or remote asset",
     "runtimeTestSupplyChain": "test-only Thunderbird/geckodriver downloads are checksum-verified and are not runtime dependencies"
   },
-  "developmentBranch": "main",
+  "developmentBranch": "fix/thunderbird-161-v1.7.14",
   "testing": {
     "contract": [
       "tests/test_organic_workspace_ui.py",
@@ -100,9 +100,9 @@
     ],
     "runtimeWorkflow": ".github/workflows/thunderbird-smoke.yml",
     "runtimeScript": "tests/thunderbird/real_smoke.py",
-    "browserStatus": "MailPin 1.7.13 published for Thunderbird 153.0–160.*. Automated real Thunderbird 160.0 Linux smoke PASS on exact published target; provider/macOS/cold-start limits remain separate.",
-    "runtimeStatus": "PR #94 head 092a3afa4d9bf495d7110f3ab0e4550114eb3634 QA 43236791295, smoke 43236791204, CodeQL 43236785838 PASS. Main target 9bc7a0ef2c28fc2547420ea4d1e6172d50e7cf0d QA 43237043214, smoke 160 43237043458, CodeQL 43237043274 PASS. Release 43237379954 PASS; GitHub assets match locally validated candidate SHA-256."
+    "browserStatus": "MailPin 1.7.14 candidate declares Thunderbird 153.0–161.*; real Thunderbird 161.0 Linux smoke pending.",
+    "runtimeStatus": "Candidate QA Linux/Windows, real Thunderbird 161.0 smoke and CodeQL pending on exact GitHub SHA. Publication and ATN not claimed."
   },
   "latestPublicVersion": "1.7.13",
-  "releaseStatus": "published"
+  "releaseStatus": "candidate"
 }

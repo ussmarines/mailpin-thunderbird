@@ -234,3 +234,7 @@ La cible finale GitHub `968832d1f2db39a227e16c0f079d3ba06f669359` a passé le sm
 ## Release MailPin 1.7.13 — Thunderbird 160.0
 
 Le smoke cible le binaire officiel Thunderbird 160.0, vérifié par SHA-256, et geckodriver 0.37.1. PR #94 `092a3afa4d9bf495d7110f3ab0e4550114eb3634` : QA `43236791295`, smoke `43236791204`, CodeQL `43236785838` PASS. Le target `9bc7a0ef2c28fc2547420ea4d1e6172d50e7cf0d` : QA `43237043214`, smoke `43237043458`, CodeQL `43237043274` PASS ; Release `43237379954` PASS. Artefact `thunderbird-runtime-smoke` : `result.json.status=passed`, panneau et toggle uniques, pin/unpin sans mutation des flags/compteurs, raccourcis, Dashboard, cleanup et réinstallation. Pas de validation des comptes réels ou de la persistance par cold start complet pour cette maintenance.
+
+## Candidate MailPin 1.7.14 — Thunderbird 161.0
+
+Le smoke PR/main cible désormais le binaire officiel Thunderbird 161.0, téléchargé et vérifié avec SHA-256, et geckodriver 0.37.1 inchangé. Gates : installation, démarrage, panneau/toggle uniques, pin/unpin sans mutation des flags et compteurs, raccourcis, Dashboard, nettoyage et réinstallation. Résultats 161.0 en attente ; le banc ESR volumétrique reste distinct.
