@@ -1,11 +1,11 @@
-# Préparation de publication MailPin 1.7.14
+# Publication MailPin 1.7.14
 
-- **Version source :** 1.7.14 — candidate non publiée
-- **Dernière release publique :** 1.7.13
-- **Tag public actuel :** `v1.7.13` → `9bc7a0ef2c28fc2547420ea4d1e6172d50e7cf0d`
+- **Version source :** 1.7.14 — publiée
+- **Dernière release publique :** 1.7.14
+- **Tag public :** `v1.7.14` → `9f9f2976c2c2c394aaf37f499983485246fb2083`
 - **ID canonique :** `ussmarines.mailpin@addons.thunderbird.net`
-- **Compatibilité candidate :** Thunderbird 153.0 à 161.* (runtime 161.0 en attente)
-- **Compatibilité publiée :** Thunderbird 153.0 à 160.*
-- **Artefact candidat :** `MailPin_v1.7.14.xpi` — non publié
+- **Compatibilité publiée :** Thunderbird 153.0 à 161.*
+- **Artefact publié :** `MailPin_v1.7.14.xpi`
+- **Soumission Add-ons for Thunderbird (ATN) :** distincte, non revendiquée ici.
 
-Gates : QA Linux/Windows, CodeQL, smoke réel Thunderbird 161.0 sur candidate et cible finale, puis workflow Release et vérification des trois assets et SHA-256. Soumission ATN distincte. Voir `VALIDATION_REPORT_1.7.14.md`.
+PR #96 `e7f99537420cb370aecb33e23eaed6b3451326d0` : QA `46266379446`, smoke `46266379481`, CodeQL `46266377960` PASS. Cible `9f9f2976c2c2c394aaf37f499983485246fb2083` : QA `46266509645`, smoke réel Thunderbird 161.0 `46266510385`, CodeQL `46266509603` PASS ; release `46266639154` PASS. GitHub [v1.7.14](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.14) expose les trois assets et leurs digests SHA-256, comparés aux builds validés. Le digest de SHA256SUMS correspond au contenu reconstruit à partir des deux empreintes. Aucun retéléchargement indépendant. Voir `VALIDATION_REPORT_1.7.14.md`.
