@@ -1,5 +1,12 @@
 # Journal des modifications
 
+## 1.7.15 — compatibilité Thunderbird 162 (candidate)
+
+- relève la borne supérieure déclarée de `161.*` à `162.*`, minimum `153.0` inchangé ;
+- cible Thunderbird 162.0 officiel (8 décembre 2026) dans le smoke réel existant avec vérification SHA-256 ;
+- conserve le runtime, l’Experiment, l’identité publique, `PinCompatibility`, les permissions, les schémas, SQLite et la politique locale inchangés ;
+- publication conditionnée à la QA Linux/Windows, au smoke réel Thunderbird 162.0, à CodeQL et à la vérification des artefacts sur le SHA exact.
+
 ## 1.7.14 — compatibilité Thunderbird 161 (29 novembre 2026)
 
 - relève la borne supérieure déclarée de `160.*` à `161.*`, minimum `153.0` inchangé ;

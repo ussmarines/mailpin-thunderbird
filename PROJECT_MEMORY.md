@@ -1,11 +1,13 @@
 # Mémoire opérationnelle — MailPin
 
-> Version source : **1.7.14**
+> Version source : **1.7.15**
 > Dernière release publique : **1.7.14**
-> Branche courante : `main` ; MailPin 1.7.14 publiée
+> Branche candidate : `fix/thunderbird-162-v1.7.15` ; MailPin 1.7.15 non publiée
 > Extension ID : `ussmarines.mailpin@addons.thunderbird.net`
 
 ## Résumé
+
+Candidate 1.7.15 pour Thunderbird 162.0 (8 décembre 2026). Borne déclarée `162.*`, smoke officiel 162.0 préparé ; QA, smoke réel et CodeQL restent à vérifier. Les preuves 161.0 de la release 1.7.14 restent historiques.
 
 MailPin 1.7.14 est publiée le 29 novembre 2026 sur `v1.7.14`, cible `9f9f2976c2c2c394aaf37f499983485246fb2083`. PR #96 `e7f99537420cb370aecb33e23eaed6b3451326d0` : QA `46266379446`, smoke réel Thunderbird 161.0 `46266379481`, CodeQL `46266377960` PASS. Après squash : QA `46266509645`, smoke `46266510385`, CodeQL `46266509603` PASS ; publisher `46266639154` PASS. XPI SHA-256 `4570bfa819330289ecaec08398feda1917059b658c7d3ad40a8f4c49c2b17fe0`. Runtime métier, permissions, identité, `PinCompatibility` et stockage inchangés. Voir `VALIDATION_REPORT_1.7.14.md`.
 
@@ -79,11 +81,11 @@ La compatibilité Thunderbird 157 a été démontrée sur la candidate `565f5657
 
 ## État technique courant
 
-- source : 1.7.14 publiée ; dernière release publique : 1.7.14 ;
-- Thunderbird : 153.0 à 161.* ; smoke réel 161.0 Linux PASS ;
+- source : 1.7.15 candidate ; dernière release publique : 1.7.14 ;
+- Thunderbird : 153.0 à 162.* déclaré ; runtime 162.0 non démontré ;
 - permission WebExtension : `menus` uniquement ; schémas SQLite 5, settings 8, data 7 ;
 - aucun changement métier, migration, permission, dépendance runtime ou réseau ;
-- QA Linux/Windows, smoke réel Thunderbird 161.0 et CodeQL PASS sur SHA publié ; release et digests vérifiés.
+- QA Linux/Windows, smoke réel Thunderbird 162.0 et CodeQL sur SHA exact en attente.
 
 ## Commandes obligatoires
 
@@ -98,7 +100,7 @@ npm run ci
 
 - version source et dernière release publique déclarées sans ambiguïté ;
 - tests et build verts sur le diff applicable ;
-- smoke Thunderbird 161.0 réel frais sur le head versionné et après intégration ;
+- smoke Thunderbird 162.0 réel frais sur le head versionné et après intégration ;
 - cold start avec épingles persistées sans Dashboard validé ;
 - aucune permission, schéma, réseau ou dépendance runtime injustifiée ;
 - documentation active alignée avec les preuves exactes ;
