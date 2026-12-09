@@ -5,8 +5,8 @@
   "extensionVersion": "1.7.15",
   "baseGitHub": {
     "branch": "main",
-    "commit": "0295d7841f4ccd566b46844fae4de1f217f5cd49",
-    "role": "Base GitHub de la candidate MailPin 1.7.15; gates 162.0 en attente"
+    "commit": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
+    "role": "MailPin 1.7.15 published release/tag target; exact QA/Thunderbird 162.0 smoke/CodeQL validated before publication"
   },
   "extensionId": "ussmarines.mailpin@addons.thunderbird.net",
   "thunderbird": {
@@ -91,7 +91,7 @@
     "uiDependencyPolicy": "native HTML plus local Organic Workspace CSS tokens; canonical workspace stylesheet; no runtime patch stylesheet, npm runtime dependency, bundler, CDN or remote asset",
     "runtimeTestSupplyChain": "test-only Thunderbird/geckodriver downloads are checksum-verified and are not runtime dependencies"
   },
-  "developmentBranch": "fix/thunderbird-162-v1.7.15",
+  "developmentBranch": "main",
   "testing": {
     "contract": [
       "tests/test_organic_workspace_ui.py",
@@ -100,9 +100,9 @@
     ],
     "runtimeWorkflow": ".github/workflows/thunderbird-smoke.yml",
     "runtimeScript": "tests/thunderbird/real_smoke.py",
-    "browserStatus": "MailPin 1.7.15 candidate for Thunderbird 153.0–162.*; real Thunderbird 162.0 Linux smoke pending. Public 1.7.14 proof covers 161.0 only.",
-    "runtimeStatus": "QA Linux/Windows, real Thunderbird 162.0 smoke and CodeQL pending on exact candidate and integrated target. Publication pending."
+    "browserStatus": "MailPin 1.7.15 published for Thunderbird 153.0–162.*. Automated real Thunderbird 162.0 Linux smoke PASS on exact published target; remote provider, macOS, interactive Windows and cold-start limits remain separate.",
+    "runtimeStatus": "PR #98 cca02007f022537a0ee31f0fe7d44d47b12d2bb6: QA 48366436938, smoke 48366436727, CodeQL 48366430028 PASS. Main target 7c0b2a4091bde1c8a59a1fa523730768a8ef9acf: QA 48366706657, smoke 48366706475, CodeQL 48366707180 PASS. Release 48366968912 PASS; GitHub asset digests match validated builds."
   },
-  "latestPublicVersion": "1.7.14",
-  "releaseStatus": "candidate"
+  "latestPublicVersion": "1.7.15",
+  "releaseStatus": "published"
 }

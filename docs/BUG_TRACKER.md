@@ -2,7 +2,7 @@
 
 Version source : **1.7.15**
 
-Dernière release publique : **1.7.14**
+Dernière release publique : **1.7.15**
 
 Les détails historiques complets restent dans Git et les audits archivés. Le registre courant conserve les entrées encore actionnables, les dernières corrections et les IDs historiques utilisés comme preuves permanentes par les gardes de régression.
 
@@ -16,7 +16,7 @@ Les détails historiques complets restent dans Git et les audits archivés. Le r
 
 | ID | Introduit | Symptôme | Cause | Fichiers | Test | Statut | Correction | Validation |
 |---|---|---|---|---|---|---|---|---|
-| MP-2026-069 | 1.7.14 | Borne déclarée de la release 1.7.14 inférieure à Thunderbird 162. | `strict_max_version: 161.*`. | Manifeste, smoke, métadonnées | QA + smoke réel Thunderbird 162.0 | À VALIDER | 1.7.15 | Candidate préparée ; gates sur SHA exact en attente. |
+| MP-2026-069 | 1.7.14 | Borne déclarée de la release 1.7.14 inférieure à Thunderbird 162. | `strict_max_version: 161.*`. | Manifeste, smoke, métadonnées | QA + smoke réel Thunderbird 162.0 | CORRIGÉ | 1.7.15 | QA, smoke réel 162.0 Linux et CodeQL PASS sur la PR et la cible publiée ; voir VALIDATION_REPORT_1.7.15.md. |
 | MP-2026-068 | 1.7.13 | Borne déclarée de la release 1.7.13 inférieure à Thunderbird 161. | `strict_max_version: 160.*`. | Manifeste, smoke, métadonnées | QA + smoke réel Thunderbird 161.0 | CORRIGÉ | 1.7.14 | PR #96 QA 46266379446, smoke 46266379481, CodeQL 46266377960 PASS ; cible `9f9f2976c2c2c394aaf37f499983485246fb2083` QA 46266509645, smoke 46266510385, CodeQL 46266509603 PASS ; release 46266639154 PASS. |
 | MP-2026-067 | 1.7.12 | Thunderbird 160 refuse 1.7.12 à cause de `strict_max_version: 159.*`. | Borne du manifeste obsolète. | Manifeste, smoke, métadonnées | QA + smoke réel Thunderbird 160.0 | CORRIGÉ | 1.7.13 | PR #94 : QA `43236791295`, smoke `43236791204`, CodeQL `43236785838` PASS ; target `9bc7a0ef2c28fc2547420ea4d1e6172d50e7cf0d` QA `43237043214`, smoke `43237043458`, CodeQL `43237043274` PASS ; release `43237379954` PASS. |
 | MP-2026-066 | 1.7.11 | Thunderbird 159 refuse la release publique 1.7.11 avant démarrage. | Le manifeste est borné à 158.*. | `extension/manifest.json`, smoke et métadonnées | QA, smoke réel Thunderbird 159.0 et vérification release | CORRIGÉ | 1.7.12 | PR #90 QA 40755535256, smoke 40755535312, CodeQL 40755524358 PASS ; target `968832d1f2db39a227e16c0f079d3ba06f669359` QA 40755717992, smoke 159 40755718258, CodeQL 40755717952 PASS ; release 40755984476 PASS. Voir VALIDATION_REPORT_1.7.12.md. |

@@ -1,9 +1,10 @@
-# Passage de relais — MailPin 1.7.15 candidate
+# Passage de relais — MailPin 1.7.15 publiée
 
-- branche : `fix/thunderbird-162-v1.7.15` ; version source : **1.7.15** ; dernière release publique : **1.7.14** ;
-- base Git `0295d7841f4ccd566b46844fae4de1f217f5cd49` ; tag public `v1.7.14` inchangé ;
-- Thunderbird 162.0 (8 décembre 2026), manifeste `153.0` à `162.*`, smoke officiel SHA-256 vérifié à exécuter ;
-- runtime métier, identité, permissions, stockage et schémas inchangés ;
-- QA Linux/Windows, CodeQL et smoke 162.0 sur candidate et cible intégrée : en attente ; publication et vérification des assets seulement après PASS.
+- branche : `main` ; version source : **1.7.15** ; dernière release publique : **1.7.15** ;
+- tag/release : `v1.7.15` → `7c0b2a4091bde1c8a59a1fa523730768a8ef9acf` ; Thunderbird `153.0` à `162.*` ;
+- PR #98 `cca02007f022537a0ee31f0fe7d44d47b12d2bb6` : QA `48366436938`, smoke `48366436727`, CodeQL `48366430028` PASS. Cible `7c0b2a4091bde1c8a59a1fa523730768a8ef9acf` : QA `48366706657`, smoke réel Thunderbird 162.0 `48366706475`, CodeQL `48366707180` PASS ; release `48366968912` PASS.
+- XPI public `MailPin_v1.7.15.xpi` SHA-256 `d5a170b4049dd8c889a74e8abd23a83dacd0003134a8a8a74348ea4c21159837` ; archive source et checksums publics ; digests identiques aux builds QA, smoke et publisher ;
+- aucun changement du runtime, de l'identité, des permissions ni du stockage ;
+- limites : aucun téléchargement indépendant des assets, ni recette IMAP/Gmail/CalDAV/macOS, ni runtime Windows interactif ou cold start complet sur 162. ATN indépendante.
 
-Preuves précédentes : `../VALIDATION_REPORT_1.7.14.md`, `AI_VALIDATION_STATE.json` ; aucune preuve 161.0 ne démontre la compatibilité 162.0. Voir `../VALIDATION_REPORT_1.7.15.md`.
+Preuves : `../VALIDATION_REPORT_1.7.15.md`, `AI_VALIDATION_STATE.json`. Toute future correction part de l'état Git actuel. Les mises à jour documentaires post-release ne modifient pas le tag ou les assets figés.
