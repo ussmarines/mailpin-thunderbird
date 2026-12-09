@@ -7,8 +7,8 @@
 
 [![Install from Thunderbird Add-ons](https://img.shields.io/badge/Thunderbird%20Add--ons-Install%20MailPin-0A84FF?logo=thunderbird&logoColor=white)](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/)
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-v1.7.14-4F7F75)](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.14)
-![Source](https://img.shields.io/badge/candidate-v1.7.15-3D536B)
+[![Release](https://img.shields.io/badge/release-v1.7.15-4F7F75)](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.15)
+![Source](https://img.shields.io/badge/release-v1.7.15-3D536B)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--162.x-3D536B)
 ![Local first](https://img.shields.io/badge/local--first-no%20telemetry-4F7F75)
 ![License](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
@@ -26,9 +26,9 @@ The easiest installation path is the official **Add-ons for Thunderbird** listin
 
 **[Install MailPin from Add-ons for Thunderbird](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/)**
 
-You can also install the GitHub release `v1.7.14` manually:
+You can also install the GitHub release `v1.7.15` manually:
 
-1. Download `MailPin_v1.7.14.xpi` from the [GitHub release](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.14).
+1. Download `MailPin_v1.7.15.xpi` from the [GitHub release](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.15).
 2. Open Thunderbird → **Add-ons and Themes**.
 3. Open the gear menu → **Install Add-on From File**.
 4. Select the XPI.
@@ -60,15 +60,15 @@ MailPin is aimed at people who use Thunderbird as a working inbox and need more 
 
 ## Compatibility
 
-- **Source version:** `1.7.15` — candidate, not yet released
-- **Latest public release:** `1.7.14`
-- **Thunderbird:** `153.0` to `162.*` (candidate; runtime verification pending)
+- **Source version:** `1.7.15` — published
+- **Latest public release:** `1.7.15`
+- **Thunderbird:** `153.0` to `162.*`
 - **Extension format:** MailExtension Manifest V3
 - **Languages:** English and French
 - **Public extension ID:** `ussmarines.mailpin@addons.thunderbird.net`
 - **Repository:** https://github.com/ussmarines/mailpin-thunderbird
 
-MailPin 1.7.15 is a candidate for Thunderbird 162.0. The privileged Experiment, `about:3pane` integration, SQLite and `PinCompatibility` are unchanged. Public release 1.7.14 supports Thunderbird 161.0; the 162.0 runtime gate is pending. See [the validation report](VALIDATION_REPORT_1.7.15.md).
+MailPin 1.7.15 supports Thunderbird 162.0 after QA, CodeQL and real Linux Thunderbird 162.0 runtime smoke on the exact published target. The privileged Experiment, `about:3pane` integration, SQLite and `PinCompatibility` are unchanged. See [the validation report](VALIDATION_REPORT_1.7.15.md).
 
 ## Privacy & security
 
@@ -88,7 +88,7 @@ Requirements: Python 3.11+, Node.js 20+ and npm 10+.
 npm run ci
 ```
 
-Reproducible outputs from the candidate source (not published):
+Reproducible outputs from the published source:
 
 - `dist/MailPin_v1.7.15.xpi`
 - `dist/MailPin_GitHub_Repository_v1.7.15.zip`
@@ -112,4 +112,4 @@ MailPin is maintained by [ussmarines](https://github.com/ussmarines). Contributi
 
 MailPin is distributed under the **MailPin Source-Available License 1.1**. See [LICENSE](LICENSE).
 
-Candidate 1.7.15 declares Thunderbird 153.0–162.*; its runtime and release gates are pending. Public release 1.7.14 remains supported through Thunderbird 161.*. See [validation and remaining limits](VALIDATION_REPORT_1.7.15.md).
+Release 1.7.15 supports Thunderbird 153.0–162.*. Real Linux Thunderbird 162.0 smoke, QA, CodeQL and release workflow passed on the exact published target. Remote providers, macOS and interactive Windows runtime remain separate validations. See [validation and remaining limits](VALIDATION_REPORT_1.7.15.md).

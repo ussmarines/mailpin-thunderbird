@@ -1,10 +1,10 @@
 # Plan de test manuel MailPin — 1.7.15
 
-Utiliser de préférence un profil Thunderbird jetable pour les scénarios destructifs. Le présent plan complète les validations automatisées de la source 1.7.15 ; la dernière release publique est 1.7.14. Aucun contrôle non exécuté ne doit être présenté comme PASS.
+Utiliser de préférence un profil Thunderbird jetable pour les scénarios destructifs. Le présent plan complète les validations automatisées de la source 1.7.15 ; la dernière release publique est 1.7.15. Aucun contrôle non exécuté ne doit être présenté comme PASS.
 
-## Candidate 1.7.15 — Thunderbird 162.0
+## Release 1.7.15 — Thunderbird 162.0
 
-Sur un profil jetable : vérifier installation, panneau unique, background MV3, Quick Filter, épinglage/désépinglage sans mutation des flags/compteurs, Dashboard, nettoyage et réinstallation. Smoke 162.0 en attente ; persistance cold start, Options, fournisseurs distants et recette interactive restent distincts.
+Sur un profil jetable : vérifier installation, panneau unique, background MV3, Quick Filter, épinglage/désépinglage sans mutation des flags/compteurs, Dashboard, nettoyage et réinstallation. Smoke Linux 162.0 PASS sur la cible publiée (run `48366706475`) ; persistance cold start, Options, fournisseurs distants et recette interactive restent distincts.
 
 ## Release 1.7.14 — Thunderbird 161.0
 

@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-11-29T13:17:40Z",
+  "recorded_at": "2026-12-09T17:53:09Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
-    "commit_sha": "9f9f2976c2c2c394aaf37f499983485246fb2083",
+    "commit_sha": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
     "working_tree_patch_id": "",
     "untracked_candidate_files": []
   },
@@ -33,17 +33,17 @@
   },
   "repository_checks": [
     {
-      "id": "github-candidate-1-7-14",
+      "id": "github-candidate-1-7-15",
       "result": "success",
-      "validated_commit": "e7f99537420cb370aecb33e23eaed6b3451326d0",
+      "validated_commit": "cca02007f022537a0ee31f0fe7d44d47b12d2bb6",
       "working_tree_patch_id": "",
-      "validated_at": "2026-11-29T13:17:40Z",
-      "command": "GitHub QA 46266379446, real Thunderbird 161.0 smoke 46266379481, CodeQL 46266377960",
+      "validated_at": "2026-12-09T17:53:09Z",
+      "command": "GitHub QA 48366436938, real Thunderbird 162.0 smoke 48366436727, CodeQL 48366430028",
       "environment": {
         "ci": "GitHub Actions",
         "linux": "ubuntu-24.04",
         "windows": "windows-latest",
-        "thunderbird": "161.0"
+        "thunderbird": "162.0"
       },
       "invalidates_on": [
         "extension/**",
@@ -57,23 +57,23 @@
       ],
       "evidence": {
         "kind": "github-exact-target-gates",
-        "qa_run": 46266379446,
-        "thunderbird_smoke_run": 46266379481,
-        "codeql_run": 46266377960
+        "qa_run": 48366436938,
+        "thunderbird_smoke_run": 48366436727,
+        "codeql_run": 48366430028
       }
     },
     {
-      "id": "github-release-target-1-7-14",
+      "id": "github-release-target-1-7-15",
       "result": "success",
-      "validated_commit": "9f9f2976c2c2c394aaf37f499983485246fb2083",
+      "validated_commit": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
       "working_tree_patch_id": "",
-      "validated_at": "2026-11-29T13:17:40Z",
-      "command": "GitHub QA 46266509645, real Thunderbird 161.0 smoke 46266510385, CodeQL 46266509603",
+      "validated_at": "2026-12-09T17:53:09Z",
+      "command": "GitHub QA 48366706657, real Thunderbird 162.0 smoke 48366706475, CodeQL 48366707180",
       "environment": {
         "ci": "GitHub Actions",
         "linux": "ubuntu-24.04",
         "windows": "windows-latest",
-        "thunderbird": "161.0"
+        "thunderbird": "162.0"
       },
       "invalidates_on": [
         "extension/**",
@@ -84,18 +84,18 @@
       ],
       "evidence": {
         "kind": "github-exact-target-gates",
-        "qa_run": 46266509645,
-        "thunderbird_smoke_run": 46266510385,
-        "codeql_run": 46266509603
+        "qa_run": 48366706657,
+        "thunderbird_smoke_run": 48366706475,
+        "codeql_run": 48366707180
       }
     },
     {
-      "id": "github-publication-1-7-14",
+      "id": "github-publication-1-7-15",
       "result": "success",
-      "validated_commit": "9f9f2976c2c2c394aaf37f499983485246fb2083",
+      "validated_commit": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
       "working_tree_patch_id": "",
-      "validated_at": "2026-11-29T13:17:40Z",
-      "command": "Release workflow 46266639154 PASS; GitHub release API v1.7.14 three assets, digests match CI and smoke builds; tag exact",
+      "validated_at": "2026-12-09T17:53:09Z",
+      "command": "Release workflow 48366968912 PASS; GitHub release API v1.7.15 three assets, digests match CI and smoke builds; tag exact",
       "environment": {
         "ci": "GitHub Actions",
         "release_os": "ubuntu-24.04"
@@ -108,12 +108,12 @@
       ],
       "evidence": {
         "kind": "immutable-github-release-metadata",
-        "release_tag": "v1.7.14",
-        "release_target": "9f9f2976c2c2c394aaf37f499983485246fb2083",
-        "release_run": 46266639154,
-        "xpi_sha256": "4570bfa819330289ecaec08398feda1917059b658c7d3ad40a8f4c49c2b17fe0",
-        "source_sha256": "52813b8406a0b2775aa186071666795532f4b03e2f1f051cf56fd3035ef74b65",
-        "sums_sha256": "06ea6ee4beec66b14bc3efc85f0a3ef5c8348944bf888c7135f696b442c35ad6",
+        "release_tag": "v1.7.15",
+        "release_target": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
+        "release_run": 48366968912,
+        "xpi_sha256": "d5a170b4049dd8c889a74e8abd23a83dacd0003134a8a8a74348ea4c21159837",
+        "source_sha256": "19c41dd93f088c1aa04500488004b19906e16989e6702ee8300210962d912492",
+        "sums_sha256": "f43937b13311797ff045f212769ceb0ee86b27b70c78b3dc4910b39d8459b016",
         "asset_metadata": "GitHub digests match SHA-256 printed in candidate, target QA and target smoke builds; expected SHA256SUMS contents hashed independently; no independent asset download",
         "scope": "immutable release tag target; subsequent documentation merge does not change assets"
       }
