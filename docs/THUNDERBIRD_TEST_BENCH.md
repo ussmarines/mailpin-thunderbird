@@ -238,3 +238,7 @@ Le smoke cible le binaire officiel Thunderbird 160.0, vérifié par SHA-256, et 
 ## Release MailPin 1.7.14 — Thunderbird 161.0
 
 Le smoke PR/main cible désormais le binaire officiel Thunderbird 161.0, téléchargé et vérifié avec SHA-256, et geckodriver 0.37.1 inchangé. Gates : installation, démarrage, panneau/toggle uniques, pin/unpin sans mutation des flags et compteurs, raccourcis, Dashboard, nettoyage et réinstallation. Résultats PASS sur PR #96 (run `46266379481`) et cible publiée `9f9f2976c2c2c394aaf37f499983485246fb2083` (run `46266510385`). Les logs prouvent checksum officiel Thunderbird/geckodriver OK, panneau et toggle uniques, pin/unpin sans mutation native, Dashboard unique, nettoyage et réinstallation. Le banc ESR volumétrique reste distinct.
+
+## Candidate MailPin 1.7.15 — Thunderbird 162.0
+
+Le smoke PR/main cible désormais Thunderbird 162.0 officiel avec vérification SHA-256, geckodriver 0.37.1 inchangé. Gates : installation, démarrage, panneau/toggle uniques, pin/unpin sans mutation des flags et compteurs, raccourcis, Dashboard, nettoyage et réinstallation. Exécution et preuves en attente ; banc ESR volumétrique inchangé.
