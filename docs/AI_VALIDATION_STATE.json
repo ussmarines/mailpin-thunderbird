@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-15T17:34:09Z",
+  "recorded_at": "2026-12-15T17:51:44Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -162,6 +162,45 @@
         "tests/test_security_guard.py",
         "tests/test_security_hardening_3_2_4.py",
         "tools/security/install-security-tools.ps1"
+      ]
+    },
+    {
+      "id": "graphify-project-skill",
+      "result": "success",
+      "validated_commit": "0d175e678d3b647049f3da17f53d3d00c847d07d",
+      "working_tree_patch_id": "0f2d938401c81d09d6e7d197e03387dea2736dde",
+      "validated_at": "2026-12-15T17:51:44Z",
+      "command": "Graphify version check; code-only graphify update, query and path on a temporary corpus; incremental graphify update and path; local policy, references and ignore checks; security guard; check_repo.py and test_cross_platform_ci.py on a tracked-file snapshot",
+      "environment": {
+        "os": "Windows",
+        "python": "3.14.6",
+        "graphify": "0.9.114"
+      },
+      "invalidates_on": [
+        ".agents/skills/graphify/**",
+        ".gitignore",
+        "AGENTS.md",
+        "MAILPERCH_AI_RULES.md",
+        ".github/scripts/security_guard.py",
+        "scripts/check_repo.py",
+        "tests/test_cross_platform_ci.py"
+      ],
+      "evidence": {
+        "kind": "local-graphify-code-only-smoke",
+        "runtime": "AST graph and report created; query and path matched source locations; graph bytes unchanged after querying; incremental update re-extracted one of two files.",
+        "scope": "Synthetic Python corpus only. No semantic backend, hook, watcher, strict mode or Thunderbird runtime exercised.",
+        "repository_check": "Passed on the tracked-file snapshot. In the working tree, check_repo.py reports CRLF in the excluded untracked local tools inventory."
+      },
+      "patch_scope": [
+        ".agents/skills/graphify/.graphify_version",
+        ".agents/skills/graphify/SKILL.md",
+        ".agents/skills/graphify/references/add-watch.md",
+        ".agents/skills/graphify/references/exports.md",
+        ".agents/skills/graphify/references/extraction-spec.md",
+        ".agents/skills/graphify/references/github-and-merge.md",
+        ".agents/skills/graphify/references/hooks.md",
+        ".agents/skills/graphify/references/query.md",
+        ".agents/skills/graphify/references/update.md"
       ]
     }
   ]
