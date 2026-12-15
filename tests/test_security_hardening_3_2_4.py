@@ -240,7 +240,7 @@ for workflow in (CI_WORKFLOW, RELEASE_WORKFLOW):
     assert "tinycss2" not in workflow
     assert "persist-credentials: false" in workflow
     assert "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" in workflow
-    assert "actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1" in workflow
+    assert "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce" in workflow
     assert "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0" in workflow
 assert "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9" in CI_WORKFLOW
 assert "gh release create" in RELEASE_WORKFLOW

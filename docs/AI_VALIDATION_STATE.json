@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-09T17:53:09Z",
+  "recorded_at": "2026-12-15T17:34:09Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -94,11 +94,12 @@
       "result": "success",
       "validated_commit": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
       "working_tree_patch_id": "",
-      "validated_at": "2026-12-09T17:53:09Z",
-      "command": "Release workflow 48366968912 PASS; GitHub release API v1.7.15 three assets, digests match CI and smoke builds; tag exact",
+      "validated_at": "2026-12-15T17:34:09Z",
+      "command": "Release workflow 48366968912 PASS recorded for the published target; gh release download v1.7.15 and SHA-256 verification against the release API and SHA256SUMS.txt",
       "environment": {
         "ci": "GitHub Actions",
-        "release_os": "ubuntu-24.04"
+        "release_os": "ubuntu-24.04",
+        "verification_os": "Windows"
       },
       "invalidates_on": [
         "extension/**",
@@ -107,17 +108,61 @@
         ".github/workflows/release.yml"
       ],
       "evidence": {
-        "kind": "immutable-github-release-metadata",
+        "kind": "github-release-download-verification",
         "release_tag": "v1.7.15",
         "release_target": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
         "release_run": 48366968912,
         "xpi_sha256": "d5a170b4049dd8c889a74e8abd23a83dacd0003134a8a8a74348ea4c21159837",
         "source_sha256": "19c41dd93f088c1aa04500488004b19906e16989e6702ee8300210962d912492",
         "sums_sha256": "f43937b13311797ff045f212769ceb0ee86b27b70c78b3dc4910b39d8459b016",
-        "asset_metadata": "GitHub digests match SHA-256 printed in candidate, target QA and target smoke builds; expected SHA256SUMS contents hashed independently; no independent asset download",
-        "scope": "immutable release tag target; subsequent documentation merge does not change assets"
+        "asset_metadata": "All three downloaded assets match GitHub digests; XPI and source archive also match the downloaded SHA256SUMS.txt.",
+        "scope": "Published target and assets verified on 2026-12-15. GitHub reported isImmutable=false."
       }
     }
   ],
-  "targeted_checks": []
+  "targeted_checks": [
+    {
+      "id": "local-dependency-maintenance",
+      "result": "success",
+      "validated_commit": "462a784a8691a79f7695d587cb7816a45c467c78",
+      "working_tree_patch_id": "96f62703add05e631278695da30bbed6987474d0",
+      "validated_at": "2026-12-15T17:34:09Z",
+      "command": "Targeted CI/security guards; npm run ci; install-security-tools.ps1 in isolated LOCALAPPDATA; Opengrep project scan, Trivy filesystem scan and zizmor --offline; Linux asset SHA-256 verification and published XPI payload comparison",
+      "environment": {
+        "os": "Windows",
+        "node": "26.8.1",
+        "npm": "11.19.0",
+        "python": "3.14.6",
+        "opengrep": "2.1.0",
+        "trivy": "0.77.0",
+        "zizmor": "1.33.1"
+      },
+      "invalidates_on": [
+        "extension/**",
+        "package.json",
+        "scripts/**",
+        "tests/**",
+        ".github/**",
+        ".security/**",
+        "tools/security/**"
+      ],
+      "evidence": {
+        "kind": "local-dependency-validation",
+        "xpi_comparison": "All 51 XPI entries match the published 1.7.15 payload.",
+        "scanner_scope": "Opengrep reported no findings or errors; zizmor offline exited 0; Trivy exited 0 with no detected language or configuration targets.",
+        "limits": "Linux binaries were downloaded and verified on Windows. The updated GitHub workflows and the Thunderbird runtime were not executed for this patch."
+      },
+      "patch_scope": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/security-audit.yml",
+        ".github/workflows/thunderbird-functional-bench.yml",
+        ".github/workflows/thunderbird-smoke.yml",
+        "tests/test_cross_platform_ci.py",
+        "tests/test_security_guard.py",
+        "tests/test_security_hardening_3_2_4.py",
+        "tools/security/install-security-tools.ps1"
+      ]
+    }
+  ]
 }
