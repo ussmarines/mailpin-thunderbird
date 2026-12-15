@@ -1,5 +1,7 @@
 # graphify reference: GitHub clone and cross-repo merge
 
+> Référence amont. Pour MailPin, limiter les opérations au corpus local autorisé. Le clonage et la publication décrits ici ne font pas partie du flux Graphify du dépôt.
+
 Load this when the user passed one or more `https://github.com/...` URLs, or named several local subfolders to merge into one graph.
 
 ### Step 0 - Clone GitHub repo(s) (only if a GitHub URL was given)
