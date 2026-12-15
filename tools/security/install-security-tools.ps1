@@ -42,9 +42,9 @@ function Expand-CleanArchive([string]$Archive, [string]$Destination) {
 
 Write-Host 'Installation locale et vérifiée des outils de sécurité...' -ForegroundColor Cyan
 
-$OpenGrepVersion = '1.22.0'
-$OpenGrepArchive = Join-Path $DownloadRoot 'opengrep-core_windows_x86.zip'
-Get-VerifiedFile -Uri "https://github.com/opengrep/opengrep/releases/download/v$OpenGrepVersion/opengrep-core_windows_x86.zip" -Destination $OpenGrepArchive -Sha256 '53d87310653faf591d410389e04335ca3a2558fe72c3f5a949cd9a71628329e7'
+$OpenGrepVersion = '2.1.0'
+$OpenGrepArchive = Join-Path $DownloadRoot "opengrep-${OpenGrepVersion}_windows_x86.zip"
+Get-VerifiedFile -Uri "https://github.com/opengrep/opengrep/releases/download/v$OpenGrepVersion/opengrep_windows_x86.zip" -Destination $OpenGrepArchive -Sha256 'de250811f7209619e4fdafff55e5f13cb24a70c9cb0ea86435c2c92393ea04ab'
 $OpenGrepRoot = Join-Path $ToolRoot "opengrep-$OpenGrepVersion"
 Expand-CleanArchive -Archive $OpenGrepArchive -Destination $OpenGrepRoot
 $OpenGrepExe = Get-ChildItem -Path $OpenGrepRoot -Recurse -File -Filter 'opengrep.exe' | Select-Object -First 1
@@ -53,9 +53,9 @@ if (-not $OpenGrepExe) {
 }
 if (-not $OpenGrepExe) { throw 'Exécutable Opengrep introuvable.' }
 
-$TrivyVersion = '0.70.0'
+$TrivyVersion = '0.77.0'
 $TrivyChecksumFile = Join-Path $DownloadRoot "trivy_${TrivyVersion}_checksums.txt"
-Get-VerifiedFile -Uri "https://github.com/aquasecurity/trivy/releases/download/v$TrivyVersion/trivy_${TrivyVersion}_checksums.txt" -Destination $TrivyChecksumFile -Sha256 'c45281240bb9211ea9e830fc0bf5cf8acf7c0ca830feb64ac8a0aa932c5c92d9'
+Get-VerifiedFile -Uri "https://github.com/aquasecurity/trivy/releases/download/v$TrivyVersion/trivy_${TrivyVersion}_checksums.txt" -Destination $TrivyChecksumFile -Sha256 '8bae635124385ea8e63dfbf5308ea30df8de6326a01be38368360b67de65977a'
 $TrivyLine = Get-Content $TrivyChecksumFile | Where-Object { $_ -match '(?i)windows-64bit\.zip$' } | Select-Object -First 1
 if (-not $TrivyLine) { throw 'Archive Windows x64 de Trivy introuvable.' }
 $TrivyParts = $TrivyLine -split '\s+', 2
@@ -85,12 +85,12 @@ $GitleaksExe = Get-ChildItem -Path $GitleaksRoot -Recurse -File -Filter 'gitleak
 if (-not $GitleaksExe) { throw 'Exécutable Gitleaks introuvable.' }
 
 if ($env:PROCESSOR_ARCHITECTURE -ne 'AMD64') {
-    throw 'L’installation vérifiée de zizmor est actuellement prévue pour Windows x64 (AMD64).'
+    throw "L’installation vérifiée de zizmor est actuellement prévue pour Windows x64 (AMD64)."
 }
 if (-not (Get-Command py -ErrorAction SilentlyContinue)) {
     throw 'Le lanceur Python officiel « py » est requis.'
 }
-$ZizmorVersion = '1.26.1'
+$ZizmorVersion = '1.33.1'
 $ZizmorRoot = Join-Path $ToolRoot "zizmor-$ZizmorVersion"
 $ZizmorWheelDir = Join-Path $DownloadRoot 'zizmor-wheel'
 if ($Force) { Remove-ToolDirectory -Path $ZizmorRoot }
@@ -102,9 +102,9 @@ New-Item -ItemType Directory -Force -Path $ZizmorWheelDir | Out-Null
 Get-ChildItem -LiteralPath $ZizmorWheelDir -File -Filter '*.whl' -ErrorAction SilentlyContinue | Remove-Item -Force
 & (Join-Path $ZizmorRoot 'Scripts\python.exe') -m pip download --disable-pip-version-check --no-deps --only-binary=:all: --dest $ZizmorWheelDir "zizmor==$ZizmorVersion"
 if ($LASTEXITCODE -ne 0) { throw 'Téléchargement de zizmor impossible.' }
-$ZizmorWheel = Get-ChildItem -Path $ZizmorWheelDir -File -Filter 'zizmor-1.26.1-py3-none-win_amd64.whl' | Select-Object -First 1
+$ZizmorWheel = Get-ChildItem -Path $ZizmorWheelDir -File -Filter "zizmor-${ZizmorVersion}-py3-none-win_amd64.whl" | Select-Object -First 1
 if (-not $ZizmorWheel) { throw 'Roue Windows x64 de zizmor introuvable.' }
-Assert-Hash -Path $ZizmorWheel.FullName -Expected '0a05acf6068609fb6df3b137276cf18a686226a1e0e207941cb34a85929f16cf'
+Assert-Hash -Path $ZizmorWheel.FullName -Expected '1ebbb1111f5d98e6d0a3643afed1d808f880c7b7cbe671b0d08f37a26f0b7b0b'
 & (Join-Path $ZizmorRoot 'Scripts\python.exe') -m pip install --disable-pip-version-check --no-index --force-reinstall $ZizmorWheel.FullName
 if ($LASTEXITCODE -ne 0) { throw 'Installation de zizmor impossible.' }
 

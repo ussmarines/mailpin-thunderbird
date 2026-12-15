@@ -83,7 +83,7 @@ assert GUARD.content_categories(GUARD.PRIVATE_KEY_MARKERS[0]) == [
 
 security_workflow = (ROOT / ".github/workflows/security-audit.yml").read_text(encoding="utf-8")
 installer = (ROOT / "tools/security/install-security-tools.ps1").read_text(encoding="utf-8")
-assert "8556289a64e7aaf2400cd516f61a471aa91c5902cc56ad96a82fd12f90c2ef73" in security_workflow
+assert "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43" in security_workflow
 assert "zizmor/releases/download/v${version}" in security_workflow
 assert "sha256sum -c --strict" in security_workflow
 assert '"$RUNNER_TEMP/zizmor" --offline --format json' in security_workflow

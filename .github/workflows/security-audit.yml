@@ -49,13 +49,13 @@ jobs:
           [[ "$PROFILE" == full ]] && args+=(--history)
           python3 .github/scripts/security_guard.py "${args[@]}"
 
-      - name: Install verified Opengrep 1.22.0
+      - name: Install verified Opengrep 2.1.0
         shell: bash
         run: |
           curl -fsSL \
-            "https://github.com/opengrep/opengrep/releases/download/v1.22.0/opengrep_manylinux_x86" \
+            "https://github.com/opengrep/opengrep/releases/download/v2.1.0/opengrep_linux_x86" \
             -o "$RUNNER_TEMP/opengrep"
-          echo "45bcd58440e397ed52c50e953ccf5948909ea77087c9186fc7d277216f62e319  $RUNNER_TEMP/opengrep" \
+          echo "d6a68a84c01a3d8ee933f60847decf1b4d0fd7791a26833b32b95922baf28974  $RUNNER_TEMP/opengrep" \
             | sha256sum -c --strict
           chmod 0755 "$RUNNER_TEMP/opengrep"
 
@@ -74,13 +74,13 @@ jobs:
             --exclude coverage \
             .
 
-      - name: Install verified Trivy 0.70.0
+      - name: Install verified Trivy 0.77.0
         shell: bash
         run: |
           set -euo pipefail
-          base="https://github.com/aquasecurity/trivy/releases/download/v0.70.0"
-          curl -fsSL "$base/trivy_0.70.0_checksums.txt" -o checksums.txt
-          echo "c45281240bb9211ea9e830fc0bf5cf8acf7c0ca830feb64ac8a0aa932c5c92d9  checksums.txt" \
+          base="https://github.com/aquasecurity/trivy/releases/download/v0.77.0"
+          curl -fsSL "$base/trivy_0.77.0_checksums.txt" -o checksums.txt
+          echo "8bae635124385ea8e63dfbf5308ea30df8de6326a01be38368360b67de65977a  checksums.txt" \
             | sha256sum -c --strict
           asset="$(awk '$2 ~ /Linux-64bit\.tar\.gz$/ {print $2; exit}' checksums.txt)"
           test -n "$asset"
@@ -125,15 +125,15 @@ jobs:
         continue-on-error: true
         run: composer audit --locked --format=json > .security-reports/composer-audit.json
 
-      - name: Install verified zizmor 1.26.1
+      - name: Install verified zizmor 1.33.1
         shell: bash
         run: |
           set -euo pipefail
-          version="1.26.1"
+          version="1.33.1"
           archive="zizmor-x86_64-unknown-linux-gnu.tar.gz"
           base="https://github.com/zizmorcore/zizmor/releases/download/v${version}"
           curl -fsSL "$base/$archive" -o "$archive"
-          echo "8556289a64e7aaf2400cd516f61a471aa91c5902cc56ad96a82fd12f90c2ef73  $archive" \
+          echo "3e6a301c7a820a2501915f5a9de8c0486da82bdec7965f068477538a98743d43  $archive" \
             | sha256sum -c --strict
           binary_path="$(tar -tzf "$archive" | awk '/(^|\/)zizmor$/ {print; exit}')"
           test -n "$binary_path"
