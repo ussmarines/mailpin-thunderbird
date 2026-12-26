@@ -2749,5 +2749,29 @@
   },
   "histExportError": {
     "message": "Unable to prepare the file."
+  },
+  "editPinView": {
+    "message": "Edit view"
+  },
+  "editPinViewNamed": {
+    "message": "Edit view “$1”"
+  },
+  "viewMissingFilter": {
+    "message": "Unavailable · $1"
+  },
+  "viewEditConflict": {
+    "message": "This view has changed. Copy your edits and refresh the dashboard."
+  },
+  "viewEditFailed": {
+    "message": "Unable to save. Check the name and filters and try again."
+  },
+  "viewSearchTerm": {
+    "message": "Saved search"
+  },
+  "viewNoResponseState": {
+    "message": "No response status"
+  },
+  "viewFiltersToggle": {
+    "message": "Views and filters"
   }
 }

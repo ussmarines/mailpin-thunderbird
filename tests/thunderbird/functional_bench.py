@@ -878,6 +878,20 @@ const fullFunctional = Boolean(arguments[1]);
       }
       checks.push("history-optional-fields");
     }
+    const sample = await api.createSavedView({name:"Original", smartView:"today", search:"Journal",
+      caseId:"bench-case-0", priority:"urgent", responseState:"none", checklist:"pending"});
+    const renamed = await api.updateSavedView(sample.id, {name:"Renamed", expectedUpdatedAt:sample.updatedAt});
+    for (const field of ["id", "createdAt", "smartView", "search", "caseId", "priority", "responseState", "checklist"]) {
+      if (renamed[field] !== sample[field]) throw new Error("View rename lost " + field);
+    }
+    let conflict = false;
+    try { await api.updateSavedView(sample.id, {name:"Stale", expectedUpdatedAt:sample.updatedAt}); }
+    catch (error) { conflict = String(error).includes("MAILPIN_STALE_VIEW"); }
+    if (!conflict) throw new Error("Stale view was not rejected");
+    const cleared = await api.updateSavedView(sample.id, {caseId:"", search:"", expectedUpdatedAt:renamed.updatedAt});
+    if (cleared.caseId || cleared.search || cleared.name !== "Renamed") throw new Error("Explicit clear failed");
+    await api.deleteSavedView(sample.id);
+    checks.push("saved-view-rename-clear-and-conflict");
     const caseId = "bench-case-revision";
     const templateId = "bench-template-revision";
     const created = await save(configuration, {
@@ -931,24 +945,45 @@ const fullFunctional = Boolean(arguments[1]);
       checks.push(`view-${view}`);
     }
     await showView("list");
+    const editButton = doc.querySelector('[data-edit-saved-view="bench-saved-view"]');
+    if (!editButton) throw new Error("Missing view editor");
+    editButton.click();
+    const viewDialog = doc.getElementById("saved-view-dialog");
+    if (!viewDialog.open || doc.getElementById("saved-view-search").value !== "Bench") {
+      throw new Error("Saved search not prefilled");
+    }
+    doc.getElementById("saved-view-name").value = "Bench updated";
+    doc.getElementById("saved-view-confirm").click();
+    await waitFor(() => !viewDialog.open &&
+      doc.querySelector('[data-saved-view="bench-saved-view"]')?.textContent === "Bench updated", "view editor save");
+    checks.push("saved-view-dialog-edit");
     const search = doc.getElementById("search");
     search.value = `Needle-${expected - 1}`;
     search.dispatchEvent(new Event("input", {bubbles:true}));
-    await sleep(500);
-    if (!doc.getElementById("items")?.textContent.includes(`Needle-${expected - 1}`)) throw new Error("Dashboard search did not find the last item");
-    search.value = ""; search.dispatchEvent(new Event("input", {bubbles:true})); await sleep(400);
-    doc.querySelector('[data-smart-view="all"]')?.click(); await sleep(300);
-    doc.querySelector("#saved-views [data-saved-view]")?.click(); await sleep(300);
+    const listItems = () => doc.querySelectorAll("#items .item[data-key]");
+    await waitFor(() => listItems().length === 1 && listItems()[0].textContent.includes(`Needle-${expected - 1}`), "last item search");
+    search.value = "";
+    search.dispatchEvent(new Event("input", {bubbles:true}));
+    await waitFor(() => listItems().length > 1, "cleared search");
+    const smartButton = doc.querySelector('[data-smart-view="all"]');
+    smartButton.click();
+    await waitFor(() => !smartButton.isConnected && doc.querySelector('[data-smart-view="all"][aria-pressed="true"]'), "smart view");
+    doc.querySelector('#saved-views [data-saved-view="bench-saved-view"]').click();
+    await waitFor(() => doc.querySelector('[data-saved-view="bench-saved-view"][aria-pressed="true"]'), "active saved view");
     doc.getElementById("select-visible").click();
     if (doc.getElementById("selection-bar").hidden) throw new Error("Dashboard multi-selection bar stayed hidden");
     doc.getElementById("bulk-action").value = "priority";
     doc.getElementById("bulk-action").dispatchEvent(new Event("change", {bubbles:true}));
     doc.getElementById("bulk-priority").value = "high";
-    doc.getElementById("apply").click(); await sleep(500);
+    doc.getElementById("apply").click();
+    await waitFor(() => doc.getElementById("selection-bar").hidden && !doc.getElementById("apply").hasAttribute("aria-busy"), "bulk priority saved");
     doc.getElementById("commands").click();
     if (!doc.getElementById("command-palette").open) throw new Error("Command palette did not open");
     doc.getElementById("command-close").click();
-    doc.getElementById("refresh").click(); await sleep(300);
+    const previousCard = listItems()[0];
+    doc.getElementById("refresh").click();
+    await waitFor(() => !previousCard.isConnected && !doc.body.hasAttribute("data-loading") &&
+      doc.querySelector('#items [data-action="calendar"]:enabled'), "dashboard refresh before calendar");
     checks.push("search", "smart-view", "saved-view", "multi-select", "bulk-priority", "command-palette", "refresh");
 
     const localParts = timestamp => {

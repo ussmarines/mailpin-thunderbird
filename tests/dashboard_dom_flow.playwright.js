@@ -44,7 +44,9 @@ async page => {
     };
     const baseData = {
       items, filter: "all", smartView: "all", search: "", view: "today", reviewMode: "daily",
-      smartViews: [], smartCounts: {all: 3, today: 1, noReply: 1, recentCompleted: 1},
+      savedViews: [{id:"view-a", name:"Inbox", search:"Needle", smartView:"today", groupId:"", caseId:"case-1",
+        priority:"urgent", responseState:"none", checklist:"pending", updatedAt:1}],
+      smartViews: [{id:"all",fallback:"All"}, {id:"today",fallback:"Today"}], smartCounts: {all: 3, today: 1, noReply: 1, recentCompleted: 1},
       todayPlan: review, review, pendingReminders: [{...items[0], reminderFiredAt: now - 30_000}],
       relatedGroups: [{id: "related-1", subject: "Supplier response", count: 2, stableKeys: ["synthetic-active", "synthetic-waiting"], items: items.slice(0, 2)}],
       groups: [{id: "group-1", name: "Projects"}],
@@ -74,7 +76,19 @@ async page => {
               globalThis.__mailperchDashboardFailRefreshAfterActionCount = 0;
               throw new Error("Synthetic dashboard refresh failure");
             }
-            return {...clone(baseData), search: options.search || "", smartView: options.smartView || "all", view: options.view || "today", reviewMode: options.reviewMode || "daily", review: {...clone(review), mode: options.reviewMode || "daily"}};
+            return {...clone(baseData), savedViewId: options.savedViewId || "", search: options.search || "", smartView: options.smartView || "all", view: options.view || "today", reviewMode: options.reviewMode || "daily", review: {...clone(review), mode: options.reviewMode || "daily"}};
+          };
+          if (name === "createSavedView") return async details => {
+            const created = {...details, id:"view-new", updatedAt:1};
+            baseData.savedViews.push(created);
+            return clone(created);
+          };
+          if (name === "updateSavedView") return async (id, patch) => {
+            if (globalThis.failView) throw new Error("MAILPIN_STALE_VIEW");
+            const view = baseData.savedViews.find(item => item.id === id);
+            if (patch.expectedUpdatedAt !== view.updatedAt) throw new Error("Conflict");
+            Object.assign(view, patch, {updatedAt:view.updatedAt + 1});
+            return clone(view);
           };
           if (name === "getHistory") return async () => Array.from({length:105}, (_, index) => ({
             ...baseData.history[0], subject:index ? "Journal " + index : "=SUM(42)", caseId:index % 2 ? "old-case" : "",
@@ -103,6 +117,48 @@ async page => {
   assert(await page.locator("#search").inputValue() === "", "Dashboard search must start empty, never as an undefined string");
   assert(await page.locator("#reminder-center .reminder-item").count() === 1, "Reminder center must render its actionable item");
 
+  const edit = page.locator('[data-edit-saved-view="view-a"]');
+  const viewButton = page.locator('[data-saved-view="view-a"]');
+  await edit.click();
+  assert(await page.inputValue("#saved-view-response") === "none" && await page.inputValue("#saved-view-case") === "case-1", "Restore filters");
+  await page.fill("#saved-view-name", "Updated");
+  await page.evaluate(() => { globalThis.failView = true; });
+  await page.click("#saved-view-confirm");
+  await page.waitForSelector("#saved-view-error:not([hidden])");
+  assert(await page.inputValue("#saved-view-name") === "Updated", "Keep rejected edit");
+  await page.evaluate(() => { globalThis.failView = false; });
+  await page.click("#saved-view-confirm");
+  await page.waitForSelector('[data-saved-view="view-a"]:text("Updated")');
+  assert(await viewButton.getAttribute("aria-pressed") === "false", "Inactive edit must stay inactive");
+  await viewButton.click();
+  await page.waitForSelector('[data-saved-view="view-a"][aria-pressed=true]');
+  await edit.click();
+  await page.fill("#saved-view-search", "Revised");
+  await page.click("#saved-view-confirm");
+  await page.waitForFunction(() => document.getElementById("search").value === "Revised");
+  assert(await viewButton.getAttribute("aria-pressed") === "true", "Keep active view");
+  await edit.click();
+  await page.fill("#saved-view-name", "");
+  await page.keyboard.press("Escape");
+  assert(await viewButton.textContent() === "Updated", "Cancel preserves saved view");
+  await page.click("#clear-filters");
+  await page.waitForSelector('[data-saved-view="view-a"][aria-pressed=false]');
+  await page.setViewportSize({width:390, height:760});
+  await page.press("#views-toggle", "Enter");
+  await edit.click();
+  await page.click('#saved-view-dialog footer [value="cancel"]');
+  await page.press("#save-current-view", "Escape");
+  assert(await edit.isHidden(), "Close narrow views with Escape");
+  await page.click("#views-toggle");
+  await page.click("#save-current-view");
+  assert(await page.inputValue("#saved-view-name") === "", "Creating after an edit clears the form");
+  assert(await page.locator("#saved-view-dialog").evaluate(dialog => dialog.scrollWidth <= dialog.clientWidth + 1), "Narrow view editor must fit");
+  await page.fill("#saved-view-name", "Keyboard");
+  await page.press("#saved-view-name", "Enter");
+  await page.waitForSelector('[data-saved-view="view-new"][aria-pressed=true]');
+  await page.setViewportSize({width:1440, height:900});
+  await page.click("#clear-filters");
+  await page.waitForSelector('[data-saved-view="view-new"][aria-pressed=false]');
   const viewSections = {today: "today", list: "items", kanban: "kanban", cases: "cases", review: "review", history: "history", health: "health"};
   await page.locator('[data-view="history"]').click();
   await page.waitForSelector("#history-next:enabled");

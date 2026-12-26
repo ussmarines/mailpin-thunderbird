@@ -35,14 +35,17 @@
             <button type="button" data-view="health" aria-pressed="false" data-i18n="viewHealth">Centre de santé</button>
           </nav>
 
-      <section class="smart-section" aria-labelledby="smart-title">
-        <div class="sidebar-heading"><h2 id="smart-title" data-i18n="smartViews">Vues intelligentes</h2><button id="clear-filters" type="button" class="text-button" data-i18n="clear">Effacer</button></div>
-        <div id="smart-views" class="smart-views"></div>
-      </section>
-      <section class="smart-section" aria-labelledby="saved-views-title">
-        <div class="sidebar-heading"><h2 id="saved-views-title" data-i18n="savedViews">Vues enregistrées</h2><button id="save-current-view" type="button" class="text-button" data-i18n="saveCurrentView">Enregistrer la vue</button></div>
-        <div id="saved-views" class="saved-views"></div>
-      </section>
+      <button id="views-toggle" type="button" class="button secondary" aria-expanded="false" aria-controls="view-filters" data-i18n="viewFiltersToggle">Vues et filtres</button>
+      <div id="view-filters">
+        <section class="smart-section" aria-labelledby="smart-title">
+          <div class="sidebar-heading"><h2 id="smart-title" data-i18n="smartViews">Vues intelligentes</h2><button id="clear-filters" type="button" class="text-button" data-i18n="clear">Effacer</button></div>
+          <div id="smart-views" class="smart-views"></div>
+        </section>
+        <section class="smart-section" aria-labelledby="saved-views-title">
+          <div class="sidebar-heading"><h2 id="saved-views-title" data-i18n="savedViews">Vues enregistrées</h2><button id="save-current-view" type="button" class="text-button" data-i18n="saveCurrentView">Enregistrer la vue</button></div>
+          <div id="saved-views" class="saved-views"></div>
+        </section>
+      </div>
       <section class="sidebar-help">
         <strong data-i18n="dashboardTipTitle">Astuce</strong>
         <p data-i18n="dashboardTip">Sélectionnez plusieurs messages pour appliquer une action groupée. Les opérations destructives demandent confirmation.</p>
@@ -163,17 +166,19 @@
     </form>
   </dialog>
 
-  <dialog id="saved-view-dialog" class="calendar-dialog compact-dialog">
+  <dialog id="saved-view-dialog" aria-labelledby="saved-view-heading" class="calendar-dialog compact-dialog">
     <form method="dialog" class="saved-view-form">
-      <header><div><h2 data-i18n="saveCurrentView">Enregistrer la vue</h2><p data-i18n="savedViews">Vues enregistrées</p></div><button value="cancel" class="icon-button" aria-label="Fermer" data-i18n-aria-label="close">×</button></header>
+      <header><div><h2 id="saved-view-heading" data-i18n="saveCurrentView">Enregistrer la vue</h2><p data-i18n="savedViews">Vues enregistrées</p></div><button type="button" value="cancel" class="icon-button" aria-label="Fermer" data-i18n-aria-label="close">×</button></header>
       <label><span data-i18n="viewName">Nom de la vue</span><input id="saved-view-name" type="text" maxlength="100" required></label>
+      <label><span data-i18n="viewSearchTerm">Recherche enregistrée</span><input id="saved-view-search" type="search" maxlength="500" autocomplete="off"></label>
       <label><span data-i18n="smartViews">Vue intelligente</span><select id="saved-view-smart"></select></label>
       <label><span data-i18n="group">Groupe</span><select id="saved-view-group"><option value="">—</option></select></label>
       <label><span data-i18n="case">Affaire</span><select id="saved-view-case"><option value="">—</option></select></label>
       <label><span data-i18n="priority">Priorité</span><select id="saved-view-priority"><option value="">—</option><option value="normal" data-i18n="priorityNormal">Normale</option><option value="high" data-i18n="priorityHigh">Haute</option><option value="urgent" data-i18n="priorityUrgent">Urgente</option></select></label>
-      <label><span data-i18n="responseState">État de réponse</span><select id="saved-view-response"><option value="">—</option><option value="waitingForThem" data-i18n="waitingForThem">J’attends</option><option value="needsReply" data-i18n="needsReply">Je dois répondre</option></select></label>
+      <label><span data-i18n="responseState">État de réponse</span><select id="saved-view-response"><option value="">—</option><option value="none" data-i18n="viewNoResponseState">Sans état de réponse</option><option value="waitingForThem" data-i18n="waitingForThem">J’attends</option><option value="needsReply" data-i18n="needsReply">Je dois répondre</option></select></label>
       <label><span data-i18n="pendingSubtasks">Sous-tâches en attente</span><select id="saved-view-checklist"><option value="">—</option><option value="pending" data-i18n="pendingSubtasks">Sous-tâches en attente</option><option value="complete" data-i18n="statusComplete">Terminées</option><option value="none" data-i18n="none">Aucune</option></select></label>
-      <footer><button value="cancel" class="button secondary" data-i18n="cancel">Annuler</button><button id="saved-view-confirm" value="default" class="button primary" data-i18n="saveView">Enregistrer</button></footer>
+      <p id="saved-view-error" role="alert" hidden></p>
+      <footer><button type="button" value="cancel" class="button secondary" data-i18n="cancel">Annuler</button><button id="saved-view-confirm" value="default" class="button primary" data-i18n="saveView">Enregistrer</button></footer>
     </form>
   </dialog>
 

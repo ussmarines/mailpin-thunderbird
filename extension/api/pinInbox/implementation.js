@@ -2528,7 +2528,15 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     const index = (this._data.savedViews || []).findIndex(item => item.id === String(viewId || ""));
     if (index < 0) throw new ExtensionError("Vue enregistrée introuvable.");
     const current = this._data.savedViews[index];
-    const normalized = PIN_MODULES.PinSavedViews?.normalize({...current, ...details, id: current.id, createdAt: current.createdAt, updatedAt: Date.now()}, index);
+    if (details.expectedUpdatedAt != null && details.expectedUpdatedAt !== current.updatedAt) {
+      throw new ExtensionError("MAILPIN_STALE_VIEW");
+    }
+    // Thunderbird fills omitted optional fields with null. Empty strings clear filters.
+    const patch = Object.fromEntries(Object.entries(details).filter(([, value]) => value != null));
+    const normalized = PIN_MODULES.PinSavedViews?.normalize({
+      ...current, ...patch, id: current.id, createdAt: current.createdAt,
+      updatedAt: Math.max(Date.now(), current.updatedAt + 1)
+    }, index);
     if (!normalized) throw new ExtensionError("Donnez un nom valide à la vue.");
     this._pushUndo("Modification d’une vue enregistrée");
     this._data.savedViews[index] = normalized;
@@ -4324,7 +4332,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     const smartView = validFilters.has(options.smartView) ? options.smartView : (this._data.dashboard?.smartView || this._settings.defaultSmartView || "today");
     const savedViewId = String(options.savedViewId ?? this._data.dashboard?.savedViewId ?? "").slice(0, 80);
     const savedView = (this._data.savedViews || []).find(item => item.id === savedViewId) || null;
-    const rawSearch = options.search !== undefined ? options.search : (savedView?.search ?? this._data.dashboard?.search ?? "");
+    const rawSearch = options.search ?? savedView?.search ?? this._data.dashboard?.search ?? "";
     const search = sanitizeSearchText(rawSearch);
     const view = validViews.has(options.view) ? options.view : (this._data.dashboard?.view || "today");
     const reviewMode = options.reviewMode === "weekly" ? "weekly" : (options.reviewMode === "daily" ? "daily" : (this._data.dashboard?.reviewMode === "weekly" ? "weekly" : "daily"));
@@ -4370,7 +4378,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     return {
       items: allItems,
       filter,
-      smartView,
+      smartView: savedView?.smartView || smartView,
       search: String(rawSearch || ""),
       view,
       reviewMode,

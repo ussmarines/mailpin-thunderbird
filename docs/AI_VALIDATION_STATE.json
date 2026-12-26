@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-26T14:17:38Z",
+  "recorded_at": "2026-12-26T14:29:01Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -466,6 +466,42 @@
       "patch_scope": [
         "extension/api/pinInbox/implementation.js",
         "extension/styles/pin.css",
+        "tests/thunderbird/functional_bench.py"
+      ]
+    },
+    {
+      "id": "dashboard-view-editor",
+      "result": "success",
+      "validated_commit": "f41c131dae9e2ccb84a55da10d5d9507188ef404",
+      "working_tree_patch_id": "f64c375e63350f66b592a5f6ecf9279421249088",
+      "validated_at": "2026-12-26T14:29:01Z",
+      "command": "npm run ci (git tree snapshot), 4 Chrome flows, security tests and history guard, Thunderbird real_smoke and functional_bench 50/100/500/1000/2000 and scope plus isolated --volumes 100",
+      "environment": {
+        "os": "Windows",
+        "thunderbird": "162.0",
+        "geckodriver": "0.37.1"
+      },
+      "invalidates_on": [
+        "extension/**",
+        "scripts/**",
+        "tests/**",
+        "package.json",
+        ".github/**"
+      ],
+      "evidence": {
+        "kind": "local-runtime-and-regression",
+        "scope": "View rename, conflict, explicit clearing, native editor and isolated geometry passed. Chrome and history guard on identical extension before native bench timing changes. Narrow keyboard flow verified at 390px.",
+        "limits": "Disposable profiles and synthetic data only. Remote providers excluded."
+      },
+      "patch_scope": [
+        "extension/_locales/en/messages.json",
+        "extension/_locales/fr/messages.json",
+        "extension/api/pinInbox/implementation.js",
+        "extension/api/pinInbox/schema.json",
+        "extension/dashboard/dashboard.css",
+        "extension/dashboard/dashboard.html",
+        "extension/dashboard/dashboard.js",
+        "tests/dashboard_dom_flow.playwright.js",
         "tests/thunderbird/functional_bench.py"
       ]
     }

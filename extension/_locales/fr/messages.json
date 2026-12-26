@@ -2749,5 +2749,29 @@
   },
   "histExportError": {
     "message": "Impossible de préparer le fichier."
+  },
+  "editPinView": {
+    "message": "Modifier la vue"
+  },
+  "editPinViewNamed": {
+    "message": "Modifier la vue « $1 »"
+  },
+  "viewMissingFilter": {
+    "message": "Indisponible · $1"
+  },
+  "viewEditConflict": {
+    "message": "Cette vue a changé. Copiez vos modifications puis actualisez le tableau de bord."
+  },
+  "viewEditFailed": {
+    "message": "Enregistrement impossible. Vérifiez le nom et les filtres puis réessayez."
+  },
+  "viewSearchTerm": {
+    "message": "Recherche enregistrée"
+  },
+  "viewNoResponseState": {
+    "message": "Sans état de réponse"
+  },
+  "viewFiltersToggle": {
+    "message": "Vues et filtres"
   }
 }
