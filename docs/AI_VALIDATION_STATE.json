@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-26T10:40:04Z",
+  "recorded_at": "2026-12-26T10:49:43Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -158,14 +158,14 @@
     {
       "id": "graphify-project-skill",
       "result": "success",
-      "validated_commit": "22f68db2de5e6a57b0609f35de5a36bba0e598cf",
-      "working_tree_patch_id": "832884246cc7bd0843f1eb9afc1fc74c853028c0",
-      "validated_at": "2026-12-26T10:40:04Z",
-      "command": "graphify --version; graphify extract . --code-only; graphify path greet hello; graphify query greet; npm run ci on tracked snapshot",
+      "validated_commit": "a010aa5319037356f1369c1e5424ccce3dd767bf",
+      "working_tree_patch_id": "2f8afe62e737f9074b8dae4ba7e71e79071879fe",
+      "validated_at": "2026-12-26T10:49:43Z",
+      "command": "graphify --version; uv pip check; graphify extract . --code-only; graphify path greet hello; graphify query greet; security_guard.py, check_repo.py and test_cross_platform_ci.py on tracked snapshot",
       "environment": {
         "os": "Windows",
         "python": "3.14.11",
-        "graphify": "0.9.130"
+        "graphify": "0.9.133"
       },
       "invalidates_on": [
         ".agents/skills/graphify/**",
@@ -180,11 +180,10 @@
         "kind": "local-graphify-code-only-smoke",
         "runtime": "AST extraction yielded three nodes and three edges. Query located greet and path found the direct call to hello.",
         "scope": "Synthetic Python corpus only. No semantic backend, hook, watcher, strict mode or Thunderbird runtime exercised.",
-        "repository_check": "npm run ci passed on the tracked snapshot excluding the untracked local tools inventory."
+        "repository_check": "Security, repository and cross-platform CI guards passed. All 31 packages in the local Graphify environment are compatible."
       },
       "patch_scope": [
-        ".agents/skills/graphify/.graphify_version",
-        ".agents/skills/graphify/SKILL.md"
+        ".agents/skills/graphify/.graphify_version"
       ]
     }
   ]
