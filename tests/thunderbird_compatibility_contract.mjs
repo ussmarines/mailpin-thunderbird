@@ -107,6 +107,7 @@ MailServices.accounts.accounts = {
     return indexedAccount;
   }
 };
+assert.equal("accountByKey" in compatibility.messages, false);
 assert.equal(compatibility.messages.accountList()[0]?.key, indexedAccount.key);
 MailServices.accounts.accounts = [account];
 

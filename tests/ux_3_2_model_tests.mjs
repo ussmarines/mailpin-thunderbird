@@ -58,6 +58,7 @@ assert.equal(merged.refs.a.subject, "current");
 assert.ok(merged.refs.b);
 
 assert.deepEqual([...context.PinBulk.normalizeKeys([" a ", "a", "b", ""])], ["a", "b"]);
+assert.equal("summary" in context.PinBulk, false);
 assert.equal(context.PinBulk.isDestructive("delete"), true);
 assert.equal(context.PinBulk.requiresSingle("calendar"), true);
 assert.equal(context.PinBulk.normalizeOptions("trackNoReply", {days: 999}).days, 365);

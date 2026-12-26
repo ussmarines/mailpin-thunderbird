@@ -86,10 +86,5 @@
     return result;
   }
 
-  function summary(action, count) {
-    const safeCount = Math.max(0, Number(count) || 0);
-    return {action: String(action || ""), count: safeCount, destructive: isDestructive(action), single: requiresSingle(action)};
-  }
-
-  scope.PinBulk = Object.freeze({ACTIONS, normalizeKeys, supported, isDestructive, requiresSingle, normalizeOptions, summary});
+  scope.PinBulk = Object.freeze({ACTIONS, normalizeKeys, supported, isDestructive, requiresSingle, normalizeOptions});
 })(this);
