@@ -151,7 +151,7 @@ Les preuves Thunderbird 154 restent historiques : la candidate versionnée `c252
 
 ### Thunderbird 158.0 — 15 octobre 2026
 
-La Release officielle est 158.0 (ESR distinct : 153.5.0esr). Les notes officielles signalent des améliorations Quick Filter et des corrections Agenda/RSS ; aucune compatibilité interne n’en est déduite. La borne 157.* de 1.7.10 a provoqué un refus réel d’installation sur 158.0. La candidate 1.7.11 relève la borne à 158.* et son smoke Windows frais passe sur le binaire officiel, build 20261008005236, geckodriver 0.37.1. Le runtime reste inchangé. Critères complets et limites : `../VALIDATION_REPORT_1.7.11.md`. La preuve 157 précédente reste historique, sans valeur de validation 158.
+La Release officielle est 158.0 (ESR distinct : 153.5.0esr). Les notes officielles signalent des améliorations Quick Filter et des corrections Agenda/RSS ; aucune compatibilité interne n’en est déduite. La borne 157.* de 1.7.10 a provoqué un refus réel d’installation sur 158.0. La candidate 1.7.11 relève la borne à 158.* et son smoke Windows frais passe sur le binaire officiel, build 20261008005236, geckodriver 0.37.1. Le runtime reste inchangé. Critères complets et limites : [VALIDATION_REPORT_1.7.11.md](https://github.com/ussmarines/mailpin-thunderbird/blob/168608abf6516271f7440975970a2ba3a55723a3/VALIDATION_REPORT_1.7.11.md). La preuve 157 précédente reste historique, sans valeur de validation 158.
 
 Sources : [versions](https://product-details.mozilla.org/1.0/thunderbird_versions.json), [notes 158](https://www.thunderbird.net/en-US/thunderbird/158.0/releasenotes/), [archives](https://archive.mozilla.org/pub/thunderbird/releases/158.0/).
 

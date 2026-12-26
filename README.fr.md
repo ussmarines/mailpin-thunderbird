@@ -73,8 +73,8 @@ MailPin ne contient aucun appel réseau runtime, aucune télémétrie, aucune pu
 
 - [Politique de confidentialité](PRIVACY.md)
 - [Politique de sécurité](SECURITY.md)
-- [Audit sécurité source 1.8.0 ](SECURITY_AUDIT_1.8.0.md)
-- [Rapport de validation source 1.8.0 ](VALIDATION_REPORT_1.8.0.md)
+- [Audit sécurité source 1.8.0 ](docs/reports/SECURITY_AUDIT.md)
+- [Rapport de validation source 1.8.0 ](docs/reports/VALIDATION_REPORT.md)
 - [Limites connues](docs/KNOWN_LIMITATIONS.md)
 
 ## Documentation & support

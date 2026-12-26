@@ -10,6 +10,8 @@ from pathlib import Path
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 
+from build import is_numbered_report
+
 
 ROOT = Path(__file__).resolve().parents[1]
 EXT = ROOT / "extension"
@@ -163,7 +165,7 @@ check(en_locale.get("brandSlogan", {}).get("message") == "Stay on top. Follow th
 
 required_root = [
     "AGENTS.md", "PROJECT_MEMORY.md", "BRANDING.md", "README.md", "README.en.md", "LICENSE", "NOTICE.md", "CHANGELOG.md",
-    "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SECURITY_PRODUCTION_RULES.md", f"SECURITY_AUDIT_{version}.md", f"VALIDATION_REPORT_{version}.md", "PRIVACY.md", "ROADMAP.md", "SUPPORT.md", "docs/BUG_TRACKER.md",
+    "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SECURITY_PRODUCTION_RULES.md", "docs/reports/SECURITY_AUDIT.md", "docs/reports/VALIDATION_REPORT.md", "PRIVACY.md", "ROADMAP.md", "SUPPORT.md", "docs/BUG_TRACKER.md",
     "package.json", ".editorconfig", ".gitattributes", ".gitignore", "extension/AGENTS.md",
     "extension/api/pinInbox/AGENTS.md", "tests/AGENTS.md",
     "docs/PROJECT_STATE.json", "docs/ARCHITECTURE.md", "docs/CODEX_HANDOFF.md", "docs/IDENTITY_MIGRATION_REQUIRED.md", "docs/DATA_MODEL.md", "docs/DEBUGGING.md", "docs/SECURITY_BOUNDARY.md",
@@ -181,6 +183,7 @@ text_suffixes = {".md", ".js", ".mjs", ".json", ".css", ".html", ".py", ".yml", 
 for path in ROOT.rglob("*"):
     if not path.is_file() or is_local_generated(path):
         continue
+    check(not is_numbered_report(path), f"Rapport numéroté interdit, mettre à jour docs/reports/ : {path.relative_to(ROOT)}")
     if path.suffix.lower() not in text_suffixes and path.name not in {"LICENSE", ".editorconfig", ".gitattributes", ".gitignore"}:
         continue
     try:

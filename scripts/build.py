@@ -7,7 +7,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
+import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,15 +87,90 @@ def create_xpi(output: Path) -> None:
             archive_file(archive, source, source.relative_to(EXTENSION).as_posix(), root=EXTENSION)
 
 
+def is_numbered_report(path: Path) -> bool:
+    return bool(re.fullmatch(
+        r"(?:SECURITY_AUDIT|VALIDATION_REPORT|AUDIT_REPORT)_\d+\.\d+\.\d+\.md",
+        path.name, re.IGNORECASE,
+    ))
+
+
+def include_source(relative: Path) -> bool:
+    if relative.parts[0] == "dist":
+        return relative.as_posix() == "dist/.gitkeep"
+    return not (
+        is_numbered_report(relative)
+        or "__pycache__" in relative.parts
+        or relative.suffix.lower() in {".pyc", ".pyo"}
+        or any(relative.match(pattern) for pattern in SOURCE_EXCLUDED_GLOBS)
+    )
+
+
+def build_pair(folder: Path, version: str) -> tuple[Path, Path]:
+    return folder / f"MailPin_v{version}.xpi", folder / f"MailPin_GitHub_Repository_v{version}.zip"
+
+
+def rotate_builds(root: Path, version: str, public: str) -> None:
+    """Retire only intact, ignored pairs previously generated in this checkout."""
+    folder = root / "dist"
+    ledger = folder / ".mailpin-builds.json"
+    if not (root / ".git").exists() or folder.resolve() != root.resolve() / "dist":
+        return
+    if ledger.is_symlink() or (ledger.exists() and not ledger.is_file()):
+        return
+
+    def ignored(path: Path) -> bool:
+        return subprocess.run(
+            ["git", "check-ignore", "-q", "--", path.relative_to(root).as_posix()], cwd=root
+        ).returncode == 0
+
+    if not ignored(ledger):
+        return
+    try:
+        records = json.loads(ledger.read_text(encoding="utf-8")) if ledger.exists() else {}
+    except (OSError, ValueError):
+        print("Rotation skipped: unreadable build history.")
+        return
+    if not isinstance(records, dict) or not all(
+        re.fullmatch(r"[0-9]{1,9}\.[0-9]{1,9}\.[0-9]{1,9}", key)
+        and isinstance(values, list) and len(values) == 2
+        and all(isinstance(v, str) and re.fullmatch(r"[a-f0-9]{64}", v) for v in values)
+        for key, values in records.items()
+    ):
+        print("Rotation skipped: invalid build history.")
+        return
+
+    current = build_pair(folder, version)
+    if not all(p.is_file() and not p.is_symlink() and ignored(p) for p in current):
+        return
+    records[version] = [sha256(p) for p in current]
+
+    # A checkout of an older tag must never retire a newer build.
+    def key(v: str) -> tuple[int, ...]:
+        return tuple(map(int, v.split(".")))
+
+    previous = sorted((v for v in records if key(v) < key(version)), key=key)
+    for old in previous[:-1]:
+        if old == public:
+            continue
+        pair = build_pair(folder, old)
+        if all(not p.exists() and not p.is_symlink() for p in pair):
+            del records[old]
+        elif all(p.is_file() and not p.is_symlink() and ignored(p) and sha256(p) == expected
+                 for p, expected in zip(pair, records[old])):
+            for p in pair:
+                p.unlink()
+            del records[old]
+            print(f"Removed verified local build {old}")
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=folder, delete=False) as tmp:
+        json.dump(records, tmp, sort_keys=True)
+    Path(tmp.name).replace(ledger)
+
+
 def create_source_zip(output: Path) -> None:
-    sources = tracked_repository_files()
+    sources = [p for p in tracked_repository_files() if include_source(p.relative_to(ROOT))]
     with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
         for source in sources:
             relative = source.relative_to(ROOT)
-            if any(relative.match(pattern) for pattern in SOURCE_EXCLUDED_GLOBS):
-                continue
-            if relative.parts and relative.parts[0] == "dist" and relative.as_posix() != "dist/.gitkeep":
-                continue
             archive_file(archive, source, relative.as_posix(), root=ROOT)
         info = zipfile.ZipInfo(SOURCE_FILE_MANIFEST, FIXED_TIME)
         info.create_system = 3
@@ -110,17 +187,26 @@ def main() -> None:
 
     manifest = json.loads((EXTENSION / "manifest.json").read_text(encoding="utf-8"))
     version = manifest["version"]
+    if not re.fullmatch(r"[0-9]{1,9}\.[0-9]{1,9}\.[0-9]{1,9}", version):
+        raise SystemExit("Invalid release version")
+    if DIST.resolve() != ROOT / "dist":
+        raise SystemExit("Refusing redirected dist directory")
     DIST.mkdir(exist_ok=True)
-    xpi = DIST / f"MailPin_v{version}.xpi"
+    xpi, source_zip = build_pair(DIST, version)
+    for output in (xpi, source_zip, DIST / "SHA256SUMS.txt"):
+        if output.is_symlink() or (output.exists() and output.stat().st_nlink > 1):
+            raise SystemExit("Refusing linked build output")
     create_xpi(xpi)
     outputs = [xpi]
     if args.source:
-        source_zip = DIST / f"MailPin_GitHub_Repository_v{version}.zip"
         create_source_zip(source_zip)
         outputs.append(source_zip)
 
     checksum_path = DIST / "SHA256SUMS.txt"
     checksum_path.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in outputs), encoding="utf-8")
+    if args.source:
+        state = json.loads((ROOT / "docs/PROJECT_STATE.json").read_text(encoding="utf-8"))
+        rotate_builds(ROOT, version, state["latestPublicVersion"])
     for path in outputs:
         print(f"{path}: {sha256(path)}")
     print(checksum_path)

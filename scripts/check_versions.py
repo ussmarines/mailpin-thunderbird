@@ -41,8 +41,6 @@ source_checks = {
     "release/ATN_REVIEW_NOTES_TEMPLATE.md": [f"MailPin {version}", f"**Version :** {version}"],
     "release/BUILD_INSTRUCTIONS.md": [f"MailPin {version}", f"MailPin_v{version}.xpi"],
     "release/manifest-store-template.json": [f"MailPin {version}"],
-    f"SECURITY_AUDIT_{version}.md": [f"MailPin {version}"],
-    f"VALIDATION_REPORT_{version}.md": [f"MailPin {version}"],
 }
 public_checks = {
     "README.md": [f"release `v{public}`", f"MailPin_v{public}.xpi", f"**Latest public release:** `{public}`"],
@@ -69,6 +67,9 @@ def assert_tokens(checks: dict[str, list[str]], kind: str) -> None:
 
 # Keep these passes separate: overlapping paths must validate both source and
 # public declarations. A dict merge here previously hid source checks.
+for report in ("SECURITY_AUDIT", "VALIDATION_REPORT"):
+    title = (ROOT / f"docs/reports/{report}.md").read_text(encoding="utf-8").splitlines()[0]
+    assert title.startswith(f"# MailPin {version} — "), f"{report}: wrong source version"
 assert_tokens(source_checks, "source")
 assert_tokens(public_checks, "public")
 print(f"Version declarations: source {version}, latest public {public}, status {status}: OK")

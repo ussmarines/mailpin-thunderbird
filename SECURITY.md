@@ -49,7 +49,7 @@ npm run build
 npm run ci
 ```
 
-Le rapport de sécurité de la **source et release publique courantes** est [docs/reports/security/SECURITY_AUDIT_1.7.5.md](docs/reports/security/SECURITY_AUDIT_1.7.5.md). La release publique `v1.7.5` cible `2384ee52df95a711424dfeb817ef114888634ed0`. Les preuves de publication et de soumission ATN sont consignées dans `STORE_RELEASE.md` et `release/ATN_SUBMISSION_1.7.5.md`.
+Consulter l’[audit de sécurité](docs/reports/SECURITY_AUDIT.md) et le [rapport de validation](docs/reports/VALIDATION_REPORT.md) de la source actuelle. La publication GitHub est consignée dans [STORE_RELEASE.md](STORE_RELEASE.md). Le [dossier ATN de la version 1.7.5](release/ATN_SUBMISSION_1.7.5.md) concerne uniquement cette soumission.
 
 ## Limite importante
 

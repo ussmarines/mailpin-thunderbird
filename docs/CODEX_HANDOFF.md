@@ -7,4 +7,4 @@
 - identité, permissions et schémas de stockage inchangés
 - hors périmètre de la validation automatisée, les fournisseurs distants, macOS, la recette interactive et la soumission ATN
 
-Voir `../VALIDATION_REPORT_1.8.0.md` et `AI_VALIDATION_STATE.json` pour les contrôles et leurs limites.
+Voir `reports/VALIDATION_REPORT.md` et `AI_VALIDATION_STATE.json` pour les contrôles et leurs limites.

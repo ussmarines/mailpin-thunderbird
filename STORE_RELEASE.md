@@ -9,4 +9,4 @@
 - L’archive source et les sommes SHA-256 sont jointes à la release.
 - La soumission ATN reste distincte.
 
-Voir `VALIDATION_REPORT_1.8.0.md` et `release/BUILD_INSTRUCTIONS.md`.
+Voir `docs/reports/VALIDATION_REPORT.md` et `release/BUILD_INSTRUCTIONS.md`.

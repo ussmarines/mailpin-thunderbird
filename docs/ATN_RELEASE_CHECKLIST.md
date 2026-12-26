@@ -8,4 +8,4 @@ Dernière release GitHub publique : **1.8.0**. Version source 1.8.0 publiée.
 - [x] Comparer les trois fichiers publiés sur GitHub au build validé.
 - [ ] Soumission et approbation humaine ATN (procédure indépendante, Experiment privilégiée).
 
-Voir `../VALIDATION_REPORT_1.8.0.md`. La QA automatisée ne remplace pas une recette complète multi-plateforme/fournisseur.
+Voir `reports/VALIDATION_REPORT.md`. La QA automatisée ne remplace pas une recette complète multi-plateforme/fournisseur.
