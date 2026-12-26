@@ -17,9 +17,6 @@
   "dashboardHeading": {
     "message": "Tableau de bord"
   },
-  "dashboardSubtitle": {
-    "message": "Liste, Kanban, affaires, historique et activité — données locales."
-  },
   "optionsHeading": {
     "message": "MailPin"
   },
@@ -55,9 +52,6 @@
   },
   "commandDashboard": {
     "message": "Ouvrir le tableau de bord MailPin"
-  },
-  "menuDisplayed": {
-    "message": "Épingler ou désépingler ce message"
   },
   "menuDashboard": {
     "message": "Tableau de bord MailPin"
@@ -743,9 +737,6 @@
   "saveShortcut": {
     "message": "Enregistrer le raccourci"
   },
-  "scopeAccount": {
-    "message": "Compte actuel"
-  },
   "scopeGlobal": {
     "message": "Tous les comptes"
   },
@@ -832,15 +823,6 @@
   },
   "sectionHealthIntro": {
     "message": "Un résumé clair de la base locale, des messages introuvables, de l’Agenda, des sauvegardes et des performances."
-  },
-  "sectionIntegrations": {
-    "message": "Comptes et Agenda"
-  },
-  "sectionIntegrationsEyebrow": {
-    "message": "Intégrations"
-  },
-  "sectionIntegrationsIntro": {
-    "message": "Vérifiez la compatibilité de chaque compte et choisissez les calendriers réellement inscriptibles."
   },
   "sectionOrganization": {
     "message": "Groupes, affaires et modèles"
@@ -1015,9 +997,6 @@
   },
   "technicalDetails": {
     "message": "Détails techniques"
-  },
-  "technicalStatus": {
-    "message": "État technique"
   },
   "template": {
     "message": "Modèle"
@@ -1342,18 +1321,6 @@
   },
   "supportProject": {
     "message": "Soutenir le projet"
-  },
-  "supportIntro": {
-    "message": "Vous appréciez MailPin ? Vous pouvez contribuer à la poursuite de son développement en faisant un don."
-  },
-  "supportPayPal": {
-    "message": "Soutenir le projet via PayPal"
-  },
-  "supportAuthor": {
-    "message": "Profil GitHub de l’auteur (lien externe)"
-  },
-  "supportRepository": {
-    "message": "Dépôt GitHub du projet (lien externe)"
   },
   "supportOpenFailed": {
     "message": "Impossible d’ouvrir ce lien externe. Réessayez plus tard."
@@ -1928,20 +1895,8 @@
   "navEssential": {
     "message": "Essentiel"
   },
-  "navFollowUp": {
-    "message": "Suivi"
-  },
   "navOrganization": {
     "message": "Organisation"
-  },
-  "navIntegrations": {
-    "message": "Intégrations"
-  },
-  "navMaintenance": {
-    "message": "Maintenance"
-  },
-  "navQuickAccess": {
-    "message": "Accès rapide"
   },
   "navOther": {
     "message": "Autres"
@@ -1981,12 +1936,6 @@
   },
   "notCompatible": {
     "message": "non compatibles"
-  },
-  "tasksShort": {
-    "message": "tâches"
-  },
-  "eventsShort": {
-    "message": "événements"
   },
   "deadlineOffsetPlaceholder": {
     "message": "Échéance J+"
@@ -2450,9 +2399,6 @@
   "commandPaletteHelp": {
     "message": "Accédez rapidement aux vues et actions principales."
   },
-  "closeCommandPalette": {
-    "message": "Fermer les commandes"
-  },
   "viewName": {
     "message": "Nom de la vue"
   },
@@ -2632,9 +2578,6 @@
   },
   "invalidDate": {
     "message": "Date invalide"
-  },
-  "noReplyDateRequired": {
-    "message": "Choisissez une date et une heure valides."
   },
   "noReplyDateFuture": {
     "message": "Choisissez une date et une heure futures."
