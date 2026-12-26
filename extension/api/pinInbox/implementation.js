@@ -448,7 +448,11 @@ function assertStructuredInput(value, label = "Données", {
 function normalizeStableKeyList(value, {maxItems = MAX_BULK_KEYS} = {}) {
   if (!Array.isArray(value)) throw new ExtensionError("La sélection de messages est invalide.");
   if (value.length > maxItems) throw new ExtensionError(`La sélection dépasse ${maxItems} messages.`);
-  return uniqueStrings(value.map(item => boundedText(item, 8192).trim()).filter(Boolean)).slice(0, maxItems);
+  try {
+    return PIN_MODULES.PinBulk.normalizeKeys(value, maxItems);
+  } catch {
+    throw new ExtensionError("Clé de message invalide.");
+  }
 }
 
 function uniqueStrings(values, predicate = () => true) {
@@ -1745,7 +1749,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         mergeRelatedReferences: ready(stableKeys => this._mergeRelatedReferences(stableKeys)),
         getCalendars: ready(() => this._getCalendars()),
         createCaseCalendarItem: ready((caseId, itemType, calendarId) => this._createCaseCalendarItem(caseId, itemType, calendarId)),
-        snoozeReminder: ready((stableKey, durationMs) => this._snoozeReminder(stableKey, durationMs)),
         runCompatibilityCheck: ready(() => this._checkCompatibility(true)),
         checkStorageIntegrity: ready(() => this._storage.integrityCheck()),
         runBackup: ready(reason => this._storage.createFileBackup(this._data, this._undoStack, boundedText(reason, 128) || "manual")),
@@ -4414,8 +4417,8 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     assertStructuredInput(options, "Options d’action", {maxBytes: 64 * 1024, maxNodes: 1000});
     const bulk = PIN_MODULES.PinBulk;
     const normalizedAction = boundedText(action, 64);
-    const boundedKeys = normalizeStableKeyList(stableKeys);
-    const keys = bulk?.normalizeKeys(boundedKeys, MAX_BULK_KEYS) || boundedKeys;
+    if (normalizedAction === "snooze") return this._snoozeReferences(stableKeys, options);
+    const keys = normalizeStableKeyList(stableKeys);
     if (!keys.length || (bulk && !bulk.supported(normalizedAction))) return {count: 0, unsupported: Boolean(normalizedAction)};
     const actionKeys = bulk?.requiresSingle(normalizedAction) ? keys.slice(0, 1) : keys;
     const refs = actionKeys.map(key => this._data.refs[key]).filter(Boolean);
@@ -4434,7 +4437,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       this._refreshAllStates(true);
       return {count: refs.length};
     }
-    if (normalizedAction === "snooze") return this._snoozeReferences(actionKeys, normalizedOptions);
     if (normalizedAction === "wake") return this._wakeReferences(actionKeys);
     if (normalizedAction === "dismissReminder") return this._acknowledgeReminders(actionKeys);
     if (normalizedAction === "trackNoReply") return this._setNoReplyTracking(actionKeys, {...normalizedOptions, enabled: true});
@@ -4863,10 +4865,9 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     assertStructuredInput(options, "Options de mise en veille", {maxBytes: 64 * 1024, maxNodes: 1000});
     const keys = normalizeStableKeyList(stableKeys).slice(0, MAX_BULK_KEYS);
     const refs = keys.map(key => this._data.refs[key]).filter(Boolean);
-    if (!refs.length) return {count: 0, snoozed: false};
+    if (!refs.length) return {count: 0, snoozed: false, until: 0};
     const now = Date.now();
-    const duration = clampNumber(options.durationMs, 60_000, 30 * DAY_MS, 3_600_000);
-    const requestedUntil = Number(options.until) || 0;
+    const {durationMs: duration, until: requestedUntil} = PIN_MODULES.PinBulk.normalizeOptions("snooze", options);
     const until = requestedUntil > now ? Math.min(requestedUntil, now + 30 * DAY_MS) : now + duration;
     this._pushUndo("Mise en veille");
     for (const ref of refs) {
@@ -4917,8 +4918,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
   }
 
   _snoozeReminder(stableKey, durationMs) {
-    const result = this._snoozeReferences([boundedText(stableKey, 8192)], {durationMs});
-    return {snoozed: Boolean(result.count), until: result.until || 0, count: result.count || 0};
+    return this._snoozeReferences([stableKey], {durationMs});
   }
 
   _applyCompletedRetention() {

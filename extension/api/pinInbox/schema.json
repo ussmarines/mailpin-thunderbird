@@ -347,22 +347,6 @@
         ]
       },
       {
-        "name": "snoozeReminder",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "stableKey",
-            "type": "string",
-            "maxLength": 8192
-          },
-          {
-            "name": "durationMs",
-            "type": "number"
-          }
-        ]
-      },
-      {
         "name": "runCompatibilityCheck",
         "type": "function",
         "async": true,

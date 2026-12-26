@@ -15,7 +15,7 @@ functions = {entry["name"]: entry for entry in schema.get("functions", [])}
 retired = {
     "getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
     "openReference", "createCalendarItem", "setWorkflowStatus",
-    "importConfiguration", "deleteTemplate",
+    "importConfiguration", "deleteTemplate", "snoozeReminder",
 }
 implementation = SCHEMA_PATH.with_name("implementation.js").read_text(encoding="utf-8")
 exports = re.findall(r"^\s+(\w+): ready\(", implementation, re.MULTILINE)

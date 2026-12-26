@@ -28,7 +28,7 @@ for token in (
     "enableAutomaticNoReplyTracking", "noReplyCancelOnIncomingReply", "noReplyDefaultDays",
     "enableSmartViews", "enableBulkActions", "enableHealthCenter", "enableDiagnostics",
     "panelVirtualizationThreshold", "cardCache", "PIN_MODULES.PinPerformance?.listSignature",
-    "PIN_MODULES.PinMigrations?.analyze", "PIN_MODULES.PinHealth?.build", "PIN_MODULES.PinProviders?.matrix", "bulk?.normalizeKeys",
+    "PIN_MODULES.PinMigrations?.analyze", "PIN_MODULES.PinHealth?.build", "PIN_MODULES.PinProviders?.matrix", "PIN_MODULES.PinBulk.normalizeKeys",
 ):
     assert token in impl or token in options, token
 
