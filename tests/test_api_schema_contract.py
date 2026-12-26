@@ -23,6 +23,9 @@ exports = re.findall(r"^\s+(\w+): ready\(", implementation, re.MULTILINE)
 assert len(exports) == len(set(exports)) == len(schema["functions"])
 assert set(exports) == set(functions), set(exports) ^ set(functions)
 assert retired.isdisjoint(functions)
+for obsolete in ("_createCase", "_deleteCase", "_createTemplate", "_updateTemplate",
+                 "_deleteTemplate", "_deleteLinkedCaseCalendarItem"):
+    assert not re.search(rf"\b{obsolete}\b", implementation), obsolete
 assert {"getConfiguration", "getDashboardData", "exportDiagnosticBundle", "performReferenceAction"} <= functions.keys()
 assert "WorkflowOptions" not in types
 assert "TemplateDetails" not in types
