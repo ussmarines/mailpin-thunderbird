@@ -163,6 +163,10 @@ function checklistElement(item) {
 
 function downloadJson(filename, data) {
   const blob = new Blob([JSON.stringify(data, null, 2)], {type: "application/json"});
+  downloadBlob(filename, blob);
+}
+
+function downloadBlob(filename, blob) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
@@ -676,15 +680,110 @@ function renderCases() {
   }
 }
 
+const HISTORY_PAGE_SIZE = 50;
+let historyRows = [];
+let historyMatches = [];
+let historyPage = 0;
+let historyReady = false;
+
+function actionLabel(action) {
+  const keys = new Map([
+    ["completed", "histDone"], ["unpin", "histUnpin"], ["reply-unpin", "histReply"],
+    ["archive-unpin", "histArchive"], ["delete", "histDeleted"], ["merge-related", "histMerge"],
+    ["retention", "histRetention"]
+  ]);
+  return keys.has(action) ? msg(keys.get(action), action) : action;
+}
+
+function historyOptions(id, label, entries) {
+  const control = $(id);
+  const previous = control.value;
+  control.replaceChildren(option("", label), ...entries.map(([key, text]) => option(key, text)));
+  if (entries.some(([key]) => key === previous)) control.value = previous;
+}
+
+async function loadHistory(generation) {
+  historyReady = false;
+  historyRows = historyMatches = [];
+  $("history-rows").replaceChildren();
+  $("history-count").textContent = msg("histLoading", "Loading history…");
+  for (const id of ["history-prev", "history-next", "history-export"]) $(id).disabled = true;
+  try {
+    const rows = await api.pinInbox.getHistory({limit: 5000});
+    if (generation !== loadGeneration || current.view !== "history") return;
+    const cases = new Map(current.cases.map(item => [item.id, item.name]));
+    const actions = new Map();
+    for (const item of rows) {
+      if (item.caseId && !cases.has(item.caseId)) cases.set(item.caseId, msg("histUnknown", "Missing case · $1", [item.caseId]));
+      if (item.action && !actions.has(item.action)) actions.set(item.action, actionLabel(item.action));
+    }
+    historyOptions("history-case", msg("histCases", "All cases"), [...cases]);
+    historyOptions("history-action", msg("histActions", "All actions"), [...actions]);
+    historyRows = rows;
+    historyReady = true;
+    filterHistory();
+  } catch {
+    if (generation === loadGeneration) $("history-count").textContent = msg("histError", "Unable to load history.");
+  }
+}
+
+function filterHistory() {
+  if (!historyReady) return;
+  const normalize = value => value.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const search = normalize($("history-search").value.trim());
+  const caseId = $("history-case").value;
+  const action = $("history-action").value;
+  const days = Number($("history-period").value);
+  const since = days ? Date.now() - days * 86400000 : 0;
+  historyMatches = historyRows.filter(item =>
+    (!caseId || item.caseId === caseId) && (!action || item.action === action) &&
+    item.completedAt >= since && (!search || normalize([item.subject, item.author, item.accountName,
+      item.action, actionLabel(item.action)].join(" ")).includes(search)));
+  historyPage = 0;
+  renderHistory();
+}
+
+function historyExportRows() {
+  return $("history-scope").value === "all" ? historyRows : historyMatches;
+}
+
 function renderHistory() {
-  const host = $("history");
+  if (!historyReady) return;
+  const host = $("history-rows");
   host.replaceChildren();
-  if (!current.history?.length) { host.append(createEmpty(msg("noHistory", "Aucun élément dans l’historique."))); return; }
-  for (const item of current.history) {
+  const start = historyPage * HISTORY_PAGE_SIZE;
+  const count = historyMatches.length;
+  const end = Math.min(start + HISTORY_PAGE_SIZE, count);
+  $("history-count").textContent = count ? msg("histPage", "$1–$2 of $3", [start + 1, end, count].map(String)) : msg("noHistory", "No history.");
+  $("history-prev").disabled = !start;
+  $("history-next").disabled = end >= count;
+  $("history-export").disabled = !historyExportRows().length;
+  for (const item of historyMatches.slice(start, end)) {
     const entry = node("article", "history-entry");
     entry.append(node("strong", "", item.subject || msg("noSubject", "(sans objet)")));
-    entry.append(node("div", "history-meta", [item.author, item.accountName, item.action, formatDate(item.completedAt)].filter(Boolean).join(" · ")));
+    const duration = item.durationMs ? formatDurationDays(item.durationMs) + " " + msg("days", "days") : "";
+    entry.append(node("div", "history-meta", [item.author, item.accountName, actionLabel(item.action), formatDate(item.completedAt), duration].filter(Boolean).join(" · ")));
     host.append(entry);
+  }
+}
+
+function exportHistory() {
+  const rows = historyExportRows();
+  if (!historyReady || !rows.length) return;
+  const filename = "mailpin-history-" + new Date().toISOString().slice(0, 10);
+  try {
+    if ($("history-format").value === "JSON") return downloadJson(filename + ".json", rows);
+    const columns = [...new Set(rows.flatMap(row => Object.keys(row)))];
+    const cell = value => {
+      const text = String(value ?? "");
+      const safe = /^[\s\u0000-\u001f]*[=+\-@＝＋－＠]/u.test(text) ? "'" + text : text;
+      return '"' + safe.replaceAll('"', '""') + '"';
+    };
+    const lines = [columns.map(cell).join(",")];
+    for (const row of rows) lines.push(columns.map(key => cell(row[key])).join(","));
+    downloadBlob(filename + ".csv", new Blob(["\uFEFF", lines.join("\r\n")], {type:"text/csv;charset=utf-8"}));
+  } catch {
+    setStatus(msg("histExportError", "Unable to prepare the file."), "error");
   }
 }
 
@@ -791,7 +890,6 @@ function render() {
   renderKanban();
   renderCases();
   renderReview();
-  renderHistory();
   renderHealth();
   renderActivity();
   setView(current.view || "today");
@@ -821,6 +919,7 @@ async function load({silent = false} = {}) {
     $("search").value = data.search || options.search || "";
     selected.forEach(key => { if (!(data.items || []).some(item => item.stableKey === key)) selected.delete(key); });
     render();
+    if (data.view === "history") void loadHistory(generation);
     $("fatal-error").hidden = true;
     if (!silent) clearStatus();
     return true;
@@ -1054,6 +1153,16 @@ async function handleActionClick(event) {
 }
 
 function bindEvents() {
+  $("history-search").addEventListener("input", filterHistory);
+  for (const id of ["history-case", "history-action", "history-period"]) $(id).addEventListener("change", filterHistory);
+  $("history-reset").addEventListener("click", () => {
+    for (const id of ["history-search", "history-case", "history-action", "history-period"]) $(id).value = "";
+    filterHistory();
+  });
+  $("history-prev").addEventListener("click", () => { historyPage--; renderHistory(); });
+  $("history-next").addEventListener("click", () => { historyPage++; renderHistory(); });
+  $("history-scope").addEventListener("change", renderHistory);
+  $("history-export").addEventListener("click", exportHistory);
   $("status-close").addEventListener("click", clearStatus);
   $("retry").addEventListener("click", () => load());
   $("refresh").addEventListener("click", () => load());

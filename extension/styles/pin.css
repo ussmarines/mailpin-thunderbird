@@ -152,14 +152,20 @@
 .pin-mails-reminder-center[hidden] {
   display: none !important;
 }
-.pin-mails-reminder-heading,
 .pin-mails-reminder-row,
 .pin-mails-reminder-actions {
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.pin-mails-reminder-heading { justify-content: space-between; }
+.pin-mails-reminder-heading {
+  display: list-item;
+  cursor: pointer;
+  padding: 3px 4px;
+  line-height: 1.5;
+}
+.pin-mails-reminder-heading:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.pin-mails-reminder-heading .pin-mails-reminder-count { margin-inline-start: 6px; }
 .pin-mails-reminder-count {
   min-inline-size: 20px;
   padding: 1px 6px;
@@ -1700,13 +1706,22 @@ tr[data-pin-mails-pinned] .pin-mails-independent-button:focus-visible::before {
   background: color-mix(in srgb, var(--pin-mails-header-bg) 68%, transparent);
 }
 
+/* Reserve room for pins while the reminder queue is folded. */
+.pin-mails-reminder-center:not([open]) {
+  padding-block: 2px;
+}
+.pin-mails-reminder-center:not([hidden]):not([open]) + .pin-mails-panel-list .pin-mails-card {
+  padding-block: 4px;
+  gap: 2px;
+}
 .pin-mails-reminder-center {
-  gap: 5px;
+  display: block;
   padding: 7px 8px;
   background: color-mix(in srgb, var(--mp-color-warning-background) 42%, var(--pin-mails-panel-bg));
 }
 
 .pin-mails-reminder-row {
+  margin-block-start: 5px;
   border-color: color-mix(in srgb, var(--mp-color-warning-foreground) 16%, var(--pin-mails-border));
   border-radius: var(--mp-radius-organic-sm);
 }

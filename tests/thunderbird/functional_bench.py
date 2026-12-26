@@ -318,6 +318,14 @@ const initialPanelScope = arguments[2] === "selectedAccounts" ? "selectedAccount
         {stableKey:ref.stableKey,payload:JSON.stringify(ref),updatedAt:Number(ref.updatedAt)||now}
       );
     }
+    if (volume === 50) {
+      for (let index = 0; index < 530; index++) {
+        const entry = {id:"log-" + index, stableKey:"synthetic-" + index, completedAt:now - 100000 + index,
+          subject:"Journal " + index, author:"Local", caseId:"bench-case-" + (index % 2), action:"completed"};
+        await database.execute("INSERT INTO history(history_id,stable_key,payload,completed_at) VALUES(:id,:key,:payload,:t)",
+          {id:entry.id, key:entry.stableKey, payload:JSON.stringify(entry), t:entry.completedAt});
+      }
+    }
     for (let index = 0; index < groups.length; index++) {
       await database.execute("INSERT INTO groups_data(group_id,payload,sort_order) VALUES(:id,:payload,:sortOrder)", {id:groups[index].id,payload:JSON.stringify(groups[index]),sortOrder:index});
     }
@@ -861,6 +869,15 @@ const fullFunctional = Boolean(arguments[1]);
       try { await save(base, patch); } catch { failed = true; }
       if (!failed) throw new Error("Unsafe configuration accepted");
     };
+    if (expected === 50) {
+      const historyRows = await api.getHistory({search:"Journal", limit:5000});
+      if (historyRows.length !== 530 || historyRows[0].id !== "log-529" ||
+          (await api.getHistory({})).length !== 500 || (await api.getHistory()).length !== 500 ||
+          (await api.getHistory({search:"Journal", caseId:"bench-case-0"})).length !== 265) {
+        throw new Error("History limit, ordering or case filter failed");
+      }
+      checks.push("history-optional-fields");
+    }
     const caseId = "bench-case-revision";
     const templateId = "bench-template-revision";
     const created = await save(configuration, {
@@ -891,13 +908,29 @@ const fullFunctional = Boolean(arguments[1]);
     await save(removed, {rules:configuration.rules, templates:configuration.templates, removedTemplateIds:[templateId],
       settings:{enableCases:configuration.settings.enableCases, enableTemplates:configuration.settings.enableTemplates}});
     checks.push("entity-revision-and-deletion");
-    for (const view of ["today", "list", "kanban", "cases", "review", "history", "health"]) {
-      doc.querySelector(`[data-view="${view}"]`).click(); await sleep(300);
+    const waitFor = async (predicate, label) => {
+      const limit = Date.now() + 10000;
+      while (Date.now() < limit) { if (await predicate()) return; await sleep(100); }
+      throw new Error(`Dashboard calendar timeout: ${label}`);
+    };
+    const showView = async view => {
+      doc.querySelector(`[data-view="${view}"]`).click();
       const sectionId = view === "list" ? "items" : view;
-      if (doc.getElementById(sectionId)?.hidden) throw new Error(`Dashboard view ${view} stayed hidden`);
+      await waitFor(() => doc.getElementById(sectionId)?.hidden === false, `Dashboard view ${view}`);
+    };
+    for (const view of ["today", "list", "kanban", "cases", "review", "history", "health"]) {
+      await showView(view);
+      if (view === "history" && expected === 50) {
+        await waitFor(() => doc.querySelectorAll("#history-rows .history-entry").length === 50, "history page");
+        const query = doc.getElementById("history-search");
+        query.value = "Journal 529";
+        query.dispatchEvent(new Event("input", {bubbles:true}));
+        if (doc.querySelectorAll("#history-rows .history-entry").length !== 1) throw new Error("History search failed");
+        doc.getElementById("history-reset").click();
+      }
       checks.push(`view-${view}`);
     }
-    doc.querySelector('[data-view="list"]').click(); await sleep(300);
+    await showView("list");
     const search = doc.getElementById("search");
     search.value = `Needle-${expected - 1}`;
     search.dispatchEvent(new Event("input", {bubbles:true}));
@@ -918,11 +951,6 @@ const fullFunctional = Boolean(arguments[1]);
     doc.getElementById("refresh").click(); await sleep(300);
     checks.push("search", "smart-view", "saved-view", "multi-select", "bulk-priority", "command-palette", "refresh");
 
-    const waitFor = async (predicate, label) => {
-      const limit = Date.now() + 10000;
-      while (Date.now() < limit) { if (await predicate()) return; await sleep(100); }
-      throw new Error(`Dashboard calendar timeout: ${label}`);
-    };
     const localParts = timestamp => {
       const date = new Date(timestamp);
       const pad = value => String(value).padStart(2, "0");
@@ -1151,6 +1179,17 @@ const dark = Boolean(arguments[0]);
   const cards = [...(panel?.querySelectorAll(".pin-mails-card") || [])];
   if (!panel || cards.length < 2) throw new Error("Two panel cards are not available for theme evidence");
   const list = panel.querySelector(".pin-mails-panel-list");
+  const reminders = panel.querySelector(".pin-mails-reminder-center");
+  if (reminders && !reminders.hidden) {
+    const summary = reminders.querySelector("summary");
+    if (!summary || reminders.open) throw new Error("Missing compact reminder disclosure");
+    summary.click();
+    if (!reminders.open || !reminders.querySelector("[data-reminder-action]")?.getClientRects().length) {
+      throw new Error("Reminder actions unavailable");
+    }
+    summary.click();
+    if (reminders.open) throw new Error("Reminder disclosure did not close");
+  }
   const listRect = list.getBoundingClientRect();
   const ordinaryCards = cards.filter(card => !card.querySelector(".pin-mails-note") && !card.querySelector(".pin-mails-checklist"));
   const densityCards = (ordinaryCards.length >= 2 ? ordinaryCards : cards)

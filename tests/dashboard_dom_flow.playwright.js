@@ -76,6 +76,10 @@ async page => {
             }
             return {...clone(baseData), search: options.search || "", smartView: options.smartView || "all", view: options.view || "today", reviewMode: options.reviewMode || "daily", review: {...clone(review), mode: options.reviewMode || "daily"}};
           };
+          if (name === "getHistory") return async () => Array.from({length:105}, (_, index) => ({
+            ...baseData.history[0], subject:index ? "Journal " + index : "=SUM(42)", caseId:index % 2 ? "old-case" : "",
+            action:index % 2 ? "unpin" : "completed", completedAt:now - index * 86400000
+          }));
           if (name === "getCalendars") return async () => clone(globalThis.__mailperchCalendars);
           if (name === "performReferenceAction") return async (keys, action, options) => { globalThis.__mailperchDashboardActions.push({keys, action, options}); return {count: keys.length}; };
           if (name === "getHealthReport") return async () => clone(baseData.health);
@@ -100,6 +104,33 @@ async page => {
   assert(await page.locator("#reminder-center .reminder-item").count() === 1, "Reminder center must render its actionable item");
 
   const viewSections = {today: "today", list: "items", kanban: "kanban", cases: "cases", review: "review", history: "history", health: "health"};
+  await page.locator('[data-view="history"]').click();
+  await page.waitForSelector("#history-next:enabled");
+  assert(await page.locator(".history-entry").count() === 50, "History page size");
+  await page.click("#history-next");
+  assert((await page.locator(".history-entry").first().textContent()).includes("Journal 50"), "Next history page");
+  await page.selectOption("#history-case", "old-case");
+  await page.selectOption("#history-action", "unpin");
+  await page.fill("#history-search", "Journal 103");
+  assert(await page.locator(".history-entry").count() === 1, "Combined history filters");
+  await page.evaluate(() => {
+    URL.createObjectURL = blob => { globalThis.testExport = blob; return "blob:local"; };
+    HTMLAnchorElement.prototype.click = function() {};
+  });
+  await page.selectOption("#history-format", "JSON");
+  await page.click("#history-export");
+  const filtered = await page.evaluate(async () => JSON.parse(await globalThis.testExport.text()));
+  assert(filtered.length === 1 && filtered[0].subject === "Journal 103", "Filtered JSON");
+  await page.selectOption("#history-format", "CSV");
+  await page.selectOption("#history-scope", "all");
+  await page.click("#history-export");
+  const csv = await page.evaluate(() => globalThis.testExport.text());
+  assert(csv.split("\r\n").length === 106 && csv.includes("'=SUM(42)"), "Full CSV across pages and formula guard");
+  await page.selectOption("#history-period", "7");
+  assert(await page.locator(".history-entry").count() === 0, "Period filter");
+  await page.click("#history-reset");
+  assert(await page.locator("#history-prev").isDisabled(), "Reset history page");
+  assert(await page.locator("#search").inputValue() === "", "Keep pin search independent");
   for (const view of Object.keys(viewSections)) {
     await page.locator(`[data-view="${view}"]`).click();
     await page.waitForFunction(sectionId => !document.getElementById(sectionId).hidden, viewSections[view]);

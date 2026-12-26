@@ -97,7 +97,32 @@
               <section id="kanban" class="kanban" aria-label="Vue Kanban" data-i18n-aria-label="viewKanban" hidden></section>
               <section id="cases" class="case-board" aria-label="Affaires" data-i18n-aria-label="viewCases" hidden></section>
               <section id="review" class="review-board" aria-label="Revue de suivi" data-i18n-aria-label="reviewHeading" hidden></section>
-              <section id="history" class="history-board" aria-label="Historique" data-i18n-aria-label="viewHistory" hidden></section>
+              <section id="history" class="history-board" aria-label="Historique" data-i18n-aria-label="viewHistory" hidden>
+                <div class="history-tools">
+                  <label><span data-i18n="histFind">Rechercher dans l’historique</span><input id="history-search" type="search" maxlength="500" autocomplete="off"></label>
+                  <label><span data-i18n="case">Affaire</span><select id="history-case"></select></label>
+                  <label><span data-i18n="histAction">Action</span><select id="history-action"></select></label>
+                  <label><span data-i18n="histDates">Période</span><select id="history-period">
+                    <option value="" data-i18n="histPeriod">Toutes les périodes</option>
+                    <option value="7" data-i18n="histWeek">7 derniers jours</option>
+                    <option value="30" data-i18n="histMonth">30 derniers jours</option>
+                    <option value="365" data-i18n="histYear">365 derniers jours</option>
+                  </select></label>
+                  <button type="button" class="button secondary" id="history-reset" data-i18n="histClear">Réinitialiser</button>
+                </div>
+                <div class="history-controls">
+                  <span id="history-count" role="status"></span>
+                  <button type="button" id="history-prev" class="button secondary" data-i18n="histBack">Précédent</button>
+                  <button type="button" id="history-next" class="button secondary" data-i18n="histNext">Suivant</button>
+                  <select id="history-scope" data-i18n-aria-label="histScope" aria-label="Données à exporter">
+                    <option value="filtered" data-i18n="histFiltered">Résultats filtrés</option>
+                    <option value="all" data-i18n="histAll">Tout l’historique conservé</option>
+                  </select>
+                  <select id="history-format" data-i18n-aria-label="histFormat" aria-label="Format du fichier"><option>CSV</option><option>JSON</option></select>
+                  <button type="button" id="history-export" class="button primary" data-i18n="histExport">Exporter</button>
+                </div>
+                <div id="history-rows"></div>
+              </section>
               <section id="health" class="health-board" aria-label="Centre de santé" data-i18n-aria-label="viewHealth" hidden></section>
             </div>
     </div>
