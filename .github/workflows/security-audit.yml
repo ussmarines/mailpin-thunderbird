@@ -49,13 +49,13 @@ jobs:
           [[ "$PROFILE" == full ]] && args+=(--history)
           python3 .github/scripts/security_guard.py "${args[@]}"
 
-      - name: Install verified Opengrep 2.1.0
+      - name: Install verified Opengrep 2.2.0
         shell: bash
         run: |
           curl -fsSL \
-            "https://github.com/opengrep/opengrep/releases/download/v2.1.0/opengrep_linux_x86" \
+            "https://github.com/opengrep/opengrep/releases/download/v2.2.0/opengrep_linux_x86" \
             -o "$RUNNER_TEMP/opengrep"
-          echo "d6a68a84c01a3d8ee933f60847decf1b4d0fd7791a26833b32b95922baf28974  $RUNNER_TEMP/opengrep" \
+          echo "c5c4eaa125fb86348107e90faedee4fb8dfcd69b02eede3d035a7dd798e73a74  $RUNNER_TEMP/opengrep" \
             | sha256sum -c --strict
           chmod 0755 "$RUNNER_TEMP/opengrep"
 
