@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-15T17:51:44Z",
+  "recorded_at": "2026-12-26T10:40:04Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -124,18 +124,16 @@
     {
       "id": "local-dependency-maintenance",
       "result": "success",
-      "validated_commit": "462a784a8691a79f7695d587cb7816a45c467c78",
-      "working_tree_patch_id": "96f62703add05e631278695da30bbed6987474d0",
-      "validated_at": "2026-12-15T17:34:09Z",
-      "command": "Targeted CI/security guards; npm run ci; install-security-tools.ps1 in isolated LOCALAPPDATA; Opengrep project scan, Trivy filesystem scan and zizmor --offline; Linux asset SHA-256 verification and published XPI payload comparison",
+      "validated_commit": "22f68db2de5e6a57b0609f35de5a36bba0e598cf",
+      "working_tree_patch_id": "a6f7a915a0730cac334e2187fcb5bb5eed692447",
+      "validated_at": "2026-12-26T10:40:04Z",
+      "command": "npm run ci on tracked snapshot; SHA-256 verification of both Opengrep assets; Windows project scan and published XPI comparison",
       "environment": {
         "os": "Windows",
-        "node": "26.8.1",
-        "npm": "11.19.0",
-        "python": "3.14.6",
-        "opengrep": "2.1.0",
-        "trivy": "0.77.0",
-        "zizmor": "1.33.1"
+        "node": "26.15.0",
+        "npm": "11.21.3",
+        "python": "3.14.11",
+        "opengrep": "2.2.0"
       },
       "invalidates_on": [
         "extension/**",
@@ -149,32 +147,25 @@
       "evidence": {
         "kind": "local-dependency-validation",
         "xpi_comparison": "All 51 XPI entries match the published 1.7.15 payload.",
-        "scanner_scope": "Opengrep reported no findings or errors; zizmor offline exited 0; Trivy exited 0 with no detected language or configuration targets.",
-        "limits": "Linux binaries were downloaded and verified on Windows. The updated GitHub workflows and the Thunderbird runtime were not executed for this patch."
+        "scanner_scope": "Windows Opengrep project rules on extension, scripts, tests, tools and .github. No findings or errors.",
+        "limits": "Linux asset verified only. Manual workflow and Thunderbird runtime not exercised locally."
       },
       "patch_scope": [
-        ".github/workflows/ci.yml",
-        ".github/workflows/release.yml",
         ".github/workflows/security-audit.yml",
-        ".github/workflows/thunderbird-functional-bench.yml",
-        ".github/workflows/thunderbird-smoke.yml",
-        "tests/test_cross_platform_ci.py",
-        "tests/test_security_guard.py",
-        "tests/test_security_hardening_3_2_4.py",
         "tools/security/install-security-tools.ps1"
       ]
     },
     {
       "id": "graphify-project-skill",
       "result": "success",
-      "validated_commit": "0d175e678d3b647049f3da17f53d3d00c847d07d",
-      "working_tree_patch_id": "0f2d938401c81d09d6e7d197e03387dea2736dde",
-      "validated_at": "2026-12-15T17:51:44Z",
-      "command": "Graphify version check; code-only graphify update, query and path on a temporary corpus; incremental graphify update and path; local policy, references and ignore checks; security guard; check_repo.py and test_cross_platform_ci.py on a tracked-file snapshot",
+      "validated_commit": "22f68db2de5e6a57b0609f35de5a36bba0e598cf",
+      "working_tree_patch_id": "832884246cc7bd0843f1eb9afc1fc74c853028c0",
+      "validated_at": "2026-12-26T10:40:04Z",
+      "command": "graphify --version; graphify extract . --code-only; graphify path greet hello; graphify query greet; npm run ci on tracked snapshot",
       "environment": {
         "os": "Windows",
-        "python": "3.14.6",
-        "graphify": "0.9.114"
+        "python": "3.14.11",
+        "graphify": "0.9.130"
       },
       "invalidates_on": [
         ".agents/skills/graphify/**",
@@ -187,20 +178,13 @@
       ],
       "evidence": {
         "kind": "local-graphify-code-only-smoke",
-        "runtime": "AST graph and report created; query and path matched source locations; graph bytes unchanged after querying; incremental update re-extracted one of two files.",
+        "runtime": "AST extraction yielded three nodes and three edges. Query located greet and path found the direct call to hello.",
         "scope": "Synthetic Python corpus only. No semantic backend, hook, watcher, strict mode or Thunderbird runtime exercised.",
-        "repository_check": "Passed on the tracked-file snapshot. In the working tree, check_repo.py reports CRLF in the excluded untracked local tools inventory."
+        "repository_check": "npm run ci passed on the tracked snapshot excluding the untracked local tools inventory."
       },
       "patch_scope": [
         ".agents/skills/graphify/.graphify_version",
-        ".agents/skills/graphify/SKILL.md",
-        ".agents/skills/graphify/references/add-watch.md",
-        ".agents/skills/graphify/references/exports.md",
-        ".agents/skills/graphify/references/extraction-spec.md",
-        ".agents/skills/graphify/references/github-and-merge.md",
-        ".agents/skills/graphify/references/hooks.md",
-        ".agents/skills/graphify/references/query.md",
-        ".agents/skills/graphify/references/update.md"
+        ".agents/skills/graphify/SKILL.md"
       ]
     }
   ]

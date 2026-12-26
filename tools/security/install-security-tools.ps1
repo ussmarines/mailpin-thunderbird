@@ -42,9 +42,9 @@ function Expand-CleanArchive([string]$Archive, [string]$Destination) {
 
 Write-Host 'Installation locale et vérifiée des outils de sécurité...' -ForegroundColor Cyan
 
-$OpenGrepVersion = '2.1.0'
+$OpenGrepVersion = '2.2.0'
 $OpenGrepArchive = Join-Path $DownloadRoot "opengrep-${OpenGrepVersion}_windows_x86.zip"
-Get-VerifiedFile -Uri "https://github.com/opengrep/opengrep/releases/download/v$OpenGrepVersion/opengrep_windows_x86.zip" -Destination $OpenGrepArchive -Sha256 'de250811f7209619e4fdafff55e5f13cb24a70c9cb0ea86435c2c92393ea04ab'
+Get-VerifiedFile -Uri "https://github.com/opengrep/opengrep/releases/download/v$OpenGrepVersion/opengrep_windows_x86.zip" -Destination $OpenGrepArchive -Sha256 '2e48572b683226f2ee4aa76dfc00e58118499e133a595c8bd2dd86c7aeac940c'
 $OpenGrepRoot = Join-Path $ToolRoot "opengrep-$OpenGrepVersion"
 Expand-CleanArchive -Archive $OpenGrepArchive -Destination $OpenGrepRoot
 $OpenGrepExe = Get-ChildItem -Path $OpenGrepRoot -Recurse -File -Filter 'opengrep.exe' | Select-Object -First 1
