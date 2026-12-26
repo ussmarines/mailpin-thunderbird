@@ -93,11 +93,6 @@
       try { return MailServices?.folderLookup?.getFolderForURL?.(uri) || null; } catch { return null; }
     }
 
-    function accountByKey(accountKey) {
-      const key = String(accountKey || "");
-      return accountList().find(account => accountKeyForAccount(account) === key) || null;
-    }
-
     function listFolderHeaders(folder, limit = 20_000) {
       const headers = [];
       const boundedLimit = Math.min(100_000, Math.max(1, Number(limit) || 20_000));
@@ -276,7 +271,6 @@
       accountForFolder,
       accountKeyForFolder,
       accountNameForFolder,
-      accountByKey,
       folderForURL,
       listFolderHeaders,
       headerExists,
