@@ -68,7 +68,7 @@ MailPin is aimed at people who use Thunderbird as a working inbox and need more 
 - **Public extension ID:** `ussmarines.mailpin@addons.thunderbird.net`
 - **Repository:** https://github.com/ussmarines/mailpin-thunderbird
 
-MailPin 1.8.0 adds paginated history, full history export and editing for saved views. It targets Thunderbird 153.0–162.*. See the [validation report](VALIDATION_REPORT_1.8.0.md).
+MailPin 1.8.0 adds paginated history, full history export and editing for saved views. It targets Thunderbird 153.0–162.*. See the [validation report](docs/reports/VALIDATION_REPORT.md).
 
 ## Privacy & security
 
@@ -76,8 +76,8 @@ MailPin makes **no runtime network calls** and contains no telemetry, advertisin
 
 - [Privacy policy](PRIVACY.md)
 - [Security policy](SECURITY.md)
-- [Security audit — 1.8.0 ](SECURITY_AUDIT_1.8.0.md)
-- [Validation report — 1.8.0 ](VALIDATION_REPORT_1.8.0.md)
+- [Security audit — 1.8.0 ](docs/reports/SECURITY_AUDIT.md)
+- [Validation report — 1.8.0 ](docs/reports/VALIDATION_REPORT.md)
 - [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
 ## Build from source

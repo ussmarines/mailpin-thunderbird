@@ -225,7 +225,7 @@ Le smoke PR/main cible le binaire officiel Thunderbird 157.0.1, téléchargé de
 
 ## Candidate MailPin 1.7.12 — Thunderbird 159.0
 
-Le workflow `.github/workflows/thunderbird-smoke.yml` cible désormais le binaire officiel 159.0, téléchargé depuis l’archive Mozilla et vérifié par SHA-256. Le smoke sur le XPI candidat doit valider l’injection `about:3pane`, l’épinglage, l’état lu/non-lu et les compteurs, le Dashboard et le nettoyage. Aucun PASS de l’ancien smoke 158 n’est transposé à 159. Les tests fournisseur/Agenda distant, multi-OS et accessibilité assistée restent indépendants. Preuves à consigner dans `../VALIDATION_REPORT_1.7.12.md`.
+Le workflow `.github/workflows/thunderbird-smoke.yml` cible désormais le binaire officiel 159.0, téléchargé depuis l’archive Mozilla et vérifié par SHA-256. Le smoke sur le XPI candidat doit valider l’injection `about:3pane`, l’épinglage, l’état lu/non-lu et les compteurs, le Dashboard et le nettoyage. Aucun PASS de l’ancien smoke 158 n’est transposé à 159. Les tests fournisseur/Agenda distant, multi-OS et accessibilité assistée restent indépendants. Preuves à consigner dans [VALIDATION_REPORT_1.7.12.md](https://github.com/ussmarines/mailpin-thunderbird/blob/168608abf6516271f7440975970a2ba3a55723a3/VALIDATION_REPORT_1.7.12.md).
 
 ### Preuve de publication — MailPin 1.7.12
 

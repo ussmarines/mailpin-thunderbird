@@ -20,11 +20,11 @@ Sur un profil jetable Thunderbird 160.0 et sur le XPI exact : vérifier au déma
 
 ## Release 1.7.12 — Thunderbird 159.0
 
-Sur profil jetable avec le XPI candidat : installer l'extension, vérifier injection unique `about:3pane`, épinglage/désépinglage, compteur de non-lus et état lu inchangés, Dashboard/Options, persistance au cold start, Quick Filter, menus/tags et Agenda facultatif, désinstallation/nettoyage. Le smoke réel Linux Thunderbird 159.0 `40755718258` est PASS sur la cible publiée, sans profil personnel. Les fournisseurs distants, macOS et la recette humaine restent non vérifiés. Voir `../VALIDATION_REPORT_1.7.12.md`.
+Sur profil jetable avec le XPI candidat : installer l'extension, vérifier injection unique `about:3pane`, épinglage/désépinglage, compteur de non-lus et état lu inchangés, Dashboard/Options, persistance au cold start, Quick Filter, menus/tags et Agenda facultatif, désinstallation/nettoyage. Le smoke réel Linux Thunderbird 159.0 `40755718258` est PASS sur la cible publiée, sans profil personnel. Les fournisseurs distants, macOS et la recette humaine restent non vérifiés. Voir [VALIDATION_REPORT_1.7.12.md](https://github.com/ussmarines/mailpin-thunderbird/blob/168608abf6516271f7440975970a2ba3a55723a3/VALIDATION_REPORT_1.7.12.md).
 
 ## Release 1.7.11 — Thunderbird 158.0
 
-Les critères C/D synthétiques exécutés sous Windows et le smoke Linux 158 sont consignés dans `../VALIDATION_REPORT_1.7.11.md`. Les fournisseurs réseau, macOS et l’accessibilité assistée restent à valider séparément. Les validations ci-dessous de 1.7.10 restent historiques et ne prouvent pas 158.
+Les critères C/D synthétiques exécutés sous Windows et le smoke Linux 158 sont consignés dans [VALIDATION_REPORT_1.7.11.md](https://github.com/ussmarines/mailpin-thunderbird/blob/168608abf6516271f7440975970a2ba3a55723a3/VALIDATION_REPORT_1.7.11.md). Les fournisseurs réseau, macOS et l’accessibilité assistée restent à valider séparément. Les validations ci-dessous de 1.7.10 restent historiques et ne prouvent pas 158.
 
 ## Recette 1.7.10 — Thunderbird 157.0.1
 

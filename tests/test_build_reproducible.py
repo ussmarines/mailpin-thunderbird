@@ -68,15 +68,14 @@ with tempfile.TemporaryDirectory() as directory:
     module.create_source_zip(source_first)
     module.create_source_zip(source_second)
     assert hashlib.sha256(source_first.read_bytes()).digest() == hashlib.sha256(source_second.read_bytes()).digest()
-    version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
     with zipfile.ZipFile(source_first) as archive:
         assert all(info.create_system == 3 for info in archive.infolist())
         names = set(archive.namelist())
         assert "AGENTS.md" in names
         assert "extension/manifest.json" in names
         assert "release/BUILD_INSTRUCTIONS.md" in names
-        assert f"SECURITY_AUDIT_{version}.md" in names
-        assert f"VALIDATION_REPORT_{version}.md" in names
+        assert "docs/reports/SECURITY_AUDIT.md" in names
+        assert "docs/reports/VALIDATION_REPORT.md" in names
         assert "dist/.gitkeep" in names
         assert not any(name.startswith(".git/") for name in names)
         assert not any(name.startswith("dist/") and name != "dist/.gitkeep" for name in names)
@@ -120,26 +119,73 @@ with tempfile.TemporaryDirectory() as directory:
     assert history.returncode == 2, history.stdout + history.stderr
     assert "history scan requires a Git checkout" in history.stderr
 
-    # Ignored local material must not be selected merely because it is located
-    # below the repository root while the distribution is built.
-    ignored_extension_file = ROOT / "extension" / ".env"
-    ignored_source_file = ROOT / "profiles" / "personal-export.json"
-    ignored_source_file.parent.mkdir(exist_ok=True)
-    ignored_extension_file.write_text("MAILPERCH_TEST_SECRET=not-a-real-secret\n", encoding="utf-8")
-    ignored_source_file.write_text('{"account":"person@example.invalid"}\n', encoding="utf-8")
+    # Use a disposable Git checkout. Never write fixtures into a developer's profile.
+    fixture = Path(directory) / "fixture"
+    fixture.mkdir()
+
+    def git(*args):
+        subprocess.run(["git", *args], cwd=fixture, check=True, capture_output=True)
+
+    git("init", "-q")
+    (fixture / ".gitignore").write_text("dist/*\n.env\nprofiles/\n", encoding="utf-8")
+    ext = fixture / "extension"
+    ext.mkdir()
+    (ext / "manifest.json").write_text("{}", encoding="utf-8")
+    (ext / ".env").write_text("synthetic", encoding="utf-8")
+    (fixture / "profiles").mkdir()
+    (fixture / "profiles/personal-export.json").write_text("{}", encoding="utf-8")
+    for excluded in ("CI_LOG_001.txt", "SECURITY_AUDIT_1.7.14.md", "VALIDATION_REPORT_1.7.14.md"):
+        (fixture / excluded).write_text("fixture", encoding="utf-8")
+    git("add", ".")
+    original_root, original_extension = module.ROOT, module.EXTENSION
     try:
+        module.ROOT, module.EXTENSION = fixture, ext
         isolated_xpi = Path(directory) / "tracked-only.xpi"
         isolated_source = Path(directory) / "tracked-only-source.zip"
         module.create_xpi(isolated_xpi)
         module.create_source_zip(isolated_source)
         with zipfile.ZipFile(isolated_xpi) as archive:
-            assert ".env" not in archive.namelist()
+            assert archive.namelist() == ["manifest.json"]
         with zipfile.ZipFile(isolated_source) as archive:
-            assert "profiles/personal-export.json" not in archive.namelist()
+            expected = {".gitignore", "extension/manifest.json"}
+            assert set(archive.namelist()) == expected | {module.SOURCE_FILE_MANIFEST}
+            assert set(json.loads(archive.read(module.SOURCE_FILE_MANIFEST))) == expected
     finally:
-        ignored_extension_file.unlink(missing_ok=True)
-        ignored_source_file.unlink(missing_ok=True)
-        ignored_source_file.parent.rmdir()
+        module.ROOT, module.EXTENSION = original_root, original_extension
+
+    dist = fixture / "dist"
+    dist.mkdir()
+
+    def record(version, public="1.8.0"):
+        pair = module.build_pair(dist, version)
+        for file in pair:
+            file.write_bytes(file.name.encode())
+        module.rotate_builds(fixture, version, public)
+        return pair
+
+    unmanaged = dist / "MailPin_v1.0.0.xpi"
+    unmanaged.write_bytes(b"unmanaged")
+    modified = record("1.7.5")
+    modified[0].write_bytes(b"edited")
+    stable = record("1.8.0")
+    obsolete = record("1.9.0")
+    previous = record("1.10.0")
+    assert all(p.exists() for p in previous + obsolete + stable + modified)
+    current = record("1.11.0")
+    assert all(not p.exists() for p in obsolete)
+    assert all(p.exists() for p in current + previous + stable + modified)
+    assert modified[0].read_bytes() == b"edited"
+    assert unmanaged.read_bytes() == b"unmanaged"
+    git("add", "-f", previous[0].relative_to(fixture).as_posix())
+    record("1.12.0")
+    assert all(p.exists() for p in previous)
+    module.rotate_builds(fixture, "1.8.0", "1.8.0")
+    assert all(p.exists() for p in current)
+    ledger = dist / ".mailpin-builds.json"
+    ledger.write_text('{"../bad":[]}', encoding="utf-8")
+    record("1.13.0")
+    assert ledger.read_text(encoding="utf-8") == '{"../bad":[]}'
+    assert all(p.exists() for p in current)
 
 build_source = (ROOT / "scripts/build.py").read_text(encoding="utf-8")
 assert "source.is_symlink()" in build_source

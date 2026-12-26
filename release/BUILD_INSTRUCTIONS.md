@@ -10,4 +10,6 @@ npm run ci
 
 Livrables publiés : `dist/MailPin_v1.8.0.xpi`, `dist/MailPin_GitHub_Repository_v1.8.0.zip`, `dist/SHA256SUMS.txt`.
 
-Le XPI contient les sources lisibles de `extension/`. Le build depuis l'archive sans Git utilise `.mailpin-source-files.json`. Voir `../VALIDATION_REPORT_1.8.0.md`.
+Le XPI contient les sources lisibles de `extension/`. Le build depuis l'archive sans Git utilise `.mailpin-source-files.json`. Voir `../docs/reports/VALIDATION_REPORT.md`.
+
+Le [nettoyage automatique](../docs/reports/README.md) intervient après la construction complète dans un dépôt Git. La reconstruction hors Git depuis une archive ne lance aucune rotation.

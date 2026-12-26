@@ -25,7 +25,7 @@ MailPin turns important email into actionable follow-up **without replacing Thun
 
 ## Brand & interface
 
-MailPin 1.8.0 adds paginated history, full history export and editing for saved views. It targets Thunderbird 153.0–162.*. See the [validation report](VALIDATION_REPORT_1.8.0.md).
+MailPin 1.8.0 adds paginated history, full history export and editing for saved views. It targets Thunderbird 153.0–162.*. See the [validation report](docs/reports/VALIDATION_REPORT.md).
 
 ## Compatibility
 
@@ -71,8 +71,8 @@ MailPin has no runtime network call, telemetry, advertising or remote code. Full
 
 - [Privacy](PRIVACY.md)
 - [Security](SECURITY.md)
-- [Source security audit 1.8.0 ](SECURITY_AUDIT_1.8.0.md)
-- [Source validation report 1.8.0 ](VALIDATION_REPORT_1.8.0.md)
+- [Source security audit 1.8.0 ](docs/reports/SECURITY_AUDIT.md)
+- [Source validation report 1.8.0 ](docs/reports/VALIDATION_REPORT.md)
 - [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
 ## Documentation & support

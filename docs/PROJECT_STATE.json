@@ -101,7 +101,7 @@
     "runtimeWorkflow": ".github/workflows/thunderbird-smoke.yml",
     "runtimeScript": "tests/thunderbird/real_smoke.py",
     "browserStatus": "Four Chrome flows passed. Eight fixed-time dashboard and settings captures matched the baseline.",
-    "runtimeStatus": "Thunderbird 162.0 smoke, QA and CodeQL passed on the release target. See VALIDATION_REPORT_1.8.0.md."
+    "runtimeStatus": "Thunderbird 162.0 smoke, QA and CodeQL passed on the release target. See reports/VALIDATION_REPORT.md."
   },
   "latestPublicVersion": "1.8.0",
   "releaseStatus": "published"
