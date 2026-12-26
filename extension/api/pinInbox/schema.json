@@ -130,17 +130,6 @@
         "parameters": []
       },
       {
-        "name": "importConfiguration",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "configuration",
-            "$ref": "ConfigurationInput"
-          }
-        ]
-      },
-      {
         "name": "resetConfiguration",
         "type": "function",
         "async": true,
@@ -503,18 +492,6 @@
           {
             "name": "details",
             "$ref": "TemplateDetails"
-          }
-        ]
-      },
-      {
-        "name": "deleteTemplate",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "templateId",
-            "type": "string",
-            "maxLength": 512
           }
         ]
       },
