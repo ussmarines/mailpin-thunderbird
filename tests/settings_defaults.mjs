@@ -7,6 +7,9 @@ const source = fs.readFileSync(
   "utf8"
 );
 const context = {console, JSON, Object, Array, Set, String, Number, Boolean, Math};
+vm.runInNewContext(fs.readFileSync(
+  new URL("../extension/api/pinInbox/modules/values.js", import.meta.url), "utf8"
+), context, {filename: "values.js"});
 vm.runInNewContext(source, context, {filename: "settings.js"});
 
 const settings = context.PinSettings;
@@ -128,5 +131,8 @@ for (const item of schema) {
   assert.ok(["boolean", "number", "string", "array", "record"].includes(item.type));
   assert.ok(Object.prototype.hasOwnProperty.call(item, "defaultValue"));
 }
+
+const unsafeColors = JSON.parse('{"__proto__":"#123456","prototype":"#123456","constructor":"#123456","safe":"#123456"}');
+assert.deepEqual(normalize({accountColors: unsafeColors}).accountColors, {safe: "#123456"});
 
 console.log("Shared settings defaults and migration scenarios: OK");

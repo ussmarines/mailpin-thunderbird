@@ -89,13 +89,15 @@ retention_call = IMPLEMENTATION.index("this._applyCompletedRetention();", remind
 reminders_guard = IMPLEMENTATION.index("if (!this._settings?.enableReminders) return;", reminder_start)
 assert safe_mode_guard < retention_call < reminders_guard
 
+workflow = (EXT / "api/pinInbox/modules/workflow.js").read_text(encoding="utf-8")
+assert IMPLEMENTATION.count("PIN_MODULES.PinWorkflow.clearNoReplyState(ref)") >= 3
 for token in (
     "ref.noReplyTracking = false",
     "ref.noReplyAt = 0",
     "ref.noReplyStartedAt = 0",
     'ref.noReplyBaselineMessageId = ""',
 ):
-    assert token in IMPLEMENTATION, token
+    assert token in workflow, token
 
 for token in (
     'const SQLITE_LIST_TABLE_COLUMNS = Object.freeze({',

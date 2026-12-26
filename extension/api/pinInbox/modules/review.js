@@ -1,6 +1,8 @@
 (function(scope) {
   "use strict";
 
+  const {positiveMinimum, isCompleted} = scope.PinValues;
+
   const DAY = 86_400_000;
   const REVIEW_BUCKETS = Object.freeze([
     {id: "overdue", labelKey: "reviewOverdue", fallback: "En retard"},
@@ -18,17 +20,8 @@
     return date.getTime();
   }
 
-  function positiveMinimum(values) {
-    const candidates = values.map(Number).filter(value => Number.isFinite(value) && value > 0);
-    return candidates.length ? Math.min(...candidates) : 0;
-  }
-
   function dueFor(ref) {
     return positiveMinimum([ref?.followUpAt, ref?.dueAt, ref?.noReplyAt]);
-  }
-
-  function isCompleted(ref) {
-    return Boolean(ref?.completedAt || ref?.workflowStatus === "completed");
   }
 
   function isSnoozed(ref, now = Date.now()) {
@@ -45,7 +38,7 @@
     const snoozeUntil = Number(ref?.snoozeUntil || 0);
 
     if (isCompleted(ref)) return "completed";
-    if (snoozeUntil > now) return snoozeUntil < horizon ? "waking" : "snoozed";
+    if (isSnoozed(ref, now)) return snoozeUntil < horizon ? "waking" : "snoozed";
     if (ref?.noReplyTracking && Number(ref.noReplyAt || 0) > 0 && ref.noReplyAt <= now) return "noReply";
     if (due && due < now) return "overdue";
     if (due && due < tomorrow) return "today";

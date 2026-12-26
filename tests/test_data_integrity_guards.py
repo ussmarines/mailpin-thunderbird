@@ -12,8 +12,11 @@ messages_adapter = (ROOT / "extension/api/pinInbox/modules/thunderbird-messages.
 
 # Imported maps and stable keys must reject prototype-polluting names and use
 # own-property checks rather than inherited membership.
+values = (ROOT / "extension/api/pinInbox/modules/values.js").read_text(encoding="utf-8")
+assert 'const UNSAFE_RECORD_KEYS = new Set(["__proto__", "prototype", "constructor"])' in values
+assert "!UNSAFE_RECORD_KEYS.has(value)" in values
+assert "PIN_MODULES.PinValues" in impl
 for token in [
-    "UNSAFE_RECORD_KEYS",
     "isSafeRecordKey",
     "Object.prototype.hasOwnProperty.call",
     "uniqueStrings",

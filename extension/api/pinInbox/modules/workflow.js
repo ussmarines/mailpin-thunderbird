@@ -110,10 +110,6 @@
     return "active";
   }
 
-  function kanbanColumn(ref) {
-    return statusForReference(ref);
-  }
-
   function archiveRecord(ref, action, extra = {}) {
     const completedAt = Number(ref.completedAt || Date.now());
     return {
@@ -135,5 +131,5 @@
     };
   }
 
-  scope.PinWorkflow = Object.freeze({nextOccurrence, nextFutureOccurrence, clearNoReplyState, applyStatus, statusForReference, kanbanColumn, archiveRecord});
+  scope.PinWorkflow = Object.freeze({nextOccurrence, nextFutureOccurrence, clearNoReplyState, applyStatus, statusForReference, kanbanColumn: statusForReference, archiveRecord});
 })(this);

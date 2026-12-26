@@ -1,11 +1,9 @@
 (function(scope) {
   "use strict";
 
-  const DAY = 86_400_000;
+  const {isCompleted} = scope.PinValues;
 
-  function isCompleted(ref) {
-    return Boolean(ref?.completedAt || ref?.workflowStatus === "completed");
-  }
+  const DAY = 86_400_000;
 
   function responseState(ref) {
     if (!ref || isCompleted(ref)) return "none";

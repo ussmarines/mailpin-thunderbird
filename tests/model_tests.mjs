@@ -200,4 +200,12 @@ assert.equal(scope.PinCalendarHelpers.itemCaseId(item), "case");
 assert.equal(scope.PinCalendarHelpers.itemDueAt(item), 1234);
 assert.equal(scope.PinCalendarHelpers.itemCompleted(item), true);
 
+// The reset shared by imports, presets and workflow transitions preserves unrelated fields.
+const tracking = {stableKey: "keep", noReplyTracking: true, noReplyAt: 10,
+  noReplyStartedAt: 2, noReplyBaselineMessageId: "baseline"};
+scope.PinWorkflow.clearNoReplyState(tracking);
+assert.deepEqual(tracking, {stableKey: "keep", noReplyTracking: false, noReplyAt: 0,
+  noReplyStartedAt: 0, noReplyBaselineMessageId: ""});
+assert.equal(scope.PinWorkflow.kanbanColumn({workflowStatus: "waiting"}), "waiting");
+
 console.log("Model tests 3.2.8: OK");

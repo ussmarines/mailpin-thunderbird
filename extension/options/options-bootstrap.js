@@ -201,6 +201,7 @@
   void (async () => {
     try {
       mark("settings:requested");
+      await loadClassicScript("../api/pinInbox/modules/values.js");
       await loadClassicScript("../api/pinInbox/modules/settings.js");
       if (!globalThis.PinSettings) {
         const error = new Error("Settings registry did not initialize.");
