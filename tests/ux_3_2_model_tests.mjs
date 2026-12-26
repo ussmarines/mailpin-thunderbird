@@ -61,6 +61,11 @@ assert.deepEqual([...context.PinBulk.normalizeKeys([" a ", "a", "b", ""])], ["a"
 assert.equal("summary" in context.PinBulk, false);
 assert.equal(context.PinBulk.isDestructive("delete"), true);
 assert.equal(context.PinBulk.requiresSingle("calendar"), true);
+assert.equal(context.PinBulk.normalizeOptions("trackNoReply", {days: 0}).days, 1);
+assert.equal(context.PinBulk.normalizeOptions("trackNoReply", {}, {defaultNoReplyDays: 7}).days, 7);
+assert.equal(context.PinBulk.normalizeOptions("trackNoReply", {at: 12345}).at, 12345);
+assert.equal(context.PinBulk.normalizeOptions("cancelNoReply", {keepWaiting: true}).keepWaiting, true);
+assert.equal(context.PinBulk.normalizeOptions("template", {templateId: "x".repeat(65)}).templateId.length, 64);
 assert.equal(context.PinBulk.normalizeOptions("trackNoReply", {days: 999}).days, 365);
 
 assert.equal(context.PinLocalization.language("en-US"), "en");

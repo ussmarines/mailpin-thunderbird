@@ -14,7 +14,7 @@ pin_css = (EXT / "styles/pin.css").read_text(encoding="utf-8")
 functions = {item["name"] for item in schema[0]["functions"]}
 for name in (
     "exportDiagnosticBundle", "clearDiagnostics", "getHealthReport", "repairHealthIssues",
-    "runProviderCompatibilityCheck", "previewImport", "restoreConfiguration", "setNoReplyTracking",
+    "runProviderCompatibilityCheck", "previewImport", "restoreConfiguration",
     "performReferenceAction",
 ):
     assert name in functions, name

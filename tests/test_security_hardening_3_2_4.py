@@ -219,10 +219,9 @@ for path in [*EXT.rglob("*.js"), *EXT.rglob("*.mjs"), *EXT.rglob("*.html")]:
 
 # High-volume API arrays are constrained by schema as well as implementation.
 functions = {item["name"]: item for item in SCHEMA["functions"]}
-for name in ("setNoReplyTracking", "performReferenceAction", "applyTemplate"):
-    stable_keys = next(p for p in functions[name]["parameters"] if p["name"] == "stableKeys")
-    assert stable_keys["maxItems"] == 500, name
-    assert stable_keys["items"]["maxLength"] == 8192, name
+stable_keys = next(p for p in functions["performReferenceAction"]["parameters"] if p["name"] == "stableKeys")
+assert stable_keys["maxItems"] == 500
+assert stable_keys["items"]["maxLength"] == 8192
 
 # Secret scanning cannot exempt a credential merely by calling it an example.
 assert 'ALLOW_MARKERS = ("secret-scan: allow",)' in SCANNER

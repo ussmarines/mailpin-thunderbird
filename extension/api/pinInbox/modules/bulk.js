@@ -62,7 +62,7 @@
         result.templateId = String(source.templateId || "").slice(0, 64);
         break;
       case "trackNoReply":
-        result.days = Math.max(1, Math.min(365, Number(source.days) || Number(context.defaultNoReplyDays) || 5));
+        result.days = scope.PinValues.clampNumber(source.days, 1, 365, context.defaultNoReplyDays || 5);
         if (Number(source.at) > 0) result.at = Number(source.at);
         result.keepWaiting = Boolean(source.keepWaiting);
         break;

@@ -15,7 +15,7 @@ functions = {entry["name"]: entry for entry in schema.get("functions", [])}
 retired = {
     "getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
     "openReference", "createCalendarItem", "setWorkflowStatus",
-    "importConfiguration", "deleteTemplate", "snoozeReminder",
+    "importConfiguration", "deleteTemplate", "setNoReplyTracking", "applyTemplate", "snoozeReminder",
     "createCase", "createTemplate", "updateTemplate", "deleteCase",
 }
 implementation = SCHEMA_PATH.with_name("implementation.js").read_text(encoding="utf-8")
@@ -23,6 +23,16 @@ exports = re.findall(r"^\s+(\w+): ready\(", implementation, re.MULTILINE)
 assert len(exports) == len(set(exports)) == len(schema["functions"])
 assert set(exports) == set(functions), set(exports) ^ set(functions)
 assert retired.isdisjoint(functions)
+assert "NoReplyOptions" not in types
+assert {"days", "at", "keepWaiting", "templateId"} <= types["ReferenceActionOptions"]["properties"].keys()
+
+# Only packaged consumers count. Tests and Experiment internals cannot keep an API alive.
+calls = set()
+for page in ("background.js", "options/options.js", "dashboard/dashboard.js"):
+    source = (ROOT / "extension" / page).read_text(encoding="utf-8")
+    calls.update(re.findall(r"\bpinInbox\??\.(\w+)(?:\?\.)?\(", source))
+    calls.update(re.findall(r'pinInboxMethod\("(\w+)"\)\(', source))
+assert calls == functions.keys(), calls ^ functions.keys()
 for obsolete in ("_createCase", "_deleteCase", "_createTemplate", "_updateTemplate",
                  "_deleteTemplate", "_deleteLinkedCaseCalendarItem"):
     assert not re.search(rf"\b{obsolete}\b", implementation), obsolete
