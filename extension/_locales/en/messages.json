@@ -17,9 +17,6 @@
   "dashboardHeading": {
     "message": "Dashboard"
   },
-  "dashboardSubtitle": {
-    "message": "List, Kanban, cases, history, and activity — stored locally."
-  },
   "optionsHeading": {
     "message": "MailPin"
   },
@@ -55,9 +52,6 @@
   },
   "commandDashboard": {
     "message": "Open the MailPin dashboard"
-  },
-  "menuDisplayed": {
-    "message": "Pin or unpin this message"
   },
   "menuDashboard": {
     "message": "MailPin Dashboard"
@@ -743,9 +737,6 @@
   "saveShortcut": {
     "message": "Save shortcut"
   },
-  "scopeAccount": {
-    "message": "Current account"
-  },
   "scopeGlobal": {
     "message": "All accounts"
   },
@@ -832,15 +823,6 @@
   },
   "sectionHealthIntro": {
     "message": "A clear summary of the local database, missing messages, Calendar, backups, and performance."
-  },
-  "sectionIntegrations": {
-    "message": "Accounts and Calendar"
-  },
-  "sectionIntegrationsEyebrow": {
-    "message": "Integrations"
-  },
-  "sectionIntegrationsIntro": {
-    "message": "Check each account’s compatibility and select calendars that are actually writable."
   },
   "sectionOrganization": {
     "message": "Groups, cases, and templates"
@@ -1015,9 +997,6 @@
   },
   "technicalDetails": {
     "message": "Technical details"
-  },
-  "technicalStatus": {
-    "message": "Technical status"
   },
   "template": {
     "message": "Template"
@@ -1342,18 +1321,6 @@
   },
   "supportProject": {
     "message": "Support the project"
-  },
-  "supportIntro": {
-    "message": "Enjoying MailPin? You can support its continued development with a donation."
-  },
-  "supportPayPal": {
-    "message": "Support the project via PayPal"
-  },
-  "supportAuthor": {
-    "message": "Author’s GitHub profile (external link)"
-  },
-  "supportRepository": {
-    "message": "Project GitHub repository (external link)"
   },
   "supportOpenFailed": {
     "message": "Could not open this external link. Please try again later."
@@ -1928,20 +1895,8 @@
   "navEssential": {
     "message": "Essential"
   },
-  "navFollowUp": {
-    "message": "Follow-up"
-  },
   "navOrganization": {
     "message": "Organization"
-  },
-  "navIntegrations": {
-    "message": "Integrations"
-  },
-  "navMaintenance": {
-    "message": "Maintenance"
-  },
-  "navQuickAccess": {
-    "message": "Quick access"
   },
   "navOther": {
     "message": "Other"
@@ -1981,12 +1936,6 @@
   },
   "notCompatible": {
     "message": "not compatible"
-  },
-  "tasksShort": {
-    "message": "tasks"
-  },
-  "eventsShort": {
-    "message": "events"
   },
   "deadlineOffsetPlaceholder": {
     "message": "Deadline D+"
@@ -2450,9 +2399,6 @@
   "commandPaletteHelp": {
     "message": "Quickly access the main views and actions."
   },
-  "closeCommandPalette": {
-    "message": "Close commands"
-  },
   "viewName": {
     "message": "View name"
   },
@@ -2632,9 +2578,6 @@
   },
   "invalidDate": {
     "message": "Invalid date"
-  },
-  "noReplyDateRequired": {
-    "message": "Choose a valid date and time."
   },
   "noReplyDateFuture": {
     "message": "Choose a future date and time."

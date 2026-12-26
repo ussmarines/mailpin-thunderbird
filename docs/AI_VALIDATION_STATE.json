@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-26T15:00:12Z",
+  "recorded_at": "2026-12-26T15:02:22Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -640,6 +640,35 @@
         "tests/test_ux_3_2_features.py",
         "tests/thunderbird/functional_bench.py",
         "tests/ux_3_2_model_tests.mjs"
+      ]
+    },
+    {
+      "id": "cleanup-unused-locales",
+      "result": "success",
+      "validated_commit": "5907fbb21089392fef0e035f4987f5dc4d0d8282",
+      "working_tree_patch_id": "025c1367dbca519c5f412e2b863ba2703756a474",
+      "validated_at": "2026-12-26T15:02:22Z",
+      "command": "npm run ci (git tree snapshot), 4 Chrome flows, security tests and history guard, Thunderbird real_smoke and functional_bench 50/100/500/1000/2000 and scope plus isolated --volumes 100",
+      "environment": {
+        "os": "Windows",
+        "thunderbird": "162.0",
+        "geckodriver": "0.37.1"
+      },
+      "invalidates_on": [
+        "extension/**",
+        "scripts/**",
+        "tests/**",
+        "package.json",
+        ".github/**"
+      ],
+      "evidence": {
+        "kind": "local-runtime-and-regression",
+        "scope": "Remove 19 obsolete keys per locale. Preserve brand subtitle and slogan required by repository checks.",
+        "limits": "Disposable profiles and synthetic data only. Remote providers excluded."
+      },
+      "patch_scope": [
+        "extension/_locales/en/messages.json",
+        "extension/_locales/fr/messages.json"
       ]
     }
   ]
