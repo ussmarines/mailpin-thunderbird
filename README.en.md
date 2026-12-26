@@ -6,8 +6,8 @@
 **Email Follow-up & Productivity for Thunderbird**
 
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
-![Release](https://img.shields.io/badge/release-v1.7.15-4F7F75)
-![Source](https://img.shields.io/badge/candidate-v1.8.0-3D536B)
+![Release](https://img.shields.io/badge/release-v1.8.0-4F7F75)
+![Source](https://img.shields.io/badge/release-v1.8.0-3D536B)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--162.x-3D536B)
 ![License](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
 </div>
@@ -29,8 +29,8 @@ MailPin 1.8.0 adds paginated history, full history export and editing for saved 
 
 ## Compatibility
 
-- **Source version:** `1.8.0` — candidate
-- **Latest public release:** `1.7.15`
+- **Source version:** `1.8.0` — published
+- **Latest public release:** `1.8.0`
 - **Thunderbird:** `153.0` to `162.*`
 - **Format:** MailExtension Manifest V3
 - **Locales:** French and English
@@ -43,11 +43,11 @@ MailPin uses a privileged Thunderbird Experiment for `about:3pane`, local SQLite
 
 ### Add-ons for Thunderbird
 
-The [MailPin listing on Add-ons for Thunderbird](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/) exists. GitHub release 1.7.15 is separate from the Add-ons for Thunderbird review cycle.
+The [MailPin listing on Add-ons for Thunderbird](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/) exists. GitHub release 1.8.0 is separate from the Add-ons for Thunderbird review cycle.
 
 ### GitHub release
 
-1. Download `MailPin_v1.7.15.xpi` from release `v1.7.15`.
+1. Download `MailPin_v1.8.0.xpi` from release `v1.8.0`.
 2. Thunderbird → **Add-ons and Themes** → gear menu → **Install Add-on From File**.
 3. Select the XPI.
 

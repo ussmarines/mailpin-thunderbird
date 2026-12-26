@@ -1,6 +1,6 @@
 # Limites connues — MailPin
 
-## Source 1.8.0 / release publique 1.7.15
+## Source 1.8.0 / release publique 1.8.0
 
 MailPin 1.8.0 cible Thunderbird 153.0 à 162.*. Le banc automatisé utilise des profils jetables et des messages synthétiques.
 

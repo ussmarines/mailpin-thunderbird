@@ -7,8 +7,8 @@
 
 [![Install from Thunderbird Add-ons](https://img.shields.io/badge/Thunderbird%20Add--ons-Install%20MailPin-0A84FF?logo=thunderbird&logoColor=white)](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/)
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-v1.7.15-4F7F75)](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.15)
-![Source](https://img.shields.io/badge/candidate-v1.8.0-3D536B)
+[![Release](https://img.shields.io/badge/release-v1.8.0-4F7F75)](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.8.0)
+![Source](https://img.shields.io/badge/release-v1.8.0-3D536B)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--162.x-3D536B)
 ![Local first](https://img.shields.io/badge/local--first-no%20telemetry-4F7F75)
 ![License](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
@@ -26,9 +26,9 @@ The easiest installation path is the official **Add-ons for Thunderbird** listin
 
 **[Install MailPin from Add-ons for Thunderbird](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/)**
 
-You can also install the GitHub release `v1.7.15` manually:
+You can also install the GitHub release `v1.8.0` manually:
 
-1. Download `MailPin_v1.7.15.xpi` from the [GitHub release](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.15).
+1. Download `MailPin_v1.8.0.xpi` from the [GitHub release](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.8.0).
 2. Open Thunderbird → **Add-ons and Themes**.
 3. Open the gear menu → **Install Add-on From File**.
 4. Select the XPI.
@@ -60,8 +60,8 @@ MailPin is aimed at people who use Thunderbird as a working inbox and need more 
 
 ## Compatibility
 
-- **Source version:** `1.8.0` — candidate
-- **Latest public release:** `1.7.15`
+- **Source version:** `1.8.0` — published
+- **Latest public release:** `1.8.0`
 - **Thunderbird:** `153.0` to `162.*`
 - **Extension format:** MailExtension Manifest V3
 - **Languages:** English and French
