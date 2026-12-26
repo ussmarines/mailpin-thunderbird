@@ -6073,7 +6073,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       bulk.append(bulkCount, bulkButton("toggleRead", this._t("readUnread", "Lu/non lu")), bulkButton("complete", this._t("complete", "Terminer")), bulkButton("trackNoReply", this._t("noReply", "Relancer sans réponse")), bulkButton("archive", this._t("archive", "Archiver")), bulkButton("group", this._t("group", "Grouper")), bulkButton("unpin", this._t("unpin", "Désépingler")), bulkButton("delete", this._t("delete", "Supprimer")));
       tools.append(searchWrap, smartView, bulk);
 
-      const reminderCenter = createNode("section", "pin-mails-reminder-center");
+      const reminderCenter = createNode("details", "pin-mails-reminder-center");
       reminderCenter.hidden = true;
       reminderCenter.setAttribute("aria-label", t("panelReminderCenter"));
       const list = createNode("div", "pin-mails-panel-list"); list.setAttribute("role", "listbox"); list.setAttribute("aria-multiselectable", "true"); list.tabIndex = -1;
@@ -6590,7 +6590,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       host.replaceChildren();
       host.hidden = panelCollapsed() || !pending.length;
       if (!pending.length) return;
-      const heading = createNode("div", "pin-mails-reminder-heading");
+      const heading = createNode("summary", "pin-mails-reminder-heading");
       heading.append(createNode("strong", "", t("panelReminderCenter")), createNode("span", "pin-mails-reminder-count", String(pending.length)));
       host.appendChild(heading);
       for (const ref of pending.slice(0, 5)) {
