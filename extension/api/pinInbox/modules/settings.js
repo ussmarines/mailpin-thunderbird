@@ -1,7 +1,7 @@
 (function(scope) {
   "use strict";
 
-  const {clampNumber, isSafeRecordKey, normalizeRecord, boundedText} = scope.PinValues;
+  const {clone, clampNumber, isSafeRecordKey, normalizeRecord, boundedText} = scope.PinValues;
 
   const COLOR_RE = /^#[0-9a-f]{6}$/i;
   const GROUP_ID_RE = /^[a-z0-9_-]{1,48}$/i;
@@ -119,10 +119,6 @@
     accountColors: {},
     inboxEnabled: {}
   });
-
-  function clone(value) {
-    return JSON.parse(JSON.stringify(value));
-  }
 
   function normalizeBoolean(value, fallback) {
     return typeof value === "boolean" ? value : fallback;

@@ -1,9 +1,7 @@
 (function(scope) {
   "use strict";
 
-  function text(value) {
-    return String(value || "").trim().toLowerCase();
-  }
+  const text = scope.PinValues.normalizedText;
 
   function hash(value) {
     let result = 2166136261;

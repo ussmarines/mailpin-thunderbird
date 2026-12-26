@@ -7,9 +7,17 @@ import {fileURLToPath} from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const scope = {Date, Math, String, Number, Boolean, Object, Array, Set, Map, JSON};
 vm.createContext(scope);
-for (const name of ["identity.js", "storage.js", "workflow.js", "rules.js", "calendar.js", "diagnostics.js"]) {
+for (const name of ["values.js", "identity.js", "storage.js", "workflow.js", "rules.js", "calendar.js", "diagnostics.js"]) {
   vm.runInContext(fs.readFileSync(path.join(root, "extension/api/pinInbox/modules", name), "utf8"), scope, {filename: name});
 }
+
+assert.equal(scope.PinValues.normalizedText("  MiXeD  "), "mixed");
+assert.equal(scope.PinValues.normalizedText(0), "");
+const cloneSource = {nested: [1]};
+const copy = scope.PinValues.clone(cloneSource);
+copy.nested.push(2);
+assert.deepEqual(cloneSource.nested, [1]);
+assert.deepEqual(copy.nested, [1, 2]);
 
 function header({messageId="", refs=[], threadId=0, gmThread="", subject="", author="a@example.test", date=1, size=10, messageKey=1, folderURI="mailbox://local/Inbox"}={}) {
   return {

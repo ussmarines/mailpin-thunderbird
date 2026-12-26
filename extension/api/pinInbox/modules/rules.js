@@ -1,9 +1,7 @@
 (function(scope) {
   "use strict";
 
-  function normalize(value) {
-    return String(value || "").trim().toLowerCase();
-  }
+  const normalize = scope.PinValues.normalizedText;
 
   function matches(context, rule) {
     if (!context || !rule?.enabled) return {matched: false, reasons: ["disabled"]};
