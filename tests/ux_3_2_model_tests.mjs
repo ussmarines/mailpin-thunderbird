@@ -6,9 +6,17 @@ import {fileURLToPath} from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const context = vm.createContext({console, Date, Set, Map, Object, Array, String, Number, Boolean, Math, JSON});
-for (const name of ["smart", "health", "providers", "migrations", "performance", "bulk", "localization"]) {
+for (const name of ["values", "smart", "health", "providers", "migrations", "performance", "bulk", "localization"]) {
   const source = fs.readFileSync(path.join(root, "extension/api/pinInbox/modules", `${name}.js`), "utf8");
   vm.runInContext(source, context, {filename: `${name}.js`});
+}
+
+const prefix = "x".repeat(2048);
+const full = prefix.repeat(2);
+assert.deepEqual([...context.PinBulk.normalizeKeys([prefix, full, full])], [prefix, full]);
+assert.throws(() => context.PinBulk.normalizeKeys([prefix, full + "x"]));
+for (const [durationMs, expected] of [[undefined, 3600000], [0, 60000], [-1, 60000], [1e12, 30 * 86400000]]) {
+  assert.equal(context.PinBulk.normalizeOptions("snooze", {durationMs}).durationMs, expected);
 }
 
 const now = new Date("2026-07-31T12:00:00Z").getTime();

@@ -48,7 +48,7 @@ required_api = {
     "exportConfiguration", "previewImport", "restoreConfiguration", "resetConfiguration", "cleanupBroken",
     "rescanPinned", "undoLast", "repairReferences", "resetInterface", "importNativeStars",
     "getDashboardData", "exportDiagnosticBundle", "performReferenceAction",
-    "getCalendars", "createCaseCalendarItem", "snoozeReminder",
+    "getCalendars", "createCaseCalendarItem",
     "runCompatibilityCheck", "checkStorageIntegrity", "runBackup",
     "getBackupStatus", "chooseBackupDirectory", "simulateRules", "clearRuleLog",
     "getHistory", "createCase", "updateCase", "deleteCase",

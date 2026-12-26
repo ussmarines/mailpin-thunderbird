@@ -17,7 +17,11 @@
     const result = [];
     const seen = new Set();
     for (const raw of source) {
-      const key = String(raw || "").trim().slice(0, 2048);
+      if (typeof raw !== "string") throw new TypeError("Clé de message invalide.");
+      const key = raw.trim();
+      if (key && (!scope.PinValues.isSafeRecordKey(key) || Object.hasOwn(Object.prototype, key))) {
+        throw new RangeError("Clé de message invalide.");
+      }
       if (!key || seen.has(key)) continue;
       seen.add(key);
       result.push(key);
@@ -73,7 +77,7 @@
         if (Number(source.dueAt) > 0) result.dueAt = Number(source.dueAt);
         break;
       case "snooze":
-        result.durationMs = Math.max(60_000, Math.min(30 * 86400000, Number(source.durationMs) || 3_600_000));
+        result.durationMs = scope.PinValues.clampNumber(source.durationMs, 60_000, 30 * 86400000, 3_600_000);
         if (Number(source.until) > 0) result.until = Number(source.until);
         break;
       default:

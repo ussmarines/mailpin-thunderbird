@@ -840,7 +840,7 @@ const fullFunctional = Boolean(arguments[1]);
   if (fullFunctional) {
     for (const name of ["getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
                         "openReference", "createCalendarItem", "setWorkflowStatus",
-                        "importConfiguration", "deleteTemplate"]) {
+                        "importConfiguration", "deleteTemplate", "snoozeReminder"]) {
       if (name in messenger.pinInbox) throw new Error("Retired API still exposed: " + name);
     }
     for (const name of ["previewImport", "restoreConfiguration", "setConfiguration", "applyTemplate"]) {
