@@ -111,8 +111,8 @@ for token in (
 for token in (
     'const normalizedAction = boundedText(action, 64)',
     'if (!allowedActions.has(normalizedAction)) return {count: 0, unsupported: true}',
-    'const id=boundedText(caseId, 64)',
-    'const id=boundedText(templateId, 64)',
+    'caseId = boundedText(caseId, 64)',
+    'templateId = boundedText(templateId, 64)',
     'stableKey = boundedText(stableKey, 8192)',
     'boundedText(reason, 128) || "manual"',
 ):

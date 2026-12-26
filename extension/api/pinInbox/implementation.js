@@ -2723,21 +2723,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     return {count:refs.length,status:target};
   }
 
-  _createCase(details = {}) {
-    assertStructuredInput(details, "Affaire", {maxBytes: 64 * 1024, maxNodes: 1000});
-    if (!this._settings.enableCases) throw new ExtensionError("Les affaires sont désactivées.");
-    if ((this._data.cases || []).length >= MAX_CASES) throw new ExtensionError("Nombre maximal d’affaires atteint.");
-    const values = this._data.cases || [];
-    const requestedColor = COLOR_RE.test(String(details.color || ""))
-      ? String(details.color).toLowerCase()
-      : nextDefaultColor([...(this._data.groups || []), ...values]);
-    const item = normalizeCase({...details, color: requestedColor, id: details.id || uniqueEntityId("case", values)}, values.length);
-    if (!item) throw new ExtensionError("Affaire invalide.");
-    if (values.some(existing => existing.id === item.id)) throw new ExtensionError("Une affaire utilise déjà cet identifiant.");
-    values.push(item); this._data.caseOrder.push(item.id); this._saveData("case-create");
-    return clone(item);
-  }
-
   _updateCase(caseId, details = {}) {
     if (details.entityRevision != null && details.entityRevision !== this._entityRevision()) {
       throw new ExtensionError("MAILPIN_STALE_DRAFT");
@@ -2748,46 +2733,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     if(index<0) throw new ExtensionError("Affaire introuvable.");
     const item=normalizeCase({...this._data.cases[index],...details,id:this._data.cases[index].id,updatedAt:Date.now()},index);
     this._data.cases[index]=item; this._saveData("case-update"); this._refreshAllStates(true); return clone(item);
-  }
-
-  _deleteCase(caseId) {
-    const id=boundedText(caseId, 64); const before=(this._data.cases||[]).length;
-    const removedCase=(this._data.cases||[]).find(item=>item.id===id)||null;
-    if (removedCase?.calendarItemId && this._settings.calendarDeleteOnUnpin) {
-      this._deleteLinkedCaseCalendarItem(removedCase).catch(error=>this._recordDiagnostic("warning","Suppression Agenda de l’affaire impossible",error));
-    }
-    this._data.cases=(this._data.cases||[]).filter(item=>item.id!==id); this._data.caseOrder=(this._data.caseOrder||[]).filter(item=>item!==id);
-    for(const ref of Object.values(this._data.refs)) if(ref.caseId===id) ref.caseId="";
-    if(before!==this._data.cases.length){this._saveData("case-delete");this._refreshAllStates(true);}
-    return {deleted:before!==this._data.cases.length};
-  }
-
-  _createTemplate(details = {}) {
-    assertStructuredInput(details, "Modèle", {maxBytes: 64 * 1024, maxNodes: 1000});
-    if (!this._settings.enableTemplates) throw new ExtensionError("Les modèles sont désactivés.");
-    if ((this._data.templates || []).length >= MAX_TEMPLATES) throw new ExtensionError("Nombre maximal de modèles atteint.");
-    const values = this._data.templates || [];
-    const item=normalizeTemplate({...details,id:details.id||uniqueEntityId("template",values)},values.length);
-    if(!item) throw new ExtensionError("Modèle invalide.");
-    if(values.some(existing=>existing.id===item.id)) throw new ExtensionError("Un modèle utilise déjà cet identifiant.");
-    values.push(item);this._saveData("template-create");return clone(item);
-  }
-
-  _updateTemplate(templateId, details = {}) {
-    assertStructuredInput(details, "Modèle", {maxBytes: 64 * 1024, maxNodes: 1000});
-    templateId = boundedText(templateId, 64);
-    const index=(this._data.templates||[]).findIndex(item=>item.id===String(templateId));
-    if(index<0) throw new ExtensionError("Modèle introuvable.");
-    const item=normalizeTemplate({...this._data.templates[index],...details,id:this._data.templates[index].id},index);
-    this._data.templates[index]=item;this._saveData("template-update");return clone(item);
-  }
-
-  _deleteTemplate(templateId) {
-    const id=boundedText(templateId, 64);const before=(this._data.templates||[]).length;
-    this._data.templates=(this._data.templates||[]).filter(item=>item.id!==id);
-    for(const ref of Object.values(this._data.refs)) if(ref.templateId===id) ref.templateId="";
-    if(before!==this._data.templates.length)this._saveData("template-delete");
-    return {deleted:before!==this._data.templates.length};
   }
 
   _applyTemplate(stableKeys, templateId, {pushUndo=true, save=true, refresh=true} = {}) {
@@ -4866,16 +4811,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     return {created: true, calendarId: calendar.id, itemId: ref.calendarItemId, itemType: type};
   }
 
-
-  async _deleteLinkedCaseCalendarItem(caseItem) {
-    if (!caseItem?.calendarId || !caseItem?.calendarItemId) return {deleted:false};
-    const calendar=(this._thunderbird?.calendar?.calendars?.() || []).find(item=>item.id===caseItem.calendarId);
-    if (!calendar) return {deleted:false,missing:true};
-    const item=await this._thunderbird?.calendar?.getItem?.(calendar, caseItem.calendarItemId);
-    if (!item) return {deleted:false,missing:true};
-    await this._thunderbird?.calendar?.deleteItem?.(calendar, item);
-    return {deleted:true};
-  }
 
   async _createCaseCalendarItem(caseId, itemType = "task", calendarId = "", {save=true,refresh=true,createIfMissing=true} = {}) {
     caseId = boundedText(caseId, 64);

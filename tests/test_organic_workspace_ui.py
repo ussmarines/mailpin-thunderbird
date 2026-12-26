@@ -160,7 +160,7 @@ def test_qol_palette_defaults_and_low_friction_creation_contract():
     assert "function nextDefaultColor(items = [], startIndex = 0)" in implementation
     assert "stored === getLegacyDefaultColor(accountKey)" in implementation
     assert "nextDefaultColor(this._data.groups)" in implementation
-    assert "nextDefaultColor([...(this._data.groups || []), ...values])" in implementation
+    assert "nextDefaultColor([...(configuration.groups || this._data.groups), ...items])" in implementation
     assert "function nextEntityColor(items = [], startIndex = 0)" in options_js
     assert 'color: nextEntityColor([...groups, ...cases])' in options_js
     assert 'focusCreatedEntity("groups-list")' in options_js
