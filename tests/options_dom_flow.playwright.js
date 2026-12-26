@@ -162,7 +162,7 @@ async page => {
   };
   const assertRulesHeaderGeometry = async locale => {
     for (const [width, zoom] of [
-      [360, 1], [420, 1], [520, 1], [760, 1], [820, 1], [1000, 1], [1200, 1],
+      [360, 1], [420, 1], [520, 1], [720, 1], [721, 1], [760, 1], [820, 1], [1000, 1], [1200, 1],
       [1000, 1.25], [1200, 2]
     ]) {
       await page.setViewportSize({width, height: 900});
@@ -176,7 +176,12 @@ async page => {
         return {copy, actions, helps, scrollWidth: header.scrollWidth, clientWidth: header.clientWidth};
       }, zoom);
       assert(geometry.copy.width >= 180, `${locale}/${width}/${zoom}: custom-rules copy must not collapse vertically`);
-      assert(geometry.actions.top >= geometry.copy.bottom - 1, `${locale}/${width}/${zoom}: actions must remain below the explanatory copy`);
+      // workspace.css stacks the rules header through 720px and uses a row above it.
+      if (width <= 720) {
+        assert(geometry.actions.top >= geometry.copy.bottom - 1, `${locale}/${width}/${zoom}: actions must remain below the explanatory copy`);
+      } else {
+        assert(geometry.actions.left >= geometry.copy.right - 1, `${locale}/${width}/${zoom}: actions must remain beside the explanatory copy without overlap`);
+      }
       assert(geometry.helps.every(value => value >= 110), `${locale}/${width}/${zoom}: action help must retain a readable measure`);
       assert(geometry.scrollWidth <= geometry.clientWidth + 1, `${locale}/${width}/${zoom}: custom-rules header must not overflow horizontally`);
     }

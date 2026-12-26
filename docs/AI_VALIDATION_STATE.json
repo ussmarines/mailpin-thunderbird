@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-26T10:49:43Z",
+  "recorded_at": "2026-12-26T11:32:41Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -184,6 +184,56 @@
       },
       "patch_scope": [
         ".agents/skills/graphify/.graphify_version"
+      ]
+    },
+    {
+      "id": "mailpin-internal-cleanup",
+      "result": "success",
+      "validated_commit": "900f781e820f0733efa7bf223de74ce837a586a8",
+      "working_tree_patch_id": "8174dc256aee4bc60b48e046c652f91c53d9579e",
+      "validated_at": "2026-12-26T11:32:41Z",
+      "command": "npm run ci on tracked snapshot, targeted model and browser contracts after test-only changes, four Chromium scenarios, security tests and history guard, real_smoke.py, functional_bench.py (scale and scope)",
+      "environment": {
+        "os": "Windows",
+        "thunderbird": "162.0",
+        "geckodriver": "0.37.1",
+        "node": "26.15.0",
+        "python": "3.14.11"
+      },
+      "invalidates_on": [
+        "extension/**",
+        "tests/**",
+        "scripts/**",
+        "package.json",
+        ".github/**"
+      ],
+      "evidence": {
+        "kind": "local-runtime-and-regression",
+        "runtime": "Disposable profiles. Smoke, 50/100/500/1000/2000 pins and all five selected-account cases passed.",
+        "browser": "106 options controls, seven dashboard views and both geometry scenarios passed. Updated two browser scenarios after reproducing obsolete assumptions on the baseline.",
+        "comparison": "1000 synthetic cases compared against the baseline for settings normalization, review buckets, completion and Kanban status.",
+        "limits": "Synthetic data only. Remote providers and manual visual acceptance excluded."
+      },
+      "patch_scope": [
+        "extension/api/pinInbox/implementation.js",
+        "extension/api/pinInbox/modules/analytics.js",
+        "extension/api/pinInbox/modules/related.js",
+        "extension/api/pinInbox/modules/review.js",
+        "extension/api/pinInbox/modules/settings.js",
+        "extension/api/pinInbox/modules/values.js",
+        "extension/api/pinInbox/modules/workflow.js",
+        "extension/options/options-bootstrap.js",
+        "extension/options/options.js",
+        "tests/dashboard_dom_flow.playwright.js",
+        "tests/model_tests.mjs",
+        "tests/options_dom_flow.playwright.js",
+        "tests/productivity_1_1_model_tests.mjs",
+        "tests/productivity_1_2_model_tests.mjs",
+        "tests/settings_defaults.mjs",
+        "tests/test_build_reproducible.py",
+        "tests/test_data_integrity_guards.py",
+        "tests/test_pre_store_manual_findings_1_5_4.py",
+        "tests/test_security_hardening_3_2_4.py"
       ]
     }
   ]

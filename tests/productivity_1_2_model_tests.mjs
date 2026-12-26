@@ -6,7 +6,7 @@ import {fileURLToPath} from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const context = vm.createContext({console, Date, Set, Map, Object, Array, String, Number, Boolean, Math, JSON});
-for (const name of ["checklists", "analytics", "tag-sync", "smart", "saved-views", "providers"]) {
+for (const name of ["values", "checklists", "analytics", "tag-sync", "smart", "saved-views", "providers"]) {
   vm.runInContext(
     fs.readFileSync(path.join(root, "extension/api/pinInbox/modules", `${name}.js`), "utf8"),
     context,

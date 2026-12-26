@@ -1,10 +1,11 @@
 (function(scope) {
   "use strict";
 
+  const {clampNumber, isSafeRecordKey, normalizeRecord, boundedText} = scope.PinValues;
+
   const COLOR_RE = /^#[0-9a-f]{6}$/i;
   const GROUP_ID_RE = /^[a-z0-9_-]{1,48}$/i;
   const MAX_DIAGNOSTIC_EVENTS = 500;
-  const UNSAFE_RECORD_KEYS = new Set(["__proto__", "prototype", "constructor"]);
   const MIGRATION_STRATEGY = "missing-or-invalid-to-recommended; explicit-values-preserved";
 
   function deepFreeze(value) {
@@ -123,32 +124,8 @@
     return JSON.parse(JSON.stringify(value));
   }
 
-  function clampNumber(value, min, max, fallback) {
-    const number = Number(value);
-    if (!Number.isFinite(number)) return fallback;
-    return Math.min(max, Math.max(min, number));
-  }
-
   function normalizeBoolean(value, fallback) {
     return typeof value === "boolean" ? value : fallback;
-  }
-
-  function isSafeRecordKey(value, maxLength = 4096) {
-    return typeof value === "string" && value.length > 0 && value.length <= maxLength &&
-      !UNSAFE_RECORD_KEYS.has(value);
-  }
-
-  function normalizeRecord(value, {maxKeyLength = 4096} = {}) {
-    const result = {};
-    if (!value || typeof value !== "object" || Array.isArray(value)) return result;
-    for (const [key, item] of Object.entries(value)) {
-      if (isSafeRecordKey(key, maxKeyLength)) result[key] = item;
-    }
-    return result;
-  }
-
-  function boundedText(value, maxLength) {
-    return String(value ?? "").slice(0, maxLength);
   }
 
   function uniqueStrings(values) {

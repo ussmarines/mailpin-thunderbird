@@ -88,7 +88,7 @@ assert 'if (action === "trackNoReply" || action === "cancelNoReply")' in dashboa
 # the panel editor must not let the legacy completed boolean overwrite a chosen
 # waiting/planned status, and leaving no-reply mode must clear its private state.
 assert "_applyWorkflowStatusToReference(ref, target" in impl
-assert "_clearNoReplyState(ref)" in impl
+assert "PIN_MODULES.PinWorkflow?.applyStatus(ref, target" in impl
 assert 'const requestedWorkflow = ["active","waiting","planned","completed"].includes(patch.workflowStatus)' in impl
 assert 'const target = patch.completed === true ? "completed" : requestedWorkflow || "active";' in impl
 

@@ -1846,25 +1846,15 @@ async function startOptions() {
 
   const form = $("settings-form");
   const saveButton = $("save-all-floating");
-  const discardButton = $("discard-changes");
-  // Thunderbird options tabs have historically been inconsistent with
-  // out-of-form submitters. Keep native form events for keyboard/assistive
-  // technology, and bind the visible controls directly as the authoritative
-  // click path. Both routes converge on the same guarded functions.
-  form.addEventListener("input", event => {
+  function onSettingsEdit(event) {
     if (event.target.id === "import-file" || event.target.closest?.("#shortcut-list")) return;
     if (configurationReady) {
       syncToggleCards();
       syncDirtyState();
     }
-  });
-  form.addEventListener("change", event => {
-    if (event.target.id === "import-file" || event.target.closest?.("#shortcut-list")) return;
-    if (configurationReady) {
-      syncToggleCards();
-      syncDirtyState();
-    }
-  });
+  }
+  form.addEventListener("input", onSettingsEdit);
+  form.addEventListener("change", onSettingsEdit);
 
   $("status-close").addEventListener("click", clearStatus);
   $("save-shortcut").addEventListener("click", saveShortcut);

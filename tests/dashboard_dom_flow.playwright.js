@@ -122,11 +122,13 @@ async page => {
   const waitingCard = page.locator('#items .item[data-key="synthetic-waiting"]');
   assert(await waitingCard.locator(".badges .waiting").count() === 1, "Waiting workflow must not render duplicate waiting badges");
   assert(await waitingCard.locator('[data-action="active"]').count() === 1, "Waiting card must offer a return-to-active action");
+  await waitingCard.locator("summary.item-more-trigger").click();
   await waitingCard.locator('[data-action="active"]').click();
   await page.waitForFunction(() => globalThis.__mailperchDashboardActions.length === 2);
   await page.waitForFunction(expected => document.getElementById("status-message")?.textContent === expected, messages.dashboardActionActive.message);
   assert((await page.evaluate(() => globalThis.__mailperchDashboardActions.at(-1))).action === "active", "Waiting toggle must dispatch active");
 
+  await waitingCard.locator("summary.item-more-trigger").click();
   await waitingCard.locator('[data-action="trackNoReply"]').click();
   assert(await page.locator("#no-reply-dialog").evaluate(dialog => dialog.open), "No-reply action must open its per-item dialog");
   assert(await page.locator("#no-reply-stop").isVisible(), "Existing no-reply tracking must expose the stop control");
@@ -139,6 +141,7 @@ async page => {
   assert(noReplyAction.action === "trackNoReply" && noReplyAction.options.at > Date.now(), "No-reply dialog must dispatch an explicit future timestamp");
 
   const activeCard = page.locator('#items .item[data-key="synthetic-active"]');
+  await activeCard.locator("summary.item-more-trigger").click();
   await activeCard.locator('[data-action="calendar"]').click();
   assert(await page.locator("#calendar-dialog").evaluate(dialog => dialog.open), "Calendar action must open the scheduling dialog");
   assert(await page.locator("#calendar-item-type").inputValue() === "event", "A new Calendar dialog must default to an event even when an older task preference is present");

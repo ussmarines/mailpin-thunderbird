@@ -34,6 +34,7 @@ with tempfile.TemporaryDirectory() as directory:
             "options/options.css",
             "options/options-bootstrap.js",
             "options/options.js",
+            "api/pinInbox/modules/values.js",
             "api/pinInbox/modules/settings.js",
             "api/pinInbox/modules/analytics.js",
             "api/pinInbox/modules/checklists.js",

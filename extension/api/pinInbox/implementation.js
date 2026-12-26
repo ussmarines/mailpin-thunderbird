@@ -30,7 +30,7 @@ ChromeUtils.defineESModuleGetters(lazy, {
 const PIN_MODULES = {};
 let THUNDERBIRD_COMPAT = null;
 const MODULE_PATHS = [
-  "settings.js", "identity.js", "storage.js", "workflow.js", "rules.js", "calendar.js",
+  "values.js", "settings.js", "identity.js", "storage.js", "workflow.js", "rules.js", "calendar.js",
   "smart.js", "bulk.js", "diagnostics.js", "providers.js", "health.js",
   "migrations.js", "performance.js", "localization.js", "review.js", "related.js",
   "checklists.js", "analytics.js", "saved-views.js", "tag-sync.js",
@@ -385,37 +385,14 @@ function parseStored(prefName, fallback) {
   }
 }
 
-function clampNumber(value, min, max, fallback) {
-  const number = Number(value);
-  if (!Number.isFinite(number)) {
-    return fallback;
-  }
-  return Math.min(max, Math.max(min, number));
-}
-
-
-const UNSAFE_RECORD_KEYS = new Set(["__proto__", "prototype", "constructor"]);
-
-function isSafeRecordKey(value, maxLength = 4096) {
-  return typeof value === "string" && value.length > 0 && value.length <= maxLength &&
-    !UNSAFE_RECORD_KEYS.has(value);
-}
+// The local modules are loaded by getAPI before any settings or data are normalized.
+const clampNumber = (value, min, max, fallback) => PIN_MODULES.PinValues.clampNumber(value, min, max, fallback);
+const isSafeRecordKey = (value, maxLength) => PIN_MODULES.PinValues.isSafeRecordKey(value, maxLength);
+const boundedText = (value, maxLength) => PIN_MODULES.PinValues.boundedText(value, maxLength);
+const normalizeRecord = (value, options) => PIN_MODULES.PinValues.normalizeRecord(value, options);
 
 function hasOwn(record, key) {
   return Object.prototype.hasOwnProperty.call(record, key);
-}
-
-function boundedText(value, maxLength) {
-  return String(value ?? "").slice(0, maxLength);
-}
-
-function normalizeRecord(value, {maxKeyLength = 4096} = {}) {
-  const result = {};
-  if (!value || typeof value !== "object" || Array.isArray(value)) return result;
-  for (const [key, item] of Object.entries(value)) {
-    if (isSafeRecordKey(key, maxKeyLength)) result[key] = item;
-  }
-  return result;
 }
 
 function assertStructuredInput(value, label = "Données", {
@@ -556,10 +533,7 @@ function hardenImportedConfiguration(settingsValue, dataValue, currentBackupDire
     ref.calendarItemId = "";
     ref.calendarSyncError = "";
     ref.calendarLastSyncAt = 0;
-    ref.noReplyTracking = false;
-    ref.noReplyAt = 0;
-    ref.noReplyStartedAt = 0;
-    ref.noReplyBaselineMessageId = "";
+    PIN_MODULES.PinWorkflow.clearNoReplyState(ref);
   }
   for (const item of data.cases || []) {
     item.calendarId = "";
@@ -885,6 +859,20 @@ function getLegacyDefaultColor(accountKey) {
   return LEGACY_DEFAULT_COLORS[hashString(accountKey) % LEGACY_DEFAULT_COLORS.length];
 }
 
+
+function addHeaderByFolder(byFolder, hdr) {
+  const list = byFolder.get(hdr.folder) || [];
+  list.push(hdr);
+  byFolder.set(hdr.folder, list);
+}
+
+function smartViewContext(entry) {
+  return {
+    unread: Boolean(entry.hdr && !(entry.hdr.flags & Ci.nsMsgMessageFlags.Read)),
+    missing: !entry.hdr,
+    calendarError: Boolean(entry.ref.calendarSyncError)
+  };
+}
 
 function walkFolders(root) {
   return THUNDERBIRD_COMPAT?.messages?.walkFolders?.(root) || [];
@@ -2202,9 +2190,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       for (const ref of Object.values(this._data.refs)) {
         const hdr = this._resolveReference(ref, true);
         if (!hdr) continue;
-        const bucket = byFolder.get(hdr.folder) || [];
-        bucket.push(hdr);
-        byFolder.set(hdr.folder, bucket);
+        addHeaderByFolder(byFolder, hdr);
       }
       this._thunderbird?.messages?.markFlagged?.([...byFolder.values()].flat(), true);
     }
@@ -2629,10 +2615,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     return {synced, skipped, errors, managedTags: clone(PIN_MODULES.PinTagSync?.DEFINITIONS || [])};
   }
 
-  _clearNoReplyState(ref) {
-    PIN_MODULES.PinWorkflow?.clearNoReplyState(ref);
-  }
-
   _applyWorkflowStatusToReference(ref, target, options = {}, now = Date.now()) {
     const wasCompleted = Boolean(ref.completedAt || ref.workflowStatus === "completed");
     if (target === "completed" && !wasCompleted) {
@@ -2885,11 +2867,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         folder = null;
       }
       const header = findHeaderInFolder(folder, ref);
-      if (header) {
-        this._updateResolvedReference(ref, header);
-        this._resolveCache?.set(ref.stableKey, {time: Date.now(), header});
-        return header;
-      }
+      if (header) return this._cacheResolvedHeader(ref, header);
     }
 
     if (!searchAll) {
@@ -2913,13 +2891,15 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         continue;
       }
       const header = findHeaderInFolder(candidate, ref);
-      if (header) {
-        this._updateResolvedReference(ref, header);
-        this._resolveCache?.set(ref.stableKey, {time: Date.now(), header});
-        return header;
-      }
+      if (header) return this._cacheResolvedHeader(ref, header);
     }
     return null;
+  }
+
+  _cacheResolvedHeader(ref, header) {
+    this._updateResolvedReference(ref, header);
+    this._resolveCache?.set(ref.stableKey, {time: Date.now(), header});
+    return header;
   }
 
   _updateResolvedReference(ref, hdr) {
@@ -3041,9 +3021,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         this._removeReferenceByKey(oppositeKey, {deleteCalendar: !removedTarget});
       }
       if (this._settings.pinMode === "nativeStar") {
-        const list = byFolder.get(hdr.folder) || [];
-        list.push(hdr);
-        byFolder.set(hdr.folder, list);
+        addHeaderByFolder(byFolder, hdr);
       }
     }
     if (this._settings.pinMode === "nativeStar") {
@@ -3162,8 +3140,8 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     }
   }
 
-  _selectionState(about3Pane) {
-    const empty = {
+  _emptySelectionState() {
+    return {
       count: 0,
       allPinned: false,
       anyPinned: false,
@@ -3172,9 +3150,12 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       allConversationsPinned: false,
       anyConversationPinned: false
     };
+  }
+
+  _selectionState(about3Pane) {
     const folder = about3Pane.gFolder;
     if (!folder || (!(folder.flags & Ci.nsMsgFolderFlags.Inbox) && !this._settings.allowPinOutsideInbox)) {
-      return empty;
+      return this._emptySelectionState();
     }
     const headers = this._getSelectedHeaders(about3Pane);
     const pinnedCount = headers.filter(hdr => this._isPinnedHeader(hdr)).length;
@@ -3195,15 +3176,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     const about3Pane = this._about3PaneForTab(context, tabId);
     return about3Pane
       ? this._selectionState(about3Pane)
-      : {
-          count: 0,
-          allPinned: false,
-          anyPinned: false,
-          conversationEnabled: Boolean(this._settings.enableConversationPins),
-          conversationCount: 0,
-          allConversationsPinned: false,
-          anyConversationPinned: false
-        };
+      : this._emptySelectionState();
   }
 
   async _toggleSelectedInPane(about3Pane, forceState) {
@@ -3296,9 +3269,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       const ref = this._ensureReference(hdr, folder.URI || hdr.folder?.URI || "", trackingMode);
       refs.set(ref.stableKey, ref);
       if (this._settings.pinMode === "nativeStar") {
-        const list = byFolder.get(hdr.folder) || [];
-        list.push(hdr);
-        byFolder.set(hdr.folder, list);
+        addHeaderByFolder(byFolder, hdr);
       }
     }
     if (this._settings.pinMode === "nativeStar") {
@@ -3314,10 +3285,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         ref.workflowStatus = "planned";
         ref.waitingSince = 0;
         ref.followUpAt = 0;
-        ref.noReplyTracking = false;
-        ref.noReplyAt = 0;
-        ref.noReplyStartedAt = 0;
-        ref.noReplyBaselineMessageId = "";
+        PIN_MODULES.PinWorkflow.clearNoReplyState(ref);
         ref.dueAt = dueAt;
         const lead = Math.max(0, Number(ref.reminderLeadMinutes || this._settings.reminderLeadMinutes || 0)) * 60_000;
         ref.reminderAt = Math.max(now, dueAt - lead);
@@ -3325,10 +3293,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       } else if (normalizedPreset === "waiting") {
         ref.workflowStatus = "waiting";
         ref.waitingSince = now;
-        ref.noReplyTracking = false;
-        ref.noReplyAt = 0;
-        ref.noReplyStartedAt = 0;
-        ref.noReplyBaselineMessageId = "";
+        PIN_MODULES.PinWorkflow.clearNoReplyState(ref);
         ref.followUpAt = now + Math.max(1, this._settings.defaultFollowUpDays || 3) * DAY_MS;
         ref.reminderAt = ref.followUpAt;
         ref.reminderFiredAt = 0;
@@ -3619,9 +3584,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     if (clearStars) {
       const byFolder = new Map();
       for (const hdr of headers) {
-        const list = byFolder.get(hdr.folder) || [];
-        list.push(hdr);
-        byFolder.set(hdr.folder, list);
+        addHeaderByFolder(byFolder, hdr);
       }
       this._thunderbird?.messages?.markFlagged?.([...byFolder.values()].flat(), false);
     }
@@ -3678,16 +3641,20 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
   }
 
 
+  _healthSnapshot() {
+    return PIN_MODULES.PinHealth?.build({
+      data: this._data, settings: this._settings, compatibility: this._compatibility,
+      performance: this._getPerformanceReport(),
+      diagnostics: PIN_MODULES.PinDiagnostics?.summary(this._diagnosticEvents || [])
+    });
+  }
+
   _exportDiagnosticBundle() {
     return {
       ...this._getDiagnosticReport(),
       format: "mailpin-diagnostic-bundle",
       version: 4,
-      healthSnapshot: PIN_MODULES.PinHealth?.build({
-        data: this._data, settings: this._settings, compatibility: this._compatibility,
-        performance: this._getPerformanceReport(),
-        diagnostics: PIN_MODULES.PinDiagnostics?.summary(this._diagnosticEvents || [])
-      }) || null,
+      healthSnapshot: this._healthSnapshot() || null,
       providerMatrix: anonymizeProviderMatrix(this._data.providerMatrix || DEFAULT_DATA.providerMatrix)
     };
   }
@@ -4025,6 +3992,26 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     return {trigger,scanned,rules: candidateRules.length,matches:matches.slice(0,5000),truncated:matches.length>5000};
   }
 
+  _markWaitingAfterReply(ref, hdr, now, updateTimestamp) {
+    const trackingDays = this._settings.enableAutomaticNoReplyTracking
+      ? (this._settings.noReplyDefaultDays || 5)
+      : (this._settings.defaultFollowUpDays || 3);
+    const followUpAt = now + trackingDays * DAY_MS;
+    this._applyWorkflowStatusToReference(ref, "waiting", {followUpAt, clearNoReply: true}, now);
+    ref.waitingSince = now;
+    ref.lastOutgoingAt = now;
+    if (updateTimestamp) ref.updatedAt = now;
+    if (this._settings.enableAutomaticNoReplyTracking) {
+      ref.noReplyTracking = true;
+      ref.noReplyStartedAt = now;
+      ref.noReplyAt = ref.followUpAt;
+      ref.noReplyBaselineMessageId = String(hdr.messageId || "");
+    }
+    if (this._settings.moveToWaitingOnReply && this._groupForId(this._settings.waitingGroupId)) {
+      ref.groupId = this._settings.waitingGroupId;
+    }
+  }
+
   _applyBuiltInRule(trigger, hdr, destination = null) {
     if (!hdr) return false;
     let changed=this._applyCustomRules(trigger,hdr);
@@ -4043,11 +4030,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         } else if(this._settings.enableWaitingWorkflow){
           const now=messageTime;
           for(const ref of refs){
-            const trackingDays=this._settings.enableAutomaticNoReplyTracking?(this._settings.noReplyDefaultDays||5):(this._settings.defaultFollowUpDays||3);
-            const followUpAt=now+trackingDays*DAY_MS;
-            this._applyWorkflowStatusToReference(ref,"waiting",{followUpAt,clearNoReply:true},now);ref.waitingSince=now;ref.lastOutgoingAt=now;
-            if(this._settings.enableAutomaticNoReplyTracking){ref.noReplyTracking=true;ref.noReplyStartedAt=now;ref.noReplyAt=ref.followUpAt;ref.noReplyBaselineMessageId=String(hdr.messageId||"");}
-            if(this._settings.moveToWaitingOnReply&&this._groupForId(this._settings.waitingGroupId))ref.groupId=this._settings.waitingGroupId;
+            this._markWaitingAfterReply(ref, hdr, now, false);
             changed=true;this._recordActivity("reply-sent",ref.stableKey,formatSubject(hdr));
           }
         }
@@ -4065,7 +4048,13 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     }
     if(trigger==="reply"){
       if(this._settings.autoUnpinOnReply)for(const ref of refs){this._archiveReferenceHistory(ref,"reply-unpin");changed=this._removeReferenceByKey(ref.stableKey)||changed;}
-      else if(this._settings.enableWaitingWorkflow){const now=Date.now();for(const ref of refs){const trackingDays=this._settings.enableAutomaticNoReplyTracking?(this._settings.noReplyDefaultDays||5):(this._settings.defaultFollowUpDays||3);const followUpAt=now+trackingDays*DAY_MS;this._applyWorkflowStatusToReference(ref,"waiting",{followUpAt,clearNoReply:true},now);ref.waitingSince=now;ref.lastOutgoingAt=now;ref.updatedAt=now;if(this._settings.enableAutomaticNoReplyTracking){ref.noReplyTracking=true;ref.noReplyStartedAt=now;ref.noReplyAt=ref.followUpAt;ref.noReplyBaselineMessageId=String(hdr.messageId||"");}if(this._settings.moveToWaitingOnReply&&this._groupForId(this._settings.waitingGroupId))ref.groupId=this._settings.waitingGroupId;changed=true;}}
+      else if (this._settings.enableWaitingWorkflow) {
+        const now = Date.now();
+        for (const ref of refs) {
+          this._markWaitingAfterReply(ref, hdr, now, true);
+          changed = true;
+        }
+      }
     }
     if(trigger==="delete"&&this._settings.autoUnpinOnDelete)for(const ref of refs){this._archiveReferenceHistory(ref,"delete");changed=this._removeReferenceByKey(ref.stableKey)||changed;}
     if(trigger==="move"&&!this._settings.keepPinOnMove)for(const ref of refs)changed=this._removeReferenceByKey(ref.stableKey)||changed;
@@ -4657,10 +4646,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     return {synced,missing,casesSynced};
   }
 
-  _calendarCapabilitySupported(calendar, itemType) {
-    return this._thunderbird?.calendar?.capabilitySupported?.(calendar, itemType) ?? false;
-  }
-
   _calendarDescriptor(calendar) {
     const base = this._thunderbird?.calendar?.descriptor?.(calendar) || {
       id: String(calendar?.id || ""), name: String(calendar?.name || ""), type: String(calendar?.type || ""),
@@ -4964,9 +4949,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       const targetRead = action === "read" ? true : action === "unread" ? false : !usable.every(hdr => hdr.flags & Ci.nsMsgMessageFlags.Read);
       const byFolder = new Map();
       for (const hdr of usable) {
-        const list = byFolder.get(hdr.folder) || [];
-        list.push(hdr);
-        byFolder.set(hdr.folder, list);
+        addHeaderByFolder(byFolder, hdr);
       }
       this._thunderbird?.messages?.markRead?.([...byFolder.values()].flat(), targetRead);
       this._showToastAll(targetRead ? "Message(s) marqué(s) comme lu(s)." : "Message(s) marqué(s) comme non lu(s).", false);
@@ -4994,9 +4977,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       const byFolder = new Map();
       const pendingKeys=[];
       for (const hdr of usable) {
-        const list = byFolder.get(hdr.folder) || [];
-        list.push(hdr);
-        byFolder.set(hdr.folder, list);
+        addHeaderByFolder(byFolder, hdr);
         for (const ref of this._referencesForHeader(hdr)) {
           this._pendingDeleteKeys.add(ref.stableKey);
           pendingKeys.push(ref.stableKey);
@@ -6156,7 +6137,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
           this._pushUndo(t("panelUndoBulkUnpin"), this._captureFlags(headers));
           if (this._settings.pinMode === "nativeStar") {
             const byFolder = new Map();
-            for (const hdr of headers) { const bucket = byFolder.get(hdr.folder) || []; bucket.push(hdr); byFolder.set(hdr.folder, bucket); }
+            for (const hdr of headers) { addHeaderByFolder(byFolder, hdr); }
             this._thunderbird?.messages?.markFlagged?.([...byFolder.values()].flat(), false);
           }
           for (const key of keys) this._removeReferenceByKey(key);
@@ -6607,13 +6588,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       panel.querySelector(".pin-mails-summary").textContent = this._settings.showCounters ? `${t("panelUnreadCount", {count: stats.unread})} · ${t("panelOverdueCount", {count: stats.overdue})}${stats.completed ? ` · ${t("panelCompletedCount", {count: stats.completed})}` : ""}` : "";
       const healthButton = panel.querySelector(".pin-mails-health-indicator");
       if (healthButton) {
-        const health = this._settings.enableHealthCenter ? PIN_MODULES.PinHealth?.build({
-          data: this._data,
-          settings: this._settings,
-          compatibility: this._compatibility,
-          performance: this._getPerformanceReport(),
-          diagnostics: PIN_MODULES.PinDiagnostics?.summary(this._diagnosticEvents || [])
-        }) : null;
+        const health = this._settings.enableHealthCenter ? this._healthSnapshot() : null;
         const visible = Boolean(this._settings.enableHealthNotifications && health && health.status !== "healthy");
         healthButton.hidden = !visible;
         healthButton.textContent = visible ? t("panelHealthScore", {score: health.score}) : "";
@@ -6627,7 +6602,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         return sanitizeSearchText([entry.ref.author, entry.ref.subject, entry.ref.accountName, entry.ref.folderName, entry.ref.note, group?.name].join(" ")).includes(query);
       }) : allEntries;
       if (this._settings.enableSmartViews && panelSmartView !== "all") {
-        entries = entries.filter(entry => PIN_MODULES.PinSmartViews?.matches(panelSmartView, entry.ref, {unread:Boolean(entry.hdr && !(entry.hdr.flags & Ci.nsMsgMessageFlags.Read)),missing:!entry.hdr,calendarError:Boolean(entry.ref.calendarSyncError)}) ?? true);
+        entries = entries.filter(entry => PIN_MODULES.PinSmartViews?.matches(panelSmartView, entry.ref, smartViewContext(entry)) ?? true);
       }
       const totalFiltered = entries.length;
       const virtualizationThreshold = Math.max(this._settings.panelPageSize, this._settings.panelVirtualizationThreshold || 180);
@@ -6651,7 +6626,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       if (this._settings.showSmartSections) {
         const buckets = new Map();
         for (const entry of entries) {
-          const id = PIN_MODULES.PinSmartViews?.sectionFor(entry.ref, {unread:Boolean(entry.hdr && !(entry.hdr.flags & Ci.nsMsgMessageFlags.Read)),missing:!entry.hdr,calendarError:Boolean(entry.ref.calendarSyncError)}) || smartSectionForRef(entry.ref);
+          const id = PIN_MODULES.PinSmartViews?.sectionFor(entry.ref, smartViewContext(entry)) || smartSectionForRef(entry.ref);
           const bucket = buckets.get(id) || []; bucket.push(entry); buckets.set(id, bucket);
         }
         for (const id of ["overdue", "today", "week", "waiting", "noReply", "snoozed", "calendarError", "missing", "later", "noDue", "recentCompleted", "completed"]) {

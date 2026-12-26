@@ -6,7 +6,7 @@ import {fileURLToPath} from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const context = vm.createContext({console, Date, Set, Map, Object, Array, String, Number, Boolean, Math, JSON});
-for (const name of ["smart", "bulk", "review", "related"]) {
+for (const name of ["values", "smart", "bulk", "review", "related"]) {
   vm.runInContext(
     fs.readFileSync(path.join(root, "extension/api/pinInbox/modules", `${name}.js`), "utf8"),
     context,
@@ -74,5 +74,10 @@ assert.equal(context.PinBulk.requiresSingle("snooze"), false);
 assert.equal(context.PinBulk.supported("wake"), true);
 assert.equal(context.PinBulk.normalizeOptions("snooze", {durationMs: 30_000}).durationMs, 60_000);
 assert.equal(context.PinBulk.normalizeOptions("snooze", {until: now + day}).until, now + day);
+
+assert.equal(context.PinReview.isSnoozed({snoozeUntil: now}, now), false);
+assert.equal(context.PinReview.isSnoozed({snoozeUntil: now + 1}, now), true);
+assert.equal(context.PinReview.isSnoozed({snoozeUntil: now + 1, completedAt: now}, now), false);
+assert.equal(context.PinReview.dueFor({followUpAt: 0, noReplyAt: 4, dueAt: 10}), 4);
 
 console.log("MailPin productivity 1.1 model tests: OK");

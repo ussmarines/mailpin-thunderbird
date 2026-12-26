@@ -1,6 +1,8 @@
 (function(scope) {
   "use strict";
 
+  const {positiveMinimum} = scope.PinValues;
+
   const MAX_NOTE_LENGTH = 1200;
   const PRIORITY_RANK = Object.freeze({normal: 0, high: 1, urgent: 2});
 
@@ -70,11 +72,6 @@
       accountKey: group.accountKey,
       trackingModes: group.trackingModes
     }));
-  }
-
-  function positiveMinimum(values) {
-    const candidates = values.map(Number).filter(value => Number.isFinite(value) && value > 0);
-    return candidates.length ? Math.min(...candidates) : 0;
   }
 
   function mergeNotes(refs) {
