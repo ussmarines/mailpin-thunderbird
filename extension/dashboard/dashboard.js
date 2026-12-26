@@ -443,23 +443,87 @@ function renderSavedViews() {
     const row = node("div", "saved-view-row");
     const button = node("button", "saved-view", view.name); button.type = "button"; button.dataset.savedView = view.id; button.setAttribute("aria-pressed", String(current.savedViewId === view.id));
     const remove = node("button", "saved-view-delete", "×"); remove.type = "button"; remove.dataset.deleteSavedView = view.id; remove.setAttribute("aria-label", msg("deleteSavedView", "Supprimer la vue")); remove.title = remove.getAttribute("aria-label");
-    row.append(button, remove); host.append(row);
+    const edit = node("button", "saved-view-edit", "✎");
+    edit.type = "button";
+    edit.dataset.editSavedView = view.id;
+    edit.title = msg("editPinViewNamed", "Edit view $1", [view.name]);
+    edit.setAttribute("aria-label", edit.title);
+    remove.setAttribute("aria-label", remove.title + " · " + view.name);
+    row.append(button, edit, remove);
+    host.append(row);
   }
 }
 
-function openSavedViewDialog() {
-  const smart = $("saved-view-smart"); smart.replaceChildren();
-  for (const view of current?.smartViews || []) smart.append(option(view.id, msg(view.labelKey || "", view.fallback || view.id)));
-  smart.value = current?.smartView || "all";
-  const group = $("saved-view-group");
-  group.replaceChildren(option("", "—"), ...(current?.groups || []).map(item => option(item.id, item.name)));
-  const caseSelect = $("saved-view-case");
-  caseSelect.replaceChildren(option("", "—"), ...(current?.cases || []).map(item => option(item.id, item.name)));
-  $("saved-view-name").value = "";
-  $("saved-view-priority").value = "";
-  $("saved-view-response").value = "";
-  $("saved-view-checklist").value = "";
-  $("saved-view-dialog").showModal(); $("saved-view-name").focus();
+let editingView = null;
+let savingView = false;
+
+function fillViewSelect(id, entries, value) {
+  const select = $(id);
+  if (value && !entries.some(([key]) => key === value)) {
+    entries.push([value, msg("viewMissingFilter", "Unavailable · $1", [value])]);
+  }
+  select.replaceChildren(...entries.map(([key, text]) => option(key, text)));
+  select.value = value;
+}
+
+function openSavedViewDialog(view = null) {
+  if (!current || savingView || $("saved-view-dialog").open) return;
+  editingView = view;
+  $("saved-view-heading").textContent = view ? msg("editPinView", "Edit view") : msg("saveCurrentView", "Save view");
+  $("saved-view-error").hidden = true;
+  $("saved-view-name").value = view?.name || "";
+  $("saved-view-search").value = view?.search ?? $("search").value.trim();
+  const smart = current.smartViews.map(item => [item.id, msg(item.labelKey || "", item.fallback || item.id)]);
+  fillViewSelect("saved-view-smart", smart, view?.smartView || current.smartView || "all");
+  for (const [field, values] of [["group", current.groups], ["case", current.cases]]) {
+    fillViewSelect("saved-view-" + field, [["", "—"], ...values.map(item => [item.id, item.name])], view?.[field + "Id"] || "");
+  }
+  $("saved-view-priority").value = view?.priority || "";
+  $("saved-view-response").value = view?.responseState || "";
+  $("saved-view-checklist").value = view?.checklist || "";
+  $("saved-view-dialog").showModal();
+  $("saved-view-name").focus();
+}
+
+async function saveView(event) {
+  event.preventDefault();
+  const dialog = $("saved-view-dialog");
+  if (savingView) return;
+  const name = $("saved-view-name").value.trim();
+  if (!name) { $("saved-view-name").focus(); return; }
+  const details = {
+    name, smartView: $("saved-view-smart").value, search: $("saved-view-search").value,
+    groupId: $("saved-view-group").value, caseId: $("saved-view-case").value,
+    priority: $("saved-view-priority").value, responseState: $("saved-view-response").value,
+    checklist: $("saved-view-checklist").value
+  };
+  const errorBox = $("saved-view-error");
+  errorBox.hidden = true;
+  savingView = true;
+  for (const control of event.currentTarget.elements) control.disabled = true;
+  try {
+    const saved = editingView
+      ? await api.pinInbox.updateSavedView(editingView.id, {...details, expectedUpdatedAt:editingView.updatedAt})
+      : await api.pinInbox.createSavedView(details);
+    if (!editingView || current.savedViewId === saved.id) {
+      current.savedViewId = saved.id;
+      current.smartView = saved.smartView;
+      $("search").value = saved.search;
+    }
+    dialog.close();
+    if (await loadAfterMutation()) {
+      const row = [...$("saved-views").querySelectorAll("[data-saved-view]")].find(button => button.dataset.savedView === saved.id);
+      row?.focus();
+    }
+  } catch (error) {
+    errorBox.textContent = String(error).includes("MAILPIN_STALE_VIEW")
+      ? msg("viewEditConflict", "The view changed. Copy your edits and refresh.")
+      : msg("viewEditFailed", "Unable to save the view.");
+    errorBox.hidden = false;
+  } finally {
+    savingView = false;
+    for (const control of dialog.querySelector("form").elements) control.disabled = false;
+  }
 }
 
 function commandDefinitions() {
@@ -1153,6 +1217,17 @@ async function handleActionClick(event) {
 }
 
 function bindEvents() {
+  const viewsToggle = $("views-toggle");
+  viewsToggle.addEventListener("click", () => {
+    viewsToggle.setAttribute("aria-expanded", String(viewsToggle.getAttribute("aria-expanded") !== "true"));
+  });
+  $("view-filters").addEventListener("keydown", event => {
+    if (event.key === "Escape" && viewsToggle.getClientRects().length) {
+      viewsToggle.setAttribute("aria-expanded", "false");
+      viewsToggle.focus();
+      event.stopPropagation();
+    }
+  });
   $("history-search").addEventListener("input", filterHistory);
   for (const id of ["history-case", "history-action", "history-period"]) $(id).addEventListener("change", filterHistory);
   $("history-reset").addEventListener("click", () => {
@@ -1187,8 +1262,14 @@ function bindEvents() {
     else if (event.key === "ArrowUp" && commands.length) { event.preventDefault(); if (index <= 0) $("command-search").focus(); else commands[index - 1].focus(); }
   });
   document.addEventListener("keydown", event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); openCommandPalette(); } });
-  $("save-current-view").addEventListener("click", openSavedViewDialog);
+  $("save-current-view").addEventListener("click", () => openSavedViewDialog());
   $("saved-views").addEventListener("click", async event => {
+    const edit = eventElement(event)?.closest("[data-edit-saved-view]");
+    if (edit) {
+      const view = current?.savedViews.find(item => item.id === edit.dataset.editSavedView);
+      if (view) openSavedViewDialog(view);
+      return;
+    }
     const apply = eventElement(event)?.closest("[data-saved-view]");
     const remove = eventElement(event)?.closest("[data-delete-saved-view]");
     if (remove) { await api.pinInbox.deleteSavedView(remove.dataset.deleteSavedView); if (current?.savedViewId === remove.dataset.deleteSavedView) current.savedViewId = ""; await load({silent:true}); return; }
@@ -1196,12 +1277,11 @@ function bindEvents() {
     const view = (current.savedViews || []).find(item => item.id === apply.dataset.savedView); if (!view) return;
     current.savedViewId = view.id; current.smartView = view.smartView || "all"; $("search").value = view.search || ""; await load({silent:true});
   });
-  $("saved-view-dialog").addEventListener("close", async () => {
-    if ($("saved-view-dialog").returnValue !== "default") return;
-    const name = $("saved-view-name").value.trim(); if (!name) return;
-    const created = await api.pinInbox.createSavedView({name,smartView:$("saved-view-smart").value || "all",search:$("search").value.trim(),groupId:$("saved-view-group").value,caseId:$("saved-view-case").value,priority:$("saved-view-priority").value,responseState:$("saved-view-response").value,checklist:$("saved-view-checklist").value});
-    if (current) current.savedViewId = created.id; await load({silent:true});
-  });
+  $("saved-view-dialog").querySelector("form").addEventListener("submit", saveView);
+  for (const cancel of $("saved-view-dialog").querySelectorAll('button[value="cancel"]')) {
+    cancel.addEventListener("click", () => $("saved-view-dialog").close());
+  }
+  $("saved-view-dialog").addEventListener("cancel", event => { if (savingView) event.preventDefault(); });
   $("search").addEventListener("input", () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => load({silent: true}), 220);

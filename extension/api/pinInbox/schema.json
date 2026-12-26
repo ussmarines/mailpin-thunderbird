@@ -1028,6 +1028,10 @@
         "id": "SavedViewDetails",
         "type": "object",
         "properties": {
+          "expectedUpdatedAt": {
+            "type": "number",
+            "optional": true
+          },
           "name": {
             "type": "string",
             "optional": true,
