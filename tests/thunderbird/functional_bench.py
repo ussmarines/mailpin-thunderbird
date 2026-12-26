@@ -839,8 +839,12 @@ const fullFunctional = Boolean(arguments[1]);
   const workflowTransitions = [];
   if (fullFunctional) {
     for (const name of ["getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
-                        "openReference", "createCalendarItem", "setWorkflowStatus"]) {
+                        "openReference", "createCalendarItem", "setWorkflowStatus",
+                        "importConfiguration", "deleteTemplate"]) {
       if (name in messenger.pinInbox) throw new Error("Retired API still exposed: " + name);
+    }
+    for (const name of ["previewImport", "restoreConfiguration", "setConfiguration", "applyTemplate"]) {
+      if (typeof messenger.pinInbox[name] !== "function") throw new Error("Missing retained API: " + name);
     }
     const configuration = await messenger.pinInbox.getConfiguration();
     const diagnostics = await messenger.pinInbox.exportDiagnosticBundle();

@@ -15,6 +15,7 @@ functions = {entry["name"]: entry for entry in schema.get("functions", [])}
 retired = {
     "getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
     "openReference", "createCalendarItem", "setWorkflowStatus",
+    "importConfiguration", "deleteTemplate",
 }
 implementation = SCHEMA_PATH.with_name("implementation.js").read_text(encoding="utf-8")
 exports = re.findall(r"^\s+(\w+): ready\(", implementation, re.MULTILINE)
@@ -55,7 +56,7 @@ expectations = {
     ("setConfiguration", "configuration"): {
         "settings", "groups", "rules", "cases", "templates"
     },
-    ("importConfiguration", "configuration"): {
+    ("restoreConfiguration", "configuration"): {
         "format", "version", "exportedAt", "shortcut", "settings", "groups",
         "rules", "cases", "templates", "data"
     },
@@ -67,6 +68,8 @@ expectations = {
         "reminderLeadMinutes", "snoozeUntil", "clearFollowUp", "action"
     },
 }
+
+assert declared_properties("previewImport", "configuration") == declared_properties("restoreConfiguration", "configuration")
 
 for key, expected in expectations.items():
     actual = declared_properties(*key)

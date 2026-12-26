@@ -45,14 +45,14 @@ events = {item["name"] for item in schema[0].get("events", [])}
 required_api = {
     "setup", "toggleSelected", "toggleConversationSelected", "toggleDisplayed",
     "getSelectionState", "performSelected", "getConfiguration", "setConfiguration",
-    "exportConfiguration", "importConfiguration", "resetConfiguration", "cleanupBroken",
+    "exportConfiguration", "previewImport", "restoreConfiguration", "resetConfiguration", "cleanupBroken",
     "rescanPinned", "undoLast", "repairReferences", "resetInterface", "importNativeStars",
     "getDashboardData", "exportDiagnosticBundle", "performReferenceAction",
     "getCalendars", "createCaseCalendarItem", "snoozeReminder",
     "runCompatibilityCheck", "checkStorageIntegrity", "runBackup",
     "getBackupStatus", "chooseBackupDirectory", "simulateRules", "clearRuleLog",
     "getHistory", "createCase", "updateCase", "deleteCase",
-    "createTemplate", "updateTemplate", "deleteTemplate", "applyTemplate", "syncCalendarLinks"
+    "createTemplate", "updateTemplate", "applyTemplate", "syncCalendarLinks"
 }
 assert required_api <= names, sorted(required_api - names)
 assert "onDashboardRequested" in events

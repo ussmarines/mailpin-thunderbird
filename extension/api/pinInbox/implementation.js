@@ -1725,7 +1725,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         getConfiguration: ready(() => this._getConfiguration()),
         setConfiguration: ready(configuration => this._setConfiguration(configuration)),
         exportConfiguration: ready(() => this._exportConfiguration()),
-        importConfiguration: ready(configuration => this._importConfiguration(configuration)),
         resetConfiguration: ready(() => this._resetConfiguration()),
         cleanupBroken: ready(() => this._cleanupBroken()),
         rescanPinned: ready(() => this._rescanPinned()),
@@ -1765,7 +1764,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         deleteCase: ready(caseId => this._deleteCase(caseId)),
         createTemplate: ready(details => this._createTemplate(details || {})),
         updateTemplate: ready((templateId, details) => this._updateTemplate(templateId, details || {})),
-        deleteTemplate: ready(templateId => this._deleteTemplate(templateId)),
         applyTemplate: ready((stableKeys, templateId) => this._applyTemplate(stableKeys, templateId)),
         syncCalendarLinks: ready(() => this._syncCalendarLinks(true))
       }
