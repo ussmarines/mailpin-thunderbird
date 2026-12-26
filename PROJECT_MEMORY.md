@@ -1,11 +1,13 @@
 # Mémoire opérationnelle — MailPin
 
 > Version source : **1.8.0**
-> Dernière release publique : **1.7.15**
-> MailPin 1.8.0 candidate pour Thunderbird 153.0 à 162.*
+> Dernière release publique : **1.8.0**
+> MailPin 1.8.0 publiée pour Thunderbird 153.0 à 162.*
 > Extension ID : `ussmarines.mailpin@addons.thunderbird.net`
 
 ## Résumé
+
+MailPin 1.8.0 est publiée sur GitHub au commit `c29beef880b01cc7bbcbd3075837f68660f4193c`. Voir `VALIDATION_REPORT_1.8.0.md` pour les contrôles et les empreintes des fichiers. La soumission ATN reste distincte.
 
 MailPin 1.7.15 publiée le 9 décembre 2026, compatibilité déclarée `153.0`–`162.*`. PR #98 : QA `48366436938`, smoke `48366436727`, CodeQL `48366430028` PASS ; cible publiée `7c0b2a4091bde1c8a59a1fa523730768a8ef9acf` : QA `48366706657`, smoke réel Thunderbird 162.0 Linux `48366706475`, CodeQL `48366707180`, release `48366968912` PASS.
 
@@ -81,7 +83,7 @@ La compatibilité Thunderbird 157 a été démontrée sur la candidate `565f5657
 
 ## État technique courant
 
-- source 1.8.0 candidate, dernière release publique 1.7.15
+- source et dernière release publique 1.8.0
 - compatibilité déclarée de Thunderbird 153.0 à 162.*
 - permission WebExtension : `menus` uniquement ; schémas SQLite 5, settings 8, data 7 ;
 - historique, édition des vues et actions groupées, sans migration ni permission supplémentaire

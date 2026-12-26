@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-26T15:17:48Z",
+  "recorded_at": "2026-12-26T15:22:21Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -758,6 +758,37 @@
         "release/manifest-store-template.json",
         "tests/test_thunderbird_test_bench.py"
       ]
+    },
+    {
+      "id": "mailpin-1.8.0-release",
+      "result": "success",
+      "validated_commit": "c29beef880b01cc7bbcbd3075837f68660f4193c",
+      "validated_at": "2026-12-26T15:22:21Z",
+      "command": "gh release download v1.8.0 and SHA-256 verification against GitHub digests, SHA256SUMS.txt and the Python 3.12 build of the tagged tree",
+      "environment": {
+        "os": "Windows",
+        "python": "3.12"
+      },
+      "invalidates_on": [
+        "release asset replacement",
+        "tag movement"
+      ],
+      "evidence": {
+        "kind": "github-release",
+        "release_tag": "v1.8.0",
+        "runs": {
+          "Release": 51967403191,
+          "Thunderbird runtime smoke": 51967200854,
+          "QA": 51967200864,
+          "Push on main": 51967200485
+        },
+        "sha256": {
+          "MailPin_GitHub_Repository_v1.8.0.zip": "26fc29737bd0b522416c144db0cbf2b2224950c664d09dae3582db12b3a28a4e",
+          "MailPin_v1.8.0.xpi": "cb146e1a30f332f5a85a5b6b7181db1fbefe3e1e6ca4d33f2681a1c85209be35",
+          "SHA256SUMS.txt": "607a0c3d39a85ed397db24973d4b75f4d1122823524e5109dd415c62ba62f261"
+        },
+        "limits": "GitHub only. ATN submission excluded."
+      }
     }
   ]
 }

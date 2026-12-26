@@ -1,7 +1,7 @@
 # Notes pour les reviewers ATN — MailPin 1.8.0
 
-- **Version :** 1.8.0 candidate, sans soumission ATN
-- **Dernière release GitHub publique :** 1.7.15
+- **Version :** 1.8.0 publiée sur GitHub, sans soumission ATN
+- **Dernière release GitHub publique :** 1.8.0
 - **Identité :** `ussmarines.mailpin@addons.thunderbird.net`
 - **Compatibilité publiée :** Thunderbird 153.0 à 162.*
 

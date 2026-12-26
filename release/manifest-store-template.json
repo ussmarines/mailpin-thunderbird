@@ -1,5 +1,5 @@
 {
-  "note": "MailPin 1.8.0 candidate pour Thunderbird 153.0 à 162.*. MailPin 1.7.15 publié sur GitHub. La soumission ATN est indépendante.",
+  "note": "MailPin 1.8.0 publié sur GitHub pour Thunderbird 153.0 à 162.*. La soumission ATN est indépendante.",
   "browser_specific_settings": {
     "gecko": {
       "id": "ussmarines.mailpin@addons.thunderbird.net",

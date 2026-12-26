@@ -5,8 +5,8 @@
   "extensionVersion": "1.8.0",
   "baseGitHub": {
     "branch": "main",
-    "commit": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
-    "role": "MailPin 1.7.15 published release/tag target; exact QA/Thunderbird 162.0 smoke/CodeQL validated before publication"
+    "commit": "c29beef880b01cc7bbcbd3075837f68660f4193c",
+    "role": "MailPin 1.8.0 published release/tag target"
   },
   "extensionId": "ussmarines.mailpin@addons.thunderbird.net",
   "thunderbird": {
@@ -100,9 +100,9 @@
     ],
     "runtimeWorkflow": ".github/workflows/thunderbird-smoke.yml",
     "runtimeScript": "tests/thunderbird/real_smoke.py",
-    "browserStatus": "MailPin 1.8.0 candidate for Thunderbird 153.0–162.*. See VALIDATION_REPORT_1.8.0.md.",
-    "runtimeStatus": "Use commit-specific workflow results and docs/AI_VALIDATION_STATE.json. Synthetic profiles do not establish provider compatibility."
+    "browserStatus": "Four Chrome flows passed. Eight fixed-time dashboard and settings captures matched the baseline.",
+    "runtimeStatus": "Thunderbird 162.0 smoke, QA and CodeQL passed on the release target. See VALIDATION_REPORT_1.8.0.md."
   },
-  "latestPublicVersion": "1.7.15",
-  "releaseStatus": "candidate"
+  "latestPublicVersion": "1.8.0",
+  "releaseStatus": "published"
 }
