@@ -2339,6 +2339,21 @@
   "settingsSaveBusy": {
     "message": "Enregistrement des paramètres…"
   },
+  "draftConflict": {
+    "message": "Les données ont changé dans une autre fenêtre. Copiez vos modifications puis rechargez les options avant de les reporter."
+  },
+  "draftDisabled": {
+    "message": "Activez les affaires ou les modèles avant d’en ajouter."
+  },
+  "draftCaseInView": {
+    "message": "Une vue enregistrée filtre cette affaire. Retirez cette vue avant de supprimer l’affaire."
+  },
+  "draftInvalidList": {
+    "message": "Vérifiez les identifiants, les doublons et le nombre d’affaires et de modèles."
+  },
+  "detachCaseCalendar": {
+    "message": "Supprimer cette affaire de MailPin lors de l’enregistrement ? L’élément Agenda sera conservé."
+  },
   "settingsSaveFailed": {
     "message": "Enregistrement impossible"
   },

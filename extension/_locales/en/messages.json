@@ -2339,6 +2339,21 @@
   "settingsSaveBusy": {
     "message": "Saving settings…"
   },
+  "draftConflict": {
+    "message": "Data changed in another window. Copy your edits and reload the options before reapplying them."
+  },
+  "draftDisabled": {
+    "message": "Enable cases or templates before adding them."
+  },
+  "draftCaseInView": {
+    "message": "A saved view filters this case. Remove that view before deleting the case."
+  },
+  "draftInvalidList": {
+    "message": "Check case and template IDs, duplicates and list sizes."
+  },
+  "detachCaseCalendar": {
+    "message": "Remove this case from MailPin when saving? The calendar item will be kept."
+  },
   "settingsSaveFailed": {
     "message": "Unable to save settings"
   },

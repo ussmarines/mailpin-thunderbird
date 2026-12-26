@@ -16,6 +16,7 @@ retired = {
     "getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
     "openReference", "createCalendarItem", "setWorkflowStatus",
     "importConfiguration", "deleteTemplate", "snoozeReminder",
+    "createCase", "createTemplate", "updateTemplate", "deleteCase",
 }
 implementation = SCHEMA_PATH.with_name("implementation.js").read_text(encoding="utf-8")
 exports = re.findall(r"^\s+(\w+): ready\(", implementation, re.MULTILINE)
@@ -24,6 +25,8 @@ assert set(exports) == set(functions), set(exports) ^ set(functions)
 assert retired.isdisjoint(functions)
 assert {"getConfiguration", "getDashboardData", "exportDiagnosticBundle", "performReferenceAction"} <= functions.keys()
 assert "WorkflowOptions" not in types
+assert "TemplateDetails" not in types
+assert {"getHistory", "updateSavedView", "updateCase"} <= functions.keys()
 
 # A bare object parameter is interpreted as an object with no accepted keys by
 # Thunderbird's schema validator. Every object crossing the Experiment API must
@@ -54,7 +57,8 @@ def declared_properties(function_name: str, parameter_name: str) -> set[str]:
 expectations = {
     ("getDashboardData", "options"): {"filter", "search", "view", "historySearch"},
     ("setConfiguration", "configuration"): {
-        "settings", "groups", "rules", "cases", "templates"
+        "settings", "groups", "rules", "cases", "templates",
+        "entityRevision", "removedCaseIds", "removedTemplateIds"
     },
     ("restoreConfiguration", "configuration"): {
         "format", "version", "exportedAt", "shortcut", "settings", "groups",

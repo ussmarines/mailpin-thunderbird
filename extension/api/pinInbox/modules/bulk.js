@@ -77,7 +77,7 @@
         if (Number(source.dueAt) > 0) result.dueAt = Number(source.dueAt);
         break;
       case "snooze":
-        result.durationMs = scope.PinValues.clampNumber(source.durationMs, 60_000, 30 * 86400000, 3_600_000);
+        result.durationMs = scope.PinValues.clampNumber(source.durationMs ?? 3_600_000, 60_000, 30 * 86400000, 3_600_000);
         if (Number(source.until) > 0) result.until = Number(source.until);
         break;
       default:

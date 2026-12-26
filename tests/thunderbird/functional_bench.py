@@ -840,7 +840,8 @@ const fullFunctional = Boolean(arguments[1]);
   if (fullFunctional) {
     for (const name of ["getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
                         "openReference", "createCalendarItem", "setWorkflowStatus",
-                        "importConfiguration", "deleteTemplate", "snoozeReminder"]) {
+                        "importConfiguration", "deleteTemplate", "snoozeReminder",
+                        "createCase", "createTemplate", "updateTemplate", "deleteCase"]) {
       if (name in messenger.pinInbox) throw new Error("Retired API still exposed: " + name);
     }
     for (const name of ["previewImport", "restoreConfiguration", "setConfiguration", "applyTemplate"]) {
@@ -853,6 +854,43 @@ const fullFunctional = Boolean(arguments[1]);
       throw new Error("Missing cases, templates or diagnostics from the retained APIs");
     }
     checks.push("retained-api-contract");
+    const api = messenger.pinInbox;
+    const save = (base, patch) => api.setConfiguration({entityRevision:base.entityRevision, ...patch});
+    const rejected = async (base, patch) => {
+      let failed = false;
+      try { await save(base, patch); } catch { failed = true; }
+      if (!failed) throw new Error("Unsafe configuration accepted");
+    };
+    const caseId = "bench-case-revision";
+    const templateId = "bench-template-revision";
+    const created = await save(configuration, {
+      settings:{enableCases:true, enableTemplates:true},
+      cases:[...configuration.cases, {id:caseId, name:"Bench case"}],
+      rules:[...configuration.rules, {id:"bench-rule-case", action:"case", caseId, enabled:true}],
+      templates:[...configuration.templates, {id:templateId, name:"Bench template", caseId, priorityLevel:"urgent", notePrefix:"test"}]
+    });
+    await rejected(configuration, {cases:configuration.cases, removedCaseIds:[caseId]});
+    await rejected(created, {cases:configuration.cases});
+    await rejected(created, {cases:[...created.cases, {id:"bench case revision"}]});
+    await rejected(created, {templates:[...created.templates, {id:templateId}]});
+    await rejected(created, {settings:{enableTemplates:false}, templates:[...created.templates, {id:"new-disabled"}]});
+    const changed = await save(created, {templates:[...configuration.templates, {id:templateId, name:"Updated", notePrefix:""}]});
+    const updated = changed.templates.find(item => item.id === templateId);
+    if (updated?.priorityLevel !== "urgent" || updated.notePrefix !== "" || updated.caseId !== caseId) {
+      throw new Error("Partial template edit lost data");
+    }
+    const view = await api.createSavedView({name:"Bench protected view", caseId});
+    await rejected(changed, {cases:configuration.cases, removedCaseIds:[caseId]});
+    await api.deleteSavedView(view.id);
+    const removed = await save(changed, {cases:configuration.cases, removedCaseIds:[caseId]});
+    const detachedRule = removed.rules.find(rule => rule.id === "bench-rule-case");
+    if (detachedRule?.enabled !== false || detachedRule.caseId !== "" ||
+        removed.cases.some(item => item.id === caseId) || removed.templates.find(item => item.id === templateId)?.caseId !== "") {
+      throw new Error("Case deletion did not detach the template");
+    }
+    await save(removed, {rules:configuration.rules, templates:configuration.templates, removedTemplateIds:[templateId],
+      settings:{enableCases:configuration.settings.enableCases, enableTemplates:configuration.settings.enableTemplates}});
+    checks.push("entity-revision-and-deletion");
     for (const view of ["today", "list", "kanban", "cases", "review", "history", "health"]) {
       doc.querySelector(`[data-view="${view}"]`).click(); await sleep(300);
       const sectionId = view === "list" ? "items" : view;
@@ -926,6 +964,16 @@ const fullFunctional = Boolean(arguments[1]);
     }
 
     const workflowKey = calendarKeys[0];
+    for (const [options, duration] of [[{}, 3600000], [{durationMs:0}, 60000]]) {
+      const start = Date.now();
+      const sleepResult = await api.performReferenceAction([workflowKey, workflowKey], "snooze", options);
+      if (sleepResult.count !== 1 || !sleepResult.snoozed ||
+          sleepResult.until < start + duration - 100 || sleepResult.until > Date.now() + duration + 100) {
+        throw new Error("Unexpected snooze duration " + (sleepResult.until - start));
+      }
+      await api.performReferenceAction([workflowKey], "wake", {});
+    }
+    checks.push("snooze-duration-and-deduplication");
     const plannedAt = Date.now() + 2 * 86_400_000;
     await messenger.pinInbox.performReferenceAction([workflowKey], "setMetadata", {
       workflowStatus: "planned", completed: false, followUpAt: plannedAt
