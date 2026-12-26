@@ -140,10 +140,6 @@ async function waitForPinInbox() {
   throw new OptionsInitializationTimeout("api-namespace", INITIALIZATION_TIMEOUTS.apiNamespace);
 }
 
-function safeErrorName(error) {
-  return String(error?.name || "Error").replace(/[^a-z0-9_-]/gi, "").slice(0, 48) || "Error";
-}
-
 function initializationDiagnostic(error) {
   if (error instanceof OptionsInitializationTimeout) {
     return `options:init:timeout:${error.operation}`;

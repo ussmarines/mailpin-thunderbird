@@ -3,6 +3,14 @@
 
   const UNSAFE_RECORD_KEYS = new Set(["__proto__", "prototype", "constructor"]);
 
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  function normalizedText(value) {
+    return String(value || "").trim().toLowerCase();
+  }
+
   function clampNumber(value, min, max, fallback) {
     const number = Number(value);
     if (!Number.isFinite(number)) return fallback;
@@ -36,5 +44,5 @@
     return Boolean(ref?.completedAt || ref?.workflowStatus === "completed");
   }
 
-  scope.PinValues = Object.freeze({clampNumber, isSafeRecordKey, normalizeRecord, boundedText, positiveMinimum, isCompleted});
+  scope.PinValues = Object.freeze({clone, normalizedText, clampNumber, isSafeRecordKey, normalizeRecord, boundedText, positiveMinimum, isCompleted});
 })(this);

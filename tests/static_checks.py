@@ -151,6 +151,8 @@ for token in [
 for html_name in ["options/options.html", "dashboard/dashboard.html"]:
     html = (EXT / html_name).read_text(encoding="utf-8")
     assert "../styles/theme.js" in html, html_name
+    assert "../ui-errors.js" in html, html_name
+    assert (EXT / "ui-errors.js").is_file()
     assert "../styles/tokens.css" in html, html_name
     assert "../icons/mailpin-icon.svg" in html, html_name
 

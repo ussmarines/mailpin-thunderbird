@@ -352,8 +352,26 @@ const DEFAULT_DATA = Object.freeze({
   revision: 0
 });
 
+function applyMergedMetadata(target, metadata) {
+  Object.assign(target, {
+    note: metadata.note,
+    priorityLevel: metadata.priorityLevel,
+    pinnedAt: metadata.pinnedAt,
+    dueAt: metadata.dueAt,
+    reminderAt: metadata.reminderAt,
+    followUpAt: metadata.followUpAt,
+    snoozeUntil: metadata.snoozeUntil,
+    groupId: metadata.groupId,
+    caseId: metadata.caseId,
+    noReplyTracking: metadata.noReplyTracking,
+    noReplyAt: metadata.noReplyAt,
+    noReplyStartedAt: metadata.noReplyStartedAt,
+    workflowStatus: metadata.workflowStatus
+  });
+}
+
 function clone(value) {
-  return JSON.parse(JSON.stringify(value));
+  return PIN_MODULES.PinValues.clone(value);
 }
 
 function portableSettingsSnapshot(value) {
@@ -3012,21 +3030,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
             Object.assign(target, clone(opposite), identity, {updatedAt: Date.now()});
           } else {
             const metadata = PIN_MODULES.PinRelated?.mergeMetadata([opposite, target]);
-            if (metadata) Object.assign(target, {
-              note: metadata.note,
-              priorityLevel: metadata.priorityLevel,
-              pinnedAt: metadata.pinnedAt,
-              dueAt: metadata.dueAt,
-              reminderAt: metadata.reminderAt,
-              followUpAt: metadata.followUpAt,
-              snoozeUntil: metadata.snoozeUntil,
-              groupId: metadata.groupId,
-              caseId: metadata.caseId,
-              noReplyTracking: metadata.noReplyTracking,
-              noReplyAt: metadata.noReplyAt,
-              noReplyStartedAt: metadata.noReplyStartedAt,
-              workflowStatus: metadata.workflowStatus
-            });
+            if (metadata) applyMergedMetadata(target, metadata);
             target.trackingMode = trackingMode;
             target.updatedAt = Date.now();
           }
@@ -4385,23 +4389,9 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     const target = this._ensureReference(seedHeader, seedHeader.folder?.URI || refs[0].sourceInboxURI || "", "conversation");
     const metadata = PIN_MODULES.PinRelated?.mergeMetadata([...refs, target]);
     if (!metadata) throw new ExtensionError("La fusion des métadonnées a échoué.");
-    Object.assign(target, {
-      note: metadata.note,
-      priorityLevel: metadata.priorityLevel,
-      pinnedAt: metadata.pinnedAt,
-      dueAt: metadata.dueAt,
-      reminderAt: metadata.reminderAt,
-      followUpAt: metadata.followUpAt,
-      snoozeUntil: metadata.snoozeUntil,
-      groupId: metadata.groupId,
-      caseId: metadata.caseId,
-      noReplyTracking: metadata.noReplyTracking,
-      noReplyAt: metadata.noReplyAt,
-      noReplyStartedAt: metadata.noReplyStartedAt,
-      workflowStatus: metadata.workflowStatus,
-      trackingMode: "conversation",
-      updatedAt: Date.now()
-    });
+    applyMergedMetadata(target, metadata);
+    target.trackingMode = "conversation";
+    target.updatedAt = Date.now();
     const linked = refs.find(ref => ref.calendarItemId);
     if (linked && !target.calendarItemId) {
       target.calendarId = linked.calendarId;
@@ -5465,6 +5455,22 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       dialog.showModal(); dialog.querySelector(".pin-mails-editor-note").focus();
     };
 
+    const panelCounts = entries => {
+      const unread = entries.filter(entry => entry.hdr && !(entry.hdr.flags & Ci.nsMsgMessageFlags.Read)).length;
+      const overdue = entries.filter(entry => !entry.ref.completedAt && entry.ref.dueAt && entry.ref.dueAt < Date.now()).length;
+      return {unread, overdue};
+    };
+
+    const dialogFinisher = (dialog, resolve) => {
+      let resolved = false;
+      return value => {
+        if (resolved) return;
+        resolved = true;
+        resolve(value);
+        dialog.remove();
+      };
+    };
+
     const createGroupDialog = () => {
       if (groupDialog?.isConnected) return groupDialog;
       groupDialog = createNode("dialog", "pin-mails-group-dialog");
@@ -5693,13 +5699,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         form.append(title, explanation, ...(compatible.length ? [label] : []), schedule, error, actions);
         dialog.appendChild(form);
         document.body.appendChild(dialog);
-        let resolved = false;
-        const finish = value => {
-          if (resolved) return;
-          resolved = true;
-          resolve(value);
-          dialog.remove();
-        };
+        const finish = dialogFinisher(dialog, resolve);
         cancel.addEventListener("click", () => { dialog.close(); finish(""); });
         if (compatible.length) select.addEventListener("change", validate);
         for (const input of [startInput, endInput, dueInput].filter(Boolean)) input.addEventListener("input", validate);
@@ -5767,8 +5767,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
           confirm.disabled = !valid;
           return valid;
         };
-        let resolved = false;
-        const finish = value => { if (resolved) return; resolved = true; resolve(value); dialog.remove(); };
+        const finish = dialogFinisher(dialog, resolve);
         cancel.addEventListener("click", () => { dialog.close(); finish(null); });
         stop.addEventListener("click", () => { dialog.close(); finish({enabled:false}); });
         preset.addEventListener("change", validate); custom.addEventListener("input", validate);
@@ -6512,8 +6511,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       section.style.setProperty("--pin-account-color", color);
       const header = createNode("div", kind === "custom" ? "pin-mails-custom-group-header" : (kind === "smart" ? "pin-mails-smart-group-header" : "pin-mails-account-header"));
       header.append(createNode("span", "pin-mails-account-dot"), createNode("span", "pin-mails-account-name", name));
-      const unread = entries.filter(entry => entry.hdr && !(entry.hdr.flags & Ci.nsMsgMessageFlags.Read)).length;
-      const overdue = entries.filter(entry => !entry.ref.completedAt && entry.ref.dueAt && entry.ref.dueAt < Date.now()).length;
+      const {unread, overdue} = panelCounts(entries);
       header.appendChild(createNode("span", "pin-mails-group-count", `${entries.length}${unread ? ` · ${t("panelUnreadCount", {count: unread})}` : ""}${overdue ? ` · ${t("panelOverdueCount", {count: overdue})}` : ""}`));
       section.appendChild(header);
       for (const entry of entries) section.appendChild(createCard(entry));
@@ -6590,8 +6588,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       renderPanelReminders(allEntries);
       const stats = {
         total: allEntries.length,
-        unread: allEntries.filter(entry => entry.hdr && !(entry.hdr.flags & Ci.nsMsgMessageFlags.Read)).length,
-        overdue: allEntries.filter(entry => !entry.ref.completedAt && entry.ref.dueAt && entry.ref.dueAt < Date.now()).length,
+        ...panelCounts(allEntries),
         completed: allEntries.filter(entry => entry.ref.completedAt).length
       };
       panel.querySelector(".pin-mails-count").textContent = String(stats.total);
