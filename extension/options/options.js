@@ -4,6 +4,19 @@ const PinSettings = globalThis.PinSettings;
 const startup = globalThis.MailPinOptionsStartup;
 
 let configuration = null;
+const removedCaseIds = new Set();
+const removedTemplateIds = new Set();
+
+function draftError(error, fallback) {
+  const keys = {
+    MAILPIN_STALE_DRAFT: "draftConflict",
+    MAILPIN_DISABLED: "draftDisabled",
+    MAILPIN_CASE_IN_VIEW: "draftCaseInView",
+    MAILPIN_INVALID_LIST: "draftInvalidList"
+  };
+  const key = Object.keys(keys).find(code => String(error?.message).includes(code));
+  return key ? msg(keys[key]) : failureMessage(fallback, error);
+}
 let configurationReady = false;
 let refreshSettingsNavigation = null;
 let saveInFlight = false;
@@ -1001,19 +1014,36 @@ function renderCases(){
             : msg(type.value === "event" ? "dynamicNoEventCalendar" : "dynamicNoTaskCalendar"));
         }
         const result = await withBusy(event.currentTarget, msg("dynamicCalendarBusy"), async () => {
-          await messenger.pinInbox.updateCase(item.id, item);
+          await messenger.pinInbox.updateCase(item.id, {...item, entityRevision: configuration.entityRevision});
           return messenger.pinInbox.createCaseCalendarItem(item.id,type.value,calendar.value);
         });
         item.calendarItemId = result.itemId || item.calendarItemId || "";
         item.calendarId = result.calendarId || item.calendarId || "";
+        // Advance only for this calendar write. Keep concurrent edits detectable.
+        const after = await messenger.pinInbox.getConfiguration();
+        const others = config => persistenceSnapshot({...config, cases: config.cases.filter(entry => entry.id !== item.id)});
+        const written = after.cases.find(entry => entry.id === item.id);
+        const fields = ["name", "color", "note", "status", "dueAt", "calendarId", "calendarItemId"];
+        if (!written || fields.some(key => written[key] !== item[key]) || others(after) !== others(configuration)) {
+          throw new Error("MAILPIN_STALE_DRAFT");
+        }
+        configuration.cases = after.cases;
+        configuration.entityRevision = after.entityRevision;
         renderCases();
         setStatus(msg(result.updated ? "dynamicCaseSynchronized" : "dynamicCaseCreated", [calendarLabel(result.calendarId || calendar.value), msg(result.itemType === "event" ? "event" : "task"), new Date(item.dueAt).toLocaleString()]),"success");
       } catch (error) {
-        setStatus(failureMessage("calendarWriteFailed", error), "error");
+        setStatus(draftError(error, "calendarWriteFailed"), "error");
       }
     });
     const[up,down]=moveButtons(cases,index,renderCases);
-    const remove=removeButton(()=>{cases.splice(index,1);renderCases();renderRules();renderTemplates();});
+    const remove = removeButton(() => {
+      if (item.calendarItemId && !confirm(msg("detachCaseCalendar"))) return;
+      if (configuration.cases?.some(saved => saved.id === item.id)) removedCaseIds.add(item.id);
+      cases.splice(index, 1);
+      renderCases();
+      renderRules();
+      renderTemplates();
+    });
     const head=node("div","case-editor-head");
     const identity=node("div","case-editor-identity");
     identity.append(entityField("dynamicTitle",name,"dynamicCaseTitleHelp"),entityField("dynamicColor",color));
@@ -1045,7 +1075,12 @@ function renderTemplates(){
     const sync=()=>Object.assign(item,{name:name.value.slice(0,120),groupId:group.value,caseId:caseSelect.value,priorityLevel:priority.value,workflowStatus:status.value,dueOffsetDays:Number(due.value)||0,followUpDelayDays:Number(follow.value)||0,reminderLeadMinutes:Number(lead.value)||0,recurrenceRule:recurrence.value,recurrenceInterval:Number(interval.value)||1,notePrefix:note.value.slice(0,500)});
     for(const control of[name,group,caseSelect,priority,status,due,follow,lead,recurrence,interval,note])control.addEventListener("input",sync);
     const[up,down]=moveButtons(templates,index,renderTemplates);
-    const remove=removeButton(()=>{templates.splice(index,1);renderTemplates();renderRules();});
+    const remove = removeButton(() => {
+      if (configuration.templates?.some(saved => saved.id === item.id)) removedTemplateIds.add(item.id);
+      templates.splice(index, 1);
+      renderTemplates();
+      renderRules();
+    });
     const head=node("div","template-editor-head");
     const nameField=entityField("dynamicName",name,"dynamicTemplateNameHelp");nameField.classList.add("template-name-field");
     const actions=node("div","entity-actions");actions.append(up,down,remove);head.append(nameField,actions);
@@ -1481,6 +1516,8 @@ async function applyConfiguration(config) {
     if (entry.dependency) control.dataset.settingDependency = entry.dependency;
   }
   renderShortcuts(config.shortcuts || {"toggle-pin-selected": config.shortcut || "Alt+P"});
+  removedCaseIds.clear();
+  removedTemplateIds.clear();
   groups = (config.groups || []).map(item => ({...item}));
   rules = (config.rules || []).map(item => ({...item}));
   cases = (config.cases || []).map(item => ({...item}));
@@ -1623,6 +1660,9 @@ async function saveAll(event = null) {
     const config = await withBusy(submitter, msg("settingsSaveBusy"), async () => {
       const requested = {
         settings: collectSettings(),
+        entityRevision: configuration.entityRevision,
+        removedCaseIds: [...removedCaseIds],
+        removedTemplateIds: [...removedTemplateIds],
         groups,
         rules,
         cases,
@@ -1656,7 +1696,7 @@ async function saveAll(event = null) {
     await applyConfiguration(config);
     setStatus(msg("settingsSaved"), "success");
   } catch (error) {
-    setStatus(failureMessage("settingsSaveFailed", error), "error");
+    setStatus(draftError(error, "settingsSaveFailed"), "error");
   } finally {
     saveInFlight = false;
     syncSaveControls();

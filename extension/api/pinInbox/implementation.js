@@ -1762,11 +1762,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         updateSavedView: ready((viewId, details) => this._updateSavedView(viewId, details || {})),
         deleteSavedView: ready(viewId => this._deleteSavedView(viewId)),
         syncTags: ready(stableKeys => this._syncTags(stableKeys || [])),
-        createCase: ready(details => this._createCase(details || {})),
         updateCase: ready((caseId, details) => this._updateCase(caseId, details || {})),
-        deleteCase: ready(caseId => this._deleteCase(caseId)),
-        createTemplate: ready(details => this._createTemplate(details || {})),
-        updateTemplate: ready((templateId, details) => this._updateTemplate(templateId, details || {})),
         applyTemplate: ready((stableKeys, templateId) => this._applyTemplate(stableKeys, templateId)),
         syncCalendarLinks: ready(() => this._syncCalendarLinks(true))
       }
@@ -2124,12 +2120,100 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     return accounts;
   }
 
+  _entityRevision() {
+    // Include changes made outside Options (dashboard, calendar sync, undo).
+    const {cases, templates, caseOrder, groups, rules} = this._data;
+    const snapshot = JSON.stringify([cases, templates, caseOrder, groups, rules, this._settings.enableCases, this._settings.enableTemplates]);
+    if (snapshot !== this._entitySnapshot) {
+      this._entitySnapshot = snapshot;
+      this._entityVersion = (this._entityVersion || 0) + 1;
+    }
+    return this._entityVersion;
+  }
+
+  _prepareEntities(configuration, settings) {
+    // Thunderbird supplies null for omitted optional schema properties.
+    const {cases, templates} = configuration;
+    const removedCaseIds = configuration.removedCaseIds ?? [];
+    const removedTemplateIds = configuration.removedTemplateIds ?? [];
+    if (cases == null && templates == null && !removedCaseIds.length && !removedTemplateIds.length) return null;
+    if (configuration.entityRevision !== this._entityRevision()) throw new ExtensionError("MAILPIN_STALE_DRAFT");
+
+    const prepare = (list, current, removed, limit, enabled, normalize) => {
+      const byId = new Map(current.map(item => [item.id, item]));
+      const deletions = new Set(removed);
+      if (list == null && !deletions.size) return {items: current, deletions};
+      if (!Array.isArray(list) || list.length > limit || deletions.size !== removed.length ||
+          removed.some(id => !byId.has(id))) throw new ExtensionError("MAILPIN_INVALID_LIST");
+      const seen = new Set();
+      const items = [];
+      for (const patch of list) {
+        const id = patch?.id;
+        if (typeof id !== "string" || !/^[a-z0-9_-]{1,64}$/i.test(id) || !isSafeRecordKey(id, 64) ||
+            seen.has(id) || deletions.has(id)) throw new ExtensionError("MAILPIN_INVALID_LIST");
+        const previous = byId.get(id);
+        if (!previous && !enabled) throw new ExtensionError("MAILPIN_DISABLED");
+        // A list defines membership. Within it, omitted fields retain their value.
+        const details = {...previous, ...patch, id};
+        if (normalize === normalizeCase) {
+          if (!COLOR_RE.test(String(details.color || ""))) {
+            details.color = nextDefaultColor([...(configuration.groups || this._data.groups), ...items]);
+          }
+          // Options cannot forge or change an Agenda association.
+          details.calendarItemId = previous?.calendarItemId;
+          if (previous?.calendarItemId) {
+            details.calendarId = previous.calendarId;
+            details.calendarItemType = previous.calendarItemType;
+          }
+        }
+        const item = normalize(details, items.length);
+        if (!item || item.id !== id) throw new ExtensionError("MAILPIN_INVALID_LIST");
+        seen.add(id);
+        items.push(item);
+      }
+      if (current.some(item => !seen.has(item.id) && !deletions.has(item.id))) throw new ExtensionError("MAILPIN_INVALID_LIST");
+      return {items, deletions};
+    };
+
+    const nextCases = prepare(cases, this._data.cases, removedCaseIds, MAX_CASES, settings.enableCases, normalizeCase);
+    const nextTemplates = prepare(templates, this._data.templates, removedTemplateIds, MAX_TEMPLATES, settings.enableTemplates, normalizeTemplate);
+    if (this._data.savedViews.some(view => nextCases.deletions.has(view.caseId))) {
+      throw new ExtensionError("MAILPIN_CASE_IN_VIEW");
+    }
+    return {cases: nextCases, templates: nextTemplates};
+  }
+
+  _applyEntities({cases, templates}) {
+    if (cases.items !== this._data.cases) this._data.caseOrder = cases.items.map(item => item.id);
+    this._data.cases = cases.items;
+    this._data.templates = templates.items;
+    for (const ref of Object.values(this._data.refs)) {
+      if (cases.deletions.has(ref.caseId)) ref.caseId = "";
+      if (templates.deletions.has(ref.templateId)) ref.templateId = "";
+    }
+    for (const item of templates.items) {
+      if (cases.deletions.has(item.caseId)) item.caseId = "";
+    }
+    for (const rule of this._data.rules) {
+      if (cases.deletions.has(rule.caseId)) {
+        rule.caseId = "";
+        if (rule.action === "case") rule.enabled = false;
+      }
+      if (templates.deletions.has(rule.templateId)) {
+        rule.templateId = "";
+        if (rule.action === "template") rule.enabled = false;
+      }
+    }
+    this._saveData("entities");
+  }
+
   _getConfiguration() {
     const refs = Object.values(this._data.refs);
     const now = Date.now();
     const broken = refs.filter(ref => ref.missingSince).length;
     return {
       settings: clone(this._settings),
+      entityRevision: this._entityRevision(),
       recommendedSettings: PIN_MODULES.PinSettings.defaults(),
       settingsSchema: PIN_MODULES.PinSettings.describe(),
       groups: clone(this._data.groups),
@@ -2166,12 +2250,13 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     if (!configuration || typeof configuration !== "object") {
       throw new ExtensionError("Configuration invalide.");
     }
+    const nextSettings = configuration.settings ? normalizeSettings({...this._settings, ...configuration.settings}) : this._settings;
+    const entities = this._prepareEntities(configuration, nextSettings);
     this._pushUndo("Modification des paramètres");
     const previousPinMode = this._settings.pinMode;
     const previousTagSync = Boolean(this._settings.enableThunderbirdTagSync);
     if (configuration.settings) {
       const currentBackupDirectory = this._settings.backupDirectory || "";
-      const nextSettings = normalizeSettings({...this._settings, ...configuration.settings});
       if (!previousTagSync && nextSettings.enableThunderbirdTagSync) this._ensureMailPinTags();
       this._settings = nextSettings;
       // Arbitrary filesystem paths are not accepted through page JavaScript.
@@ -2190,21 +2275,9 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     }
     if (Array.isArray(configuration.rules)) {
       this._data.rules = configuration.rules.slice(0, MAX_RULES).map(normalizeRule).filter(Boolean);
-      this._saveData("rules");
+      if (!entities) this._saveData("rules");
     }
-    if (Array.isArray(configuration.cases)) {
-      this._data.cases = configuration.cases.slice(0, MAX_CASES).map(normalizeCase).filter(Boolean);
-      this._data.caseOrder = this._data.cases.map(item => item.id);
-      const ids = new Set(this._data.caseOrder);
-      for (const ref of Object.values(this._data.refs)) if (ref.caseId && !ids.has(ref.caseId)) ref.caseId = "";
-      this._saveData("cases");
-    }
-    if (Array.isArray(configuration.templates)) {
-      this._data.templates = configuration.templates.slice(0, MAX_TEMPLATES).map(normalizeTemplate).filter(Boolean);
-      const ids = new Set(this._data.templates.map(item => item.id));
-      for (const ref of Object.values(this._data.refs)) if (ref.templateId && !ids.has(ref.templateId)) ref.templateId = "";
-      this._saveData("templates");
-    }
+    if (entities) this._applyEntities(entities);
     if (Array.isArray(configuration.groups)) {
       const normalized = [];
       const seen = new Set();
@@ -2658,6 +2731,9 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
   }
 
   _updateCase(caseId, details = {}) {
+    if (details.entityRevision != null && details.entityRevision !== this._entityRevision()) {
+      throw new ExtensionError("MAILPIN_STALE_DRAFT");
+    }
     assertStructuredInput(details, "Affaire", {maxBytes: 64 * 1024, maxNodes: 1000});
     caseId = boundedText(caseId, 64);
     const index=(this._data.cases||[]).findIndex(item=>item.id===String(caseId));

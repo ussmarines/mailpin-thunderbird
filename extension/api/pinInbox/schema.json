@@ -414,17 +414,6 @@
         ]
       },
       {
-        "name": "createCase",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "details",
-            "$ref": "CaseDetails"
-          }
-        ]
-      },
-      {
         "name": "updateCase",
         "type": "function",
         "async": true,
@@ -437,45 +426,6 @@
           {
             "name": "details",
             "$ref": "CaseDetails"
-          }
-        ]
-      },
-      {
-        "name": "deleteCase",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "caseId",
-            "type": "string",
-            "maxLength": 512
-          }
-        ]
-      },
-      {
-        "name": "createTemplate",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "details",
-            "$ref": "TemplateDetails"
-          }
-        ]
-      },
-      {
-        "name": "updateTemplate",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "templateId",
-            "type": "string",
-            "maxLength": 512
-          },
-          {
-            "name": "details",
-            "$ref": "TemplateDetails"
           }
         ]
       },
@@ -630,6 +580,28 @@
             },
             "optional": true,
             "maxItems": 200
+          },
+          "entityRevision": {
+            "type": "integer",
+            "optional": true
+          },
+          "removedCaseIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "optional": true,
+            "maxItems": 200
+          },
+          "removedTemplateIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "optional": true,
+            "maxItems": 100
           },
           "cases": {
             "type": "array",
@@ -912,6 +884,15 @@
         "id": "CaseDetails",
         "type": "object",
         "properties": {
+          "entityRevision": {
+            "type": "integer",
+            "optional": true
+          },
+          "calendarItemType": {
+            "type": "string",
+            "optional": true,
+            "maxLength": 16
+          },
           "id": {
             "type": "string",
             "optional": true
@@ -957,71 +938,6 @@
             "type": "string",
             "optional": true,
             "maxLength": 1024
-          }
-        }
-      },
-      {
-        "id": "TemplateDetails",
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "optional": true
-          },
-          "name": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 120
-          },
-          "groupId": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 64
-          },
-          "caseId": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 64
-          },
-          "priorityLevel": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 32
-          },
-          "workflowStatus": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 32
-          },
-          "dueOffsetDays": {
-            "type": "number",
-            "optional": true
-          },
-          "reminderLeadMinutes": {
-            "type": "number",
-            "optional": true
-          },
-          "followUpDelayDays": {
-            "type": "number",
-            "optional": true
-          },
-          "recurrenceRule": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 32
-          },
-          "recurrenceInterval": {
-            "type": "number",
-            "optional": true
-          },
-          "notePrefix": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 500
-          },
-          "updatedAt": {
-            "type": "number",
-            "optional": true
           }
         }
       },

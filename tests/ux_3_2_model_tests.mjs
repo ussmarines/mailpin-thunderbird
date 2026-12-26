@@ -15,7 +15,7 @@ const prefix = "x".repeat(2048);
 const full = prefix.repeat(2);
 assert.deepEqual([...context.PinBulk.normalizeKeys([prefix, full, full])], [prefix, full]);
 assert.throws(() => context.PinBulk.normalizeKeys([prefix, full + "x"]));
-for (const [durationMs, expected] of [[undefined, 3600000], [0, 60000], [-1, 60000], [1e12, 30 * 86400000]]) {
+for (const [durationMs, expected] of [[null, 3600000], [undefined, 3600000], [0, 60000], [-1, 60000], [1e12, 30 * 86400000]]) {
   assert.equal(context.PinBulk.normalizeOptions("snooze", {durationMs}).durationMs, expected);
 }
 

@@ -51,8 +51,7 @@ required_api = {
     "getCalendars", "createCaseCalendarItem",
     "runCompatibilityCheck", "checkStorageIntegrity", "runBackup",
     "getBackupStatus", "chooseBackupDirectory", "simulateRules", "clearRuleLog",
-    "getHistory", "createCase", "updateCase", "deleteCase",
-    "createTemplate", "updateTemplate", "applyTemplate", "syncCalendarLinks"
+    "getHistory", "updateCase", "applyTemplate", "syncCalendarLinks"
 }
 assert required_api <= names, sorted(required_api - names)
 assert "onDashboardRequested" in events
