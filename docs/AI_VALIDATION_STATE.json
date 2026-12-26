@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-26T11:32:41Z",
+  "recorded_at": "2026-12-26T11:43:47Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -234,6 +234,37 @@
         "tests/test_data_integrity_guards.py",
         "tests/test_pre_store_manual_findings_1_5_4.py",
         "tests/test_security_hardening_3_2_4.py"
+      ]
+    },
+    {
+      "id": "obsolete-icons",
+      "result": "success",
+      "validated_commit": "890f22d7890fea74d1dfd096c608702cdbae36d9",
+      "working_tree_patch_id": "3d457a5519a565338242fafb3c8b42ca5f3e901b",
+      "validated_at": "2026-12-26T11:43:47Z",
+      "command": "npm run ci, XPI comparison, four Chromium scenarios and Thunderbird real_smoke.py",
+      "environment": {
+        "os": "Windows",
+        "thunderbird": "162.0",
+        "geckodriver": "0.37.1"
+      },
+      "invalidates_on": [
+        "extension/**",
+        "scripts/**",
+        "tests/**",
+        "package.json",
+        ".github/**"
+      ],
+      "evidence": {
+        "kind": "local-runtime-and-regression",
+        "scope": "The only XPI changes are the two deleted SVGs. All 50 remaining entries are identical to the baseline. Four browser scenarios and Thunderbird smoke passed.",
+        "limits": "Disposable profiles and synthetic data only. Remote providers excluded."
+      },
+      "patch_scope": [
+        "extension/icons/conversation.svg",
+        "extension/icons/pin.svg",
+        "tests/static_checks.py",
+        "tests/test_build_reproducible.py"
       ]
     }
   ]

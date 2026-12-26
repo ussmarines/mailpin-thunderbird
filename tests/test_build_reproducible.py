@@ -26,6 +26,13 @@ with tempfile.TemporaryDirectory() as directory:
     with zipfile.ZipFile(first) as archive:
         assert all(info.create_system == 3 for info in archive.infolist())
         names = set(archive.namelist())
+        retired_icons = {"icons/pin.svg", "icons/conversation.svg"}
+        assert not names & retired_icons
+        for name in names:
+            if name.endswith((".css", ".html", ".js", ".json")):
+                contents = archive.read(name)
+                for icon in retired_icons:
+                    assert icon.encode() not in contents, (name, icon)
         assert not any(name.endswith("AGENTS.md") for name in names)
         assert sum(name == "manifest.json" for name in names) == 1
         assert sum(name == "options/options.html" for name in names) == 1
