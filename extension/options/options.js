@@ -228,6 +228,10 @@ async function fetchConfigurationWithRetry(attempts = 1) {
   throw lastError || new Error("La configuration MailPin est indisponible.");
 }
 
+function writeTextControl(control, value) {
+  control.value = String(value ?? "");
+}
+
 const CONTROL_CODECS = Object.freeze({
   boolean: Object.freeze({
     read: control => Boolean(control.checked),
@@ -235,7 +239,7 @@ const CONTROL_CODECS = Object.freeze({
   }),
   string: Object.freeze({
     read: control => String(control.value || ""),
-    write: (control, value) => { control.value = String(value ?? ""); }
+    write: writeTextControl
   }),
   number: Object.freeze({
     read: (control, context) => readFiniteControlNumber(context.entry.id, context.settings[context.entry.key]),
@@ -247,7 +251,7 @@ const CONTROL_CODECS = Object.freeze({
   }),
   preserved: Object.freeze({
     read: (_control, context) => context.settings[context.entry.key],
-    write: (control, value) => { control.value = String(value ?? ""); }
+    write: writeTextControl
   }),
   accountColors: Object.freeze({
     read: () => Object.fromEntries([...accountControls].map(([key, input]) => [key, input.value])),

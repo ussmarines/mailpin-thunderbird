@@ -1,6 +1,6 @@
 # Registre des bugs MailPin
 
-Version source : **1.7.15**
+Version source : **1.8.0**
 
 Dernière release publique : **1.7.15**
 

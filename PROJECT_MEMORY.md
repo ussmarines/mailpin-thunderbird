@@ -1,8 +1,8 @@
 # Mémoire opérationnelle — MailPin
 
-> Version source : **1.7.15**
+> Version source : **1.8.0**
 > Dernière release publique : **1.7.15**
-> Branche : `main` ; MailPin 1.7.15 publiée
+> MailPin 1.8.0 candidate pour Thunderbird 153.0 à 162.*
 > Extension ID : `ussmarines.mailpin@addons.thunderbird.net`
 
 ## Résumé
@@ -81,11 +81,11 @@ La compatibilité Thunderbird 157 a été démontrée sur la candidate `565f5657
 
 ## État technique courant
 
-- source : 1.7.15 publiée ; dernière release publique : 1.7.15 ;
-- Thunderbird : 153.0 à 162.* déclaré ; smoke réel Linux 162.0 PASS sur la cible publiée ;
+- source 1.8.0 candidate, dernière release publique 1.7.15
+- compatibilité déclarée de Thunderbird 153.0 à 162.*
 - permission WebExtension : `menus` uniquement ; schémas SQLite 5, settings 8, data 7 ;
-- aucun changement métier, migration, permission, dépendance runtime ou réseau ;
-- QA Linux/Windows, smoke réel Thunderbird 162.0, CodeQL et publication PASS sur SHA exact ; digests contrôlés.
+- historique, édition des vues et actions groupées, sans migration ni permission supplémentaire
+- vérifications et limites dans `VALIDATION_REPORT_1.8.0.md`.
 
 ## Commandes obligatoires
 

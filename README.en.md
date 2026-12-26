@@ -7,7 +7,7 @@
 
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
 ![Release](https://img.shields.io/badge/release-v1.7.15-4F7F75)
-![Source](https://img.shields.io/badge/release-v1.7.15-3D536B)
+![Source](https://img.shields.io/badge/candidate-v1.8.0-3D536B)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--162.x-3D536B)
 ![License](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
 </div>
@@ -25,11 +25,11 @@ MailPin turns important email into actionable follow-up **without replacing Thun
 
 ## Brand & interface
 
-Release **1.7.15** supports Thunderbird 162.0 after real automated Linux Thunderbird smoke on the published target. No permission, schema, storage, runtime dependency or network changes.
+MailPin 1.8.0 adds paginated history, full history export and editing for saved views. It targets Thunderbird 153.0–162.*. See the [validation report](VALIDATION_REPORT_1.8.0.md).
 
 ## Compatibility
 
-- **Source version:** `1.7.15` — published
+- **Source version:** `1.8.0` — candidate
 - **Latest public release:** `1.7.15`
 - **Thunderbird:** `153.0` to `162.*`
 - **Format:** MailExtension Manifest V3
@@ -37,7 +37,7 @@ Release **1.7.15** supports Thunderbird 162.0 after real automated Linux Thunder
 - **Public ID:** `ussmarines.mailpin@addons.thunderbird.net`
 - **Add-ons for Thunderbird listing:** [MailPin](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/) — the ATN submission/review cycle remains separate from the GitHub release
 
-MailPin uses a privileged Thunderbird Experiment for `about:3pane`, local SQLite and selected Messages/Tags/Calendar integration behind `PinCompatibility`. The published Git target passed QA, CodeQL and real Thunderbird 162.0 smoke; details and untested platforms are in [the validation report](VALIDATION_REPORT_1.7.15.md).
+MailPin uses a privileged Thunderbird Experiment for `about:3pane`, local SQLite and selected Messages/Tags/Calendar integration behind `PinCompatibility`.
 
 ## Install
 
@@ -61,8 +61,8 @@ npm run ci
 
 Reproducible outputs from the published source:
 
-- `dist/MailPin_v1.7.15.xpi`
-- `dist/MailPin_GitHub_Repository_v1.7.15.zip`
+- `dist/MailPin_v1.8.0.xpi`
+- `dist/MailPin_GitHub_Repository_v1.8.0.zip`
 - `dist/SHA256SUMS.txt`
 
 ## Privacy & security
@@ -71,8 +71,8 @@ MailPin has no runtime network call, telemetry, advertising or remote code. Full
 
 - [Privacy](PRIVACY.md)
 - [Security](SECURITY.md)
-- [Source security audit 1.7.15 ](SECURITY_AUDIT_1.7.15.md)
-- [Source validation report 1.7.15 ](VALIDATION_REPORT_1.7.15.md)
+- [Source security audit 1.8.0 ](SECURITY_AUDIT_1.8.0.md)
+- [Source validation report 1.8.0 ](VALIDATION_REPORT_1.8.0.md)
 - [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
 ## Documentation & support
@@ -89,5 +89,3 @@ Maintained by [ussmarines](https://github.com/ussmarines). [PayPal](https://payp
 ## License
 
 MailPin is distributed under the **MailPin Source-Available License 1.1**. See [LICENSE](LICENSE).
-
-Release 1.7.15 supports Thunderbird 153.0–162.*. Real Linux Thunderbird 162.0 smoke, QA, CodeQL and release workflow passed on the exact published target. Remote providers, macOS and interactive Windows runtime remain separate validations. See [validation and remaining limits](VALIDATION_REPORT_1.7.15.md).

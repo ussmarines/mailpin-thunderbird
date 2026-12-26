@@ -17,7 +17,6 @@
   --accent-soft: var(--mp-brand-subtle);
   --accent-soft-hover: var(--mp-brand-subtle-hover);
   --secondary-foreground: var(--mp-secondary-foreground);
-  --secondary-soft: var(--mp-secondary-subtle);
   --success: var(--mp-color-success-foreground);
   --success-soft: var(--mp-color-success-background);
   --success-border: var(--mp-color-success-stroke);

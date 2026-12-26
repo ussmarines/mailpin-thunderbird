@@ -9,7 +9,7 @@
 
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
 ![Release](https://img.shields.io/badge/release-v1.7.15-4F7F75)
-![Source](https://img.shields.io/badge/release-v1.7.15-3D536B)
+![Source](https://img.shields.io/badge/candidate-v1.8.0-3D536B)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--162.x-3D536B)
 ![Licence](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
 </div>
@@ -27,11 +27,11 @@ MailPin transforme les e-mails importants en suivi actionnable **sans remplacer 
 
 ## Interface
 
-La release **1.7.15** prend en charge Thunderbird 162.0 après un smoke automatisé réel sous Linux, QA et CodeQL PASS sur le commit publié. Permissions, schémas, stockage et runtime inchangés.
+MailPin 1.8.0 permet de parcourir et d’exporter l’historique et de modifier les vues enregistrées. Compatibilité déclarée de Thunderbird 153.0 à 162.*.
 
 ## Compatibilité
 
-- **Version source :** `1.7.15` — publiée
+- **Version source :** `1.8.0` — candidate
 - **Dernière release publique :** `1.7.15`
 - **Thunderbird :** `153.0` à `162.*`
 - **Format :** MailExtension Manifest V3
@@ -39,7 +39,7 @@ La release **1.7.15** prend en charge Thunderbird 162.0 après un smoke automati
 - **ID public :** `ussmarines.mailpin@addons.thunderbird.net`
 - **Fiche Add-ons for Thunderbird :** [MailPin](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/) — le cycle de soumission/revue ATN reste distinct de la release GitHub
 
-MailPin utilise une API Experiment privilégiée pour `about:3pane`, SQLite local et certaines fonctions Messages/Tags/Agenda derrière `PinCompatibility`. QA, CodeQL et smoke réel Thunderbird 162.0 PASS sur la cible publiée (voir [le rapport](VALIDATION_REPORT_1.7.15.md)).
+MailPin utilise une API Experiment privilégiée pour `about:3pane`, SQLite local et certaines fonctions Messages/Tags/Agenda derrière `PinCompatibility`.
 
 ## Installation
 
@@ -63,8 +63,8 @@ npm run ci
 
 Livrables reproductibles de la source publiée :
 
-- `dist/MailPin_v1.7.15.xpi`
-- `dist/MailPin_GitHub_Repository_v1.7.15.zip`
+- `dist/MailPin_v1.8.0.xpi`
+- `dist/MailPin_GitHub_Repository_v1.8.0.zip`
 - `dist/SHA256SUMS.txt`
 
 ## Confidentialité & sécurité
@@ -73,8 +73,8 @@ MailPin ne contient aucun appel réseau runtime, aucune télémétrie, aucune pu
 
 - [Politique de confidentialité](PRIVACY.md)
 - [Politique de sécurité](SECURITY.md)
-- [Audit sécurité source 1.7.15 ](SECURITY_AUDIT_1.7.15.md)
-- [Rapport de validation source 1.7.15 ](VALIDATION_REPORT_1.7.15.md)
+- [Audit sécurité source 1.8.0 ](SECURITY_AUDIT_1.8.0.md)
+- [Rapport de validation source 1.8.0 ](VALIDATION_REPORT_1.8.0.md)
 - [Limites connues](docs/KNOWN_LIMITATIONS.md)
 
 ## Documentation & support
