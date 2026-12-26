@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "purpose": "Cache machine-readable des dernières preuves de validation réutilisables. Ce fichier ne remplace ni AGENTS.md ni les règles de sécurité et ne doit jamais servir à inventer un test non exécuté.",
-  "recorded_at": "2026-12-26T11:43:47Z",
+  "recorded_at": "2026-12-26T11:47:39Z",
   "baseline": {
     "repository": "ussmarines/mailpin-thunderbird",
     "branch": "main",
@@ -265,6 +265,39 @@
         "extension/icons/pin.svg",
         "tests/static_checks.py",
         "tests/test_build_reproducible.py"
+      ]
+    },
+    {
+      "id": "retire-redundant-api",
+      "result": "success",
+      "validated_commit": "bb036c8432e8b42277ff1243c7cc4ea3042cdba0",
+      "working_tree_patch_id": "d0b93659459dc64ff36bba7a9d20c0e3d5801d42",
+      "validated_at": "2026-12-26T11:47:39Z",
+      "command": "npm run ci, XPI comparison, Chromium flows, security tests and history guard, real_smoke.py",
+      "environment": {
+        "os": "Windows",
+        "thunderbird": "162.0",
+        "geckodriver": "0.37.1"
+      },
+      "invalidates_on": [
+        "extension/**",
+        "scripts/**",
+        "tests/**",
+        "package.json",
+        ".github/**"
+      ],
+      "evidence": {
+        "kind": "local-runtime-and-regression",
+        "scope": "53 exports remain. The only implementation.js changes are seven removed bindings. All 42 UI methods still resolve. Four Chromium scenarios and Thunderbird smoke passed.",
+        "limits": "Disposable profiles and synthetic data only. Remote providers excluded."
+      },
+      "patch_scope": [
+        "extension/api/pinInbox/implementation.js",
+        "extension/api/pinInbox/schema.json",
+        "tests/static_checks.py",
+        "tests/test_api_schema_contract.py",
+        "tests/test_security_hardening_3_2_4.py",
+        "tests/thunderbird/functional_bench.py"
       ]
     }
   ]

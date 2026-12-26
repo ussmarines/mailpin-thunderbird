@@ -838,6 +838,17 @@ const fullFunctional = Boolean(arguments[1]);
   const calendarCreates = [];
   const workflowTransitions = [];
   if (fullFunctional) {
+    for (const name of ["getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
+                        "openReference", "createCalendarItem", "setWorkflowStatus"]) {
+      if (name in messenger.pinInbox) throw new Error("Retired API still exposed: " + name);
+    }
+    const configuration = await messenger.pinInbox.getConfiguration();
+    const diagnostics = await messenger.pinInbox.exportDiagnosticBundle();
+    if (!Array.isArray(configuration.cases) || !Array.isArray(configuration.templates) ||
+        !configuration.performance || !diagnostics.performance || !diagnostics.environment) {
+      throw new Error("Missing cases, templates or diagnostics from the retained APIs");
+    }
+    checks.push("retained-api-contract");
     for (const view of ["today", "list", "kanban", "cases", "review", "history", "health"]) {
       doc.querySelector(`[data-view="${view}"]`).click(); await sleep(300);
       const sectionId = view === "list" ? "items" : view;

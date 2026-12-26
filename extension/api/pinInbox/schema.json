@@ -189,12 +189,6 @@
         ]
       },
       {
-        "name": "getDiagnosticReport",
-        "type": "function",
-        "async": true,
-        "parameters": []
-      },
-      {
         "name": "exportDiagnosticBundle",
         "type": "function",
         "async": true,
@@ -292,18 +286,6 @@
         ]
       },
       {
-        "name": "openReference",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "stableKey",
-            "type": "string",
-            "maxLength": 8192
-          }
-        ]
-      },
-      {
         "name": "performReferenceAction",
         "type": "function",
         "async": true,
@@ -352,35 +334,6 @@
         "parameters": []
       },
       {
-        "name": "createCalendarItem",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "stableKey",
-            "type": "string",
-            "maxLength": 8192
-          },
-          {
-            "name": "itemType",
-            "type": "string",
-            "optional": true,
-            "maxLength": 64
-          },
-          {
-            "name": "calendarId",
-            "type": "string",
-            "optional": true,
-            "maxLength": 512
-          },
-          {
-            "name": "options",
-            "$ref": "ReferenceActionOptions",
-            "optional": true
-          }
-        ]
-      },
-      {
         "name": "createCaseCalendarItem",
         "type": "function",
         "async": true,
@@ -422,12 +375,6 @@
       },
       {
         "name": "runCompatibilityCheck",
-        "type": "function",
-        "async": true,
-        "parameters": []
-      },
-      {
-        "name": "getPerformanceReport",
         "type": "function",
         "async": true,
         "parameters": []
@@ -482,18 +429,6 @@
         "parameters": []
       },
       {
-        "name": "getCases",
-        "type": "function",
-        "async": true,
-        "parameters": []
-      },
-      {
-        "name": "getTemplates",
-        "type": "function",
-        "async": true,
-        "parameters": []
-      },
-      {
         "name": "getHistory",
         "type": "function",
         "async": true,
@@ -501,32 +436,6 @@
           {
             "name": "options",
             "$ref": "HistoryOptions",
-            "optional": true
-          }
-        ]
-      },
-      {
-        "name": "setWorkflowStatus",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "stableKeys",
-            "type": "array",
-            "items": {
-              "type": "string",
-              "maxLength": 8192
-            },
-            "maxItems": 500
-          },
-          {
-            "name": "status",
-            "type": "string",
-            "maxLength": 64
-          },
-          {
-            "name": "options",
-            "$ref": "WorkflowOptions",
             "optional": true
           }
         ]
@@ -1034,25 +943,6 @@
           },
           "limit": {
             "type": "integer",
-            "optional": true
-          }
-        }
-      },
-      {
-        "id": "WorkflowOptions",
-        "type": "object",
-        "properties": {
-          "action": {
-            "type": "string",
-            "optional": true,
-            "maxLength": 64
-          },
-          "followUpAt": {
-            "type": "number",
-            "optional": true
-          },
-          "clearFollowUp": {
-            "type": "boolean",
             "optional": true
           }
         }
