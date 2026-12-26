@@ -62,7 +62,7 @@ required_runtime = [
     "api/pinInbox/modules/workflow.js", "api/pinInbox/modules/rules.js",
     "api/pinInbox/modules/calendar.js", "options/options.html", "options/options.css",
     "options/options-bootstrap.js", "options/options.js", "dashboard/dashboard.html", "dashboard/dashboard.css",
-    "dashboard/dashboard.js", "styles/tokens.css", "styles/pin.css",
+    "dashboard/dashboard.js", "styles/tokens.css", "styles/workspace-base.css", "styles/pin.css",
     "icons/pin-regular.svg", "icons/pin-filled.svg",
     "icons/dashboard.svg", "icons/add.svg", "icons/mailpin-icon.svg",
     "icons/mailpin-icon-mono.svg", "icons/mailpin-icon.svg",
@@ -153,7 +153,9 @@ for html_name in ["options/options.html", "dashboard/dashboard.html"]:
     assert "../styles/theme.js" in html, html_name
     assert "../ui-errors.js" in html, html_name
     assert (EXT / "ui-errors.js").is_file()
-    assert "../styles/tokens.css" in html, html_name
+    page_css = (EXT / html_name).with_suffix(".css").name
+    assert html.index("../styles/tokens.css") < html.index("../styles/workspace-base.css") < html.index(page_css)
+    assert html.index(page_css) < html.index("../styles/workspace.css")
     assert "../icons/mailpin-icon.svg" in html, html_name
 
 theme_bridge = (EXT / "styles/theme.js").read_text(encoding="utf-8")

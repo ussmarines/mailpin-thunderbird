@@ -56,7 +56,7 @@ for element_id in (
     assert f'id="{element_id}"' in dashboard_html, element_id
 assert "function validateCalendarSchedule()" in dashboard_js
 assert "function calendarScheduleOptions()" in dashboard_js
-assert "box-sizing: border-box" in dashboard_css
+assert "* { box-sizing: border-box; }" in (EXT / "styles/workspace-base.css").read_text(encoding="utf-8")
 assert "max-block-size: calc(100dvh - 2rem)" in dashboard_css
 for field in ("startAt", "endAt", "dueAt"):
     assert f"result.{field}" in bulk, field

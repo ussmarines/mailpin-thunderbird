@@ -15,7 +15,10 @@ impl = (ROOT / "extension/api/pinInbox/implementation.js").read_text(encoding="u
 pin_css = (ROOT / "extension/styles/pin.css").read_text(encoding="utf-8")
 options_html = (ROOT / "extension/options/options.html").read_text(encoding="utf-8")
 options_js = (ROOT / "extension/options/options.js").read_text(encoding="utf-8")
-options_css = (ROOT / "extension/options/options.css").read_text(encoding="utf-8")
+options_css = "\n".join(
+    (ROOT / "extension" / sheet).read_text(encoding="utf-8")
+    for sheet in ("styles/workspace-base.css", "options/options.css")
+)
 workspace_css = (ROOT / "extension/styles/workspace.css").read_text(encoding="utf-8")
 tokens_css = (ROOT / "extension/styles/tokens.css").read_text(encoding="utf-8")
 deep_audit = (ROOT / "scripts/deep_audit.py").read_text(encoding="utf-8")

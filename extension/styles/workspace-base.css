@@ -1,0 +1,57 @@
+/* Shared by the dashboard and settings, before page-specific rules. */
+:root {
+  --bg: var(--mp-bg);
+  --surface: var(--mp-surface);
+  --surface-2: var(--mp-surface-alt);
+  --surface-3: var(--mp-color-neutral-background-4);
+  --surface-raised: var(--mp-surface-raised);
+  --text: var(--mp-text);
+  --muted: var(--mp-text-muted);
+  --subtle: var(--mp-text-subtle);
+  --border: var(--mp-border);
+  --border-strong: var(--mp-border-strong);
+  --accent: var(--mp-brand-background);
+  --accent-hover: var(--mp-brand-background-hover);
+  --accent-pressed: var(--mp-brand-background-pressed);
+  --accent-foreground: var(--mp-brand-foreground);
+  --accent-soft: var(--mp-brand-subtle);
+  --accent-soft-hover: var(--mp-brand-subtle-hover);
+  --secondary-foreground: var(--mp-secondary-foreground);
+  --secondary-soft: var(--mp-secondary-subtle);
+  --success: var(--mp-color-success-foreground);
+  --success-soft: var(--mp-color-success-background);
+  --success-border: var(--mp-color-success-stroke);
+  --warning: var(--mp-color-warning-foreground);
+  --warning-soft: var(--mp-color-warning-background);
+  --warning-border: var(--mp-color-warning-stroke);
+  --danger: var(--mp-color-danger-foreground);
+  --danger-soft: var(--mp-color-danger-background);
+  --danger-border: var(--mp-color-danger-stroke);
+  --info: var(--mp-color-info-foreground);
+  --info-soft: var(--mp-color-info-background);
+  --radius-sm: var(--mp-radius-large);
+  --radius: var(--mp-radius-xxlarge);
+  --radius-lg: 16px;
+  --shadow: var(--mp-shadow-16);
+  --control-height: var(--mp-control-height-standard);
+  font: var(--mp-font-size-body)/var(--mp-line-height-body) var(--mp-font-family);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100dvh;
+  color: var(--text);
+  background: var(--bg);
+}
+h1, h2, h3, p { margin-top: 0; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--mp-focus-ring-color); outline-offset: 2px; }
+.brand-mark img { display: block; inline-size: 100%; block-size: 100%; object-fit: contain; }
+.title-line { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+h1 { margin-bottom: .25rem; font-size: 1.75rem; line-height: 1.2; font-weight: 650; letter-spacing: -.025em; }
+.support-button:hover, .support-button:focus-visible { color: var(--text); background: var(--surface-2); }
+.health-issue.warning { border-color: var(--warning-border); border-inline-start-color: var(--warning); }
+.health-issue.critical { border-color: var(--danger-border); border-inline-start-color: var(--danger); }
+.skip-link:focus { translate: 0; }
