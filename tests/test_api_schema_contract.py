@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,6 +10,19 @@ schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))[0]
 
 types = {entry["id"]: entry for entry in schema.get("types", [])}
 functions = {entry["name"]: entry for entry in schema.get("functions", [])}
+
+# Match the Experiment schema against the entry points actually exposed by getAPI.
+retired = {
+    "getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
+    "openReference", "createCalendarItem", "setWorkflowStatus",
+}
+implementation = SCHEMA_PATH.with_name("implementation.js").read_text(encoding="utf-8")
+exports = re.findall(r"^\s+(\w+): ready\(", implementation, re.MULTILINE)
+assert len(exports) == len(set(exports)) == len(schema["functions"])
+assert set(exports) == set(functions), set(exports) ^ set(functions)
+assert retired.isdisjoint(functions)
+assert {"getConfiguration", "getDashboardData", "exportDiagnosticBundle", "performReferenceAction"} <= functions.keys()
+assert "WorkflowOptions" not in types
 
 # A bare object parameter is interpreted as an object with no accepted keys by
 # Thunderbird's schema validator. Every object crossing the Experiment API must
@@ -52,7 +66,6 @@ expectations = {
         "repeatRule", "recurrenceRule", "recurrenceInterval", "followUpAt",
         "reminderLeadMinutes", "snoozeUntil", "clearFollowUp", "action"
     },
-    ("setWorkflowStatus", "options"): {"action", "followUpAt", "clearFollowUp"},
 }
 
 for key, expected in expectations.items():

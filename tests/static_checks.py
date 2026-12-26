@@ -47,11 +47,11 @@ required_api = {
     "getSelectionState", "performSelected", "getConfiguration", "setConfiguration",
     "exportConfiguration", "importConfiguration", "resetConfiguration", "cleanupBroken",
     "rescanPinned", "undoLast", "repairReferences", "resetInterface", "importNativeStars",
-    "getDiagnosticReport", "getDashboardData", "openReference", "performReferenceAction",
-    "getCalendars", "createCalendarItem", "createCaseCalendarItem", "snoozeReminder",
-    "runCompatibilityCheck", "getPerformanceReport", "checkStorageIntegrity", "runBackup",
-    "getBackupStatus", "chooseBackupDirectory", "simulateRules", "clearRuleLog", "getCases",
-    "getTemplates", "getHistory", "setWorkflowStatus", "createCase", "updateCase", "deleteCase",
+    "getDashboardData", "exportDiagnosticBundle", "performReferenceAction",
+    "getCalendars", "createCaseCalendarItem", "snoozeReminder",
+    "runCompatibilityCheck", "checkStorageIntegrity", "runBackup",
+    "getBackupStatus", "chooseBackupDirectory", "simulateRules", "clearRuleLog",
+    "getHistory", "createCase", "updateCase", "deleteCase",
     "createTemplate", "updateTemplate", "deleteTemplate", "applyTemplate", "syncCalendarLinks"
 }
 assert required_api <= names, sorted(required_api - names)
