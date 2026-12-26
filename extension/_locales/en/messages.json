@@ -2662,5 +2662,92 @@
   },
   "ruleBuilderLimits": {
     "message": "Limits"
+  },
+  "histFind": {
+    "message": "Search history"
+  },
+  "histCases": {
+    "message": "All cases"
+  },
+  "histActions": {
+    "message": "All actions"
+  },
+  "histPeriod": {
+    "message": "All dates"
+  },
+  "histWeek": {
+    "message": "Last 7 days"
+  },
+  "histMonth": {
+    "message": "Last 30 days"
+  },
+  "histYear": {
+    "message": "Last 365 days"
+  },
+  "histClear": {
+    "message": "Reset"
+  },
+  "histBack": {
+    "message": "Previous"
+  },
+  "histNext": {
+    "message": "Next"
+  },
+  "histPage": {
+    "message": "$1–$2 of $3"
+  },
+  "histFiltered": {
+    "message": "Filtered results"
+  },
+  "histAll": {
+    "message": "All retained history"
+  },
+  "histExport": {
+    "message": "Export"
+  },
+  "histScope": {
+    "message": "Export scope"
+  },
+  "histFormat": {
+    "message": "File format"
+  },
+  "histError": {
+    "message": "Unable to load history. Refresh the dashboard."
+  },
+  "histLoading": {
+    "message": "Loading history…"
+  },
+  "histAction": {
+    "message": "Action"
+  },
+  "histDates": {
+    "message": "Period"
+  },
+  "histUnknown": {
+    "message": "Missing case · $1"
+  },
+  "histDone": {
+    "message": "Completed"
+  },
+  "histUnpin": {
+    "message": "Unpinned"
+  },
+  "histReply": {
+    "message": "Unpinned after reply"
+  },
+  "histArchive": {
+    "message": "Unpinned after archiving"
+  },
+  "histDeleted": {
+    "message": "Deleted"
+  },
+  "histMerge": {
+    "message": "Merged"
+  },
+  "histRetention": {
+    "message": "Retention ended"
+  },
+  "histExportError": {
+    "message": "Unable to prepare the file."
   }
 }

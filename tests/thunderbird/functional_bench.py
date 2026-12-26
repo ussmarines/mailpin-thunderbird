@@ -318,6 +318,14 @@ const initialPanelScope = arguments[2] === "selectedAccounts" ? "selectedAccount
         {stableKey:ref.stableKey,payload:JSON.stringify(ref),updatedAt:Number(ref.updatedAt)||now}
       );
     }
+    if (volume === 50) {
+      for (let index = 0; index < 530; index++) {
+        const entry = {id:"log-" + index, stableKey:"synthetic-" + index, completedAt:now - 100000 + index,
+          subject:"Journal " + index, author:"Local", caseId:"bench-case-" + (index % 2), action:"completed"};
+        await database.execute("INSERT INTO history(history_id,stable_key,payload,completed_at) VALUES(:id,:key,:payload,:t)",
+          {id:entry.id, key:entry.stableKey, payload:JSON.stringify(entry), t:entry.completedAt});
+      }
+    }
     for (let index = 0; index < groups.length; index++) {
       await database.execute("INSERT INTO groups_data(group_id,payload,sort_order) VALUES(:id,:payload,:sortOrder)", {id:groups[index].id,payload:JSON.stringify(groups[index]),sortOrder:index});
     }
@@ -861,6 +869,15 @@ const fullFunctional = Boolean(arguments[1]);
       try { await save(base, patch); } catch { failed = true; }
       if (!failed) throw new Error("Unsafe configuration accepted");
     };
+    if (expected === 50) {
+      const historyRows = await api.getHistory({search:"Journal", limit:5000});
+      if (historyRows.length !== 530 || historyRows[0].id !== "log-529" ||
+          (await api.getHistory({})).length !== 500 || (await api.getHistory()).length !== 500 ||
+          (await api.getHistory({search:"Journal", caseId:"bench-case-0"})).length !== 265) {
+        throw new Error("History limit, ordering or case filter failed");
+      }
+      checks.push("history-optional-fields");
+    }
     const caseId = "bench-case-revision";
     const templateId = "bench-template-revision";
     const created = await save(configuration, {

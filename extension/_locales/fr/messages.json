@@ -2662,5 +2662,92 @@
   },
   "ruleBuilderLimits": {
     "message": "Limites"
+  },
+  "histFind": {
+    "message": "Rechercher dans l’historique"
+  },
+  "histCases": {
+    "message": "Toutes les affaires"
+  },
+  "histActions": {
+    "message": "Toutes les actions"
+  },
+  "histPeriod": {
+    "message": "Toutes les périodes"
+  },
+  "histWeek": {
+    "message": "7 derniers jours"
+  },
+  "histMonth": {
+    "message": "30 derniers jours"
+  },
+  "histYear": {
+    "message": "365 derniers jours"
+  },
+  "histClear": {
+    "message": "Réinitialiser"
+  },
+  "histBack": {
+    "message": "Précédent"
+  },
+  "histNext": {
+    "message": "Suivant"
+  },
+  "histPage": {
+    "message": "$1 à $2 sur $3"
+  },
+  "histFiltered": {
+    "message": "Résultats filtrés"
+  },
+  "histAll": {
+    "message": "Tout l’historique conservé"
+  },
+  "histExport": {
+    "message": "Exporter"
+  },
+  "histScope": {
+    "message": "Données à exporter"
+  },
+  "histFormat": {
+    "message": "Format du fichier"
+  },
+  "histError": {
+    "message": "Chargement impossible. Actualisez le tableau de bord."
+  },
+  "histLoading": {
+    "message": "Chargement de l’historique…"
+  },
+  "histAction": {
+    "message": "Action"
+  },
+  "histDates": {
+    "message": "Période"
+  },
+  "histUnknown": {
+    "message": "Affaire absente · $1"
+  },
+  "histDone": {
+    "message": "Terminé"
+  },
+  "histUnpin": {
+    "message": "Désépinglage"
+  },
+  "histReply": {
+    "message": "Désépinglage après réponse"
+  },
+  "histArchive": {
+    "message": "Désépinglage après archivage"
+  },
+  "histDeleted": {
+    "message": "Suppression"
+  },
+  "histMerge": {
+    "message": "Fusion"
+  },
+  "histRetention": {
+    "message": "Fin de conservation"
+  },
+  "histExportError": {
+    "message": "Impossible de préparer le fichier."
   }
 }

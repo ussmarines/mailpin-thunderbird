@@ -422,3 +422,12 @@ body[data-loading] .dashboard-shell { opacity: .55; pointer-events: none; }
 .command-item { min-height: 2.75rem; padding: .55rem .75rem; text-align: left; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--text); box-shadow: none; }
 .command-item:hover, .command-item:focus-visible { border-color: var(--mp-brand-stroke); background: var(--accent-soft); color: var(--accent-foreground); }
 .compact-dialog { width: min(34rem, calc(100vw - 2rem)); }
+
+.history-tools, .history-controls { display: flex; flex-wrap: wrap; gap: .65rem; align-items: end; }
+.history-tools label { display: grid; gap: .35rem; min-width: 0; flex: 1 1 10rem; }
+.history-tools label:first-child { flex-basis: 15rem; }
+.history-tools :is(input, select), .history-controls select { min-width: 0; max-width: 100%; }
+.history-controls { align-items: center; }
+#history-count { margin-inline-end: auto; font-variant-numeric: tabular-nums; }
+#history-rows, .history-board { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+#history-rows { display: grid; gap: .5rem; overflow-wrap: anywhere; }

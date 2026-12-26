@@ -2484,7 +2484,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
     assertStructuredInput(options, "Options d’historique", {maxBytes: 64 * 1024, maxNodes: 1000});
     const search = sanitizeSearchText(options.search || "");
     const caseId = String(options.caseId || "");
-    const limit = clampNumber(options.limit, 1, MAX_HISTORY, 500);
+    const limit = clampNumber(options.limit ?? 500, 1, MAX_HISTORY, 500);
     return (this._data.history || []).filter(item => (!caseId || item.caseId === caseId) && (!search || sanitizeSearchText([item.subject,item.author,item.accountName,item.action].join(" ")).includes(search))).slice(-limit).reverse();
   }
 
@@ -4385,7 +4385,7 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
       groups: clone(this._data.groups),
       cases: clone(this._data.cases || []),
       templates: clone(this._data.templates || []),
-      history: this._getHistory({limit: 200, search: options.historySearch !== undefined ? options.historySearch : rawSearch}),
+      history: options.historySearch == null ? [] : this._getHistory({limit: 200, search: options.historySearch}),
       ruleLog: clone((this._data.ruleLog || []).slice(-200).reverse()),
       stats: {
         total: refs.length,
