@@ -1,6 +1,10 @@
-# Plan de test manuel MailPin — 1.7.15
+# Plan de test manuel MailPin — 1.8.0
 
-Utiliser de préférence un profil Thunderbird jetable pour les scénarios destructifs. Le présent plan complète les validations automatisées de la source 1.7.15 ; la dernière release publique est 1.7.15. Aucun contrôle non exécuté ne doit être présenté comme PASS.
+Utiliser de préférence un profil Thunderbird jetable pour les scénarios destructifs. Le présent plan complète les validations automatisées de la source 1.8.0 ; la dernière release publique est 1.7.15. Aucun contrôle non exécuté ne doit être présenté comme PASS.
+
+## Release 1.8.0 — tableau de bord
+
+Sur un profil de test, parcourir plusieurs pages d’historique puis comparer le nombre de lignes exportées au total affiché. Modifier une vue depuis deux onglets et vérifier que le second ne peut pas écraser une modification plus récente. Contrôler aussi les rappels du panneau avec 100 épingles comme seul volume.
 
 ## Release 1.7.15 — Thunderbird 162.0
 

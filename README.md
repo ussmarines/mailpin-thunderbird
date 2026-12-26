@@ -8,7 +8,7 @@
 [![Install from Thunderbird Add-ons](https://img.shields.io/badge/Thunderbird%20Add--ons-Install%20MailPin-0A84FF?logo=thunderbird&logoColor=white)](https://addons.thunderbird.net/en-US/thunderbird/addon/mailpin/)
 [![QA](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ussmarines/mailpin-thunderbird/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/badge/release-v1.7.15-4F7F75)](https://github.com/ussmarines/mailpin-thunderbird/releases/tag/v1.7.15)
-![Source](https://img.shields.io/badge/release-v1.7.15-3D536B)
+![Source](https://img.shields.io/badge/candidate-v1.8.0-3D536B)
 ![Thunderbird](https://img.shields.io/badge/Thunderbird-153.x--162.x-3D536B)
 ![Local first](https://img.shields.io/badge/local--first-no%20telemetry-4F7F75)
 ![License](https://img.shields.io/badge/license-MailPin%20Source--Available%201.1-1A1D21)
@@ -60,7 +60,7 @@ MailPin is aimed at people who use Thunderbird as a working inbox and need more 
 
 ## Compatibility
 
-- **Source version:** `1.7.15` — published
+- **Source version:** `1.8.0` — candidate
 - **Latest public release:** `1.7.15`
 - **Thunderbird:** `153.0` to `162.*`
 - **Extension format:** MailExtension Manifest V3
@@ -68,7 +68,7 @@ MailPin is aimed at people who use Thunderbird as a working inbox and need more 
 - **Public extension ID:** `ussmarines.mailpin@addons.thunderbird.net`
 - **Repository:** https://github.com/ussmarines/mailpin-thunderbird
 
-MailPin 1.7.15 supports Thunderbird 162.0 after QA, CodeQL and real Linux Thunderbird 162.0 runtime smoke on the exact published target. The privileged Experiment, `about:3pane` integration, SQLite and `PinCompatibility` are unchanged. See [the validation report](VALIDATION_REPORT_1.7.15.md).
+MailPin 1.8.0 adds paginated history, full history export and editing for saved views. It targets Thunderbird 153.0–162.*. See the [validation report](VALIDATION_REPORT_1.8.0.md).
 
 ## Privacy & security
 
@@ -76,8 +76,8 @@ MailPin makes **no runtime network calls** and contains no telemetry, advertisin
 
 - [Privacy policy](PRIVACY.md)
 - [Security policy](SECURITY.md)
-- [Security audit — 1.7.15 ](SECURITY_AUDIT_1.7.15.md)
-- [Validation report — 1.7.15 ](VALIDATION_REPORT_1.7.15.md)
+- [Security audit — 1.8.0 ](SECURITY_AUDIT_1.8.0.md)
+- [Validation report — 1.8.0 ](VALIDATION_REPORT_1.8.0.md)
 - [Known limitations](docs/KNOWN_LIMITATIONS.md)
 
 ## Build from source
@@ -90,8 +90,8 @@ npm run ci
 
 Reproducible outputs from the published source:
 
-- `dist/MailPin_v1.7.15.xpi`
-- `dist/MailPin_GitHub_Repository_v1.7.15.zip`
+- `dist/MailPin_v1.8.0.xpi`
+- `dist/MailPin_GitHub_Repository_v1.8.0.zip`
 - `dist/SHA256SUMS.txt`
 
 ## Documentation
@@ -111,5 +111,3 @@ MailPin is maintained by [ussmarines](https://github.com/ussmarines). Contributi
 ## License
 
 MailPin is distributed under the **MailPin Source-Available License 1.1**. See [LICENSE](LICENSE).
-
-Release 1.7.15 supports Thunderbird 153.0–162.*. Real Linux Thunderbird 162.0 smoke, QA, CodeQL and release workflow passed on the exact published target. Remote providers, macOS and interactive Windows runtime remain separate validations. See [validation and remaining limits](VALIDATION_REPORT_1.7.15.md).

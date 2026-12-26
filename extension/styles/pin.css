@@ -4,8 +4,6 @@
 
 :root {
   --pin-mails-accent: var(--mp-brand-foreground);
-  --pin-mails-accent-hover: var(--mp-brand-foreground-hover);
-  --pin-mails-accent-pressed: var(--mp-brand-background-pressed);
   --pin-mails-muted-icon: var(--mp-text-muted);
   --pin-mails-hover-icon: var(--mp-brand);
   --pin-mails-hover-bg: var(--mp-brand-subtle);

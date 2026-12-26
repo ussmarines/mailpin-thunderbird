@@ -59,7 +59,7 @@ assert "scrollAfter !== scrollBefore" in HARNESS
 
 # Runtime-sensitive changes are checked on PRs and again after integration on main;
 # manual dispatch remains available for explicit reruns. Thunderbird 162.0 is
-# the release-candidate runtime gate for MailPin 1.7.15.
+# the release-candidate runtime gate for MailPin.
 assert "workflow_dispatch:" in WORKFLOW
 assert re.search(r"branches:\s*\n\s*- main", WORKFLOW)
 assert "pull_request:" in WORKFLOW

@@ -1,5 +1,13 @@
 # Journal des modifications
 
+## 1.8.0 — Historique et vues enregistrées
+
+- Consultez l’historique par pages depuis le tableau de bord et exportez l’ensemble des résultats.
+- Modifiez une vue enregistrée sans la recréer. MailPin détecte les modifications concurrentes pour éviter d’écraser une version plus récente.
+- Les rappels prennent moins de place dans le panneau Thunderbird. La mise en veille conserve les identifiants longs des messages.
+- Les relances sans réponse et les modèles utilisent désormais les mêmes actions dans le tableau de bord et dans les tests. Le nettoyage de l’API conserve les fonctions métier.
+- Thunderbird 153.0 à 162.*. Aucune nouvelle permission, dépendance embarquée ou migration de stockage.
+
 ## 1.7.15 — compatibilité Thunderbird 162 (9 décembre 2026)
 
 - relève la borne supérieure déclarée de `161.*` à `162.*`, minimum `153.0` inchangé ;

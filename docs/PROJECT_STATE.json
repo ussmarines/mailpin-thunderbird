@@ -2,7 +2,7 @@
   "format": "mailperch-project-state",
   "version": 1,
   "project": "MailPin — Email Follow-up & Productivity",
-  "extensionVersion": "1.7.15",
+  "extensionVersion": "1.8.0",
   "baseGitHub": {
     "branch": "main",
     "commit": "7c0b2a4091bde1c8a59a1fa523730768a8ef9acf",
@@ -100,9 +100,9 @@
     ],
     "runtimeWorkflow": ".github/workflows/thunderbird-smoke.yml",
     "runtimeScript": "tests/thunderbird/real_smoke.py",
-    "browserStatus": "MailPin 1.7.15 published for Thunderbird 153.0–162.*. Automated real Thunderbird 162.0 Linux smoke PASS on exact published target; remote provider, macOS, interactive Windows and cold-start limits remain separate.",
-    "runtimeStatus": "PR #98 cca02007f022537a0ee31f0fe7d44d47b12d2bb6: QA 48366436938, smoke 48366436727, CodeQL 48366430028 PASS. Main target 7c0b2a4091bde1c8a59a1fa523730768a8ef9acf: QA 48366706657, smoke 48366706475, CodeQL 48366707180 PASS. Release 48366968912 PASS; GitHub asset digests match validated builds."
+    "browserStatus": "MailPin 1.8.0 candidate for Thunderbird 153.0–162.*. See VALIDATION_REPORT_1.8.0.md.",
+    "runtimeStatus": "Use commit-specific workflow results and docs/AI_VALIDATION_STATE.json. Synthetic profiles do not establish provider compatibility."
   },
   "latestPublicVersion": "1.7.15",
-  "releaseStatus": "published"
+  "releaseStatus": "candidate"
 }
