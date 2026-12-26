@@ -848,11 +848,11 @@ const fullFunctional = Boolean(arguments[1]);
   if (fullFunctional) {
     for (const name of ["getCases", "getTemplates", "getDiagnosticReport", "getPerformanceReport",
                         "openReference", "createCalendarItem", "setWorkflowStatus",
-                        "importConfiguration", "deleteTemplate", "snoozeReminder",
+                        "importConfiguration", "deleteTemplate", "setNoReplyTracking", "applyTemplate", "snoozeReminder",
                         "createCase", "createTemplate", "updateTemplate", "deleteCase"]) {
       if (name in messenger.pinInbox) throw new Error("Retired API still exposed: " + name);
     }
-    for (const name of ["previewImport", "restoreConfiguration", "setConfiguration", "applyTemplate"]) {
+    for (const name of ["previewImport", "restoreConfiguration", "setConfiguration", "performReferenceAction"]) {
       if (typeof messenger.pinInbox[name] !== "function") throw new Error("Missing retained API: " + name);
     }
     const configuration = await messenger.pinInbox.getConfiguration();
@@ -1049,7 +1049,7 @@ const fullFunctional = Boolean(arguments[1]);
     workflowTransitions.push({status:workflowItem.workflowStatus,followUpAt:workflowItem.followUpAt});
 
     const noReplyAt = Date.now() + 3 * 86_400_000;
-    await messenger.pinInbox.setNoReplyTracking([workflowKey], {enabled:true,at:noReplyAt});
+    await messenger.pinInbox.performReferenceAction([workflowKey], "trackNoReply", {at:noReplyAt});
     await messenger.pinInbox.performReferenceAction([workflowKey], "active", {});
     workflowData = await messenger.pinInbox.getDashboardData({view:"list",filter:"all",smartView:"all",useSmartView:false});
     workflowItem = workflowData.items.find(item => item.stableKey === workflowKey);
@@ -1058,7 +1058,7 @@ const fullFunctional = Boolean(arguments[1]);
     }
     workflowTransitions.push({status:workflowItem.workflowStatus,noReplyTracking:workflowItem.noReplyTracking});
 
-    await messenger.pinInbox.setNoReplyTracking([workflowKey], {enabled:true,at:noReplyAt});
+    await messenger.pinInbox.performReferenceAction([workflowKey], "trackNoReply", {at:noReplyAt});
     await messenger.pinInbox.performReferenceAction([workflowKey], "complete", {});
     workflowData = await messenger.pinInbox.getDashboardData({view:"list",filter:"all",smartView:"all",useSmartView:false});
     workflowItem = workflowData.items.find(item => item.stableKey === workflowKey);
@@ -1067,8 +1067,8 @@ const fullFunctional = Boolean(arguments[1]);
     }
     workflowTransitions.push({status:workflowItem.workflowStatus,followUpAt:workflowItem.followUpAt,noReplyTracking:workflowItem.noReplyTracking});
 
-    await messenger.pinInbox.setNoReplyTracking([workflowKey], {enabled:true,at:noReplyAt});
-    await messenger.pinInbox.applyTemplate([workflowKey], "bench-template-0");
+    await messenger.pinInbox.performReferenceAction([workflowKey], "trackNoReply", {at:noReplyAt});
+    await messenger.pinInbox.performReferenceAction([workflowKey], "template", {templateId:"bench-template-0"});
     workflowData = await messenger.pinInbox.getDashboardData({view:"list",filter:"all",smartView:"all",useSmartView:false});
     workflowItem = workflowData.items.find(item => item.stableKey === workflowKey);
     if (workflowItem?.workflowStatus !== "active" || workflowItem.completedAt || workflowItem.waitingSince || workflowItem.noReplyTracking || workflowItem.noReplyAt || workflowItem.noReplyStartedAt || workflowItem.noReplyBaselineMessageId) {

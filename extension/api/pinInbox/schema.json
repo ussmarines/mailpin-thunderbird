@@ -242,27 +242,6 @@
         ]
       },
       {
-        "name": "setNoReplyTracking",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "stableKeys",
-            "type": "array",
-            "items": {
-              "type": "string",
-              "maxLength": 8192
-            },
-            "maxItems": 500
-          },
-          {
-            "name": "options",
-            "$ref": "NoReplyOptions",
-            "optional": true
-          }
-        ]
-      },
-      {
         "name": "getDashboardData",
         "type": "function",
         "async": true,
@@ -426,27 +405,6 @@
           {
             "name": "details",
             "$ref": "CaseDetails"
-          }
-        ]
-      },
-      {
-        "name": "applyTemplate",
-        "type": "function",
-        "async": true,
-        "parameters": [
-          {
-            "name": "stableKeys",
-            "type": "array",
-            "items": {
-              "type": "string",
-              "maxLength": 8192
-            },
-            "maxItems": 500
-          },
-          {
-            "name": "templateId",
-            "type": "string",
-            "maxLength": 512
           }
         ]
       },
@@ -953,28 +911,6 @@
             },
             "optional": true,
             "maxItems": 50
-          }
-        }
-      },
-      {
-        "id": "NoReplyOptions",
-        "type": "object",
-        "properties": {
-          "enabled": {
-            "type": "boolean",
-            "optional": true
-          },
-          "days": {
-            "type": "number",
-            "optional": true
-          },
-          "at": {
-            "type": "number",
-            "optional": true
-          },
-          "keepWaiting": {
-            "type": "boolean",
-            "optional": true
           }
         }
       },

@@ -1761,7 +1761,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         runProviderCompatibilityCheck: ready(() => this._runProviderCompatibilityCheck()),
         previewImport: ready(configuration => this._previewImport(configuration)),
         restoreConfiguration: ready((configuration, strategy) => this._restoreConfiguration(configuration, strategy || "replace")),
-        setNoReplyTracking: ready((stableKeys, options) => this._setNoReplyTracking(stableKeys, options || {})),
         getDashboardData: ready(options => this._getDashboardData(options || {})),
         performReferenceAction: ready((stableKeys, action, options) => this._performReferenceAction(stableKeys, action, options || {})),
         mergeRelatedReferences: ready(stableKeys => this._mergeRelatedReferences(stableKeys)),
@@ -1781,7 +1780,6 @@ var pinInbox = class extends ExtensionCommon.ExtensionAPI {
         deleteSavedView: ready(viewId => this._deleteSavedView(viewId)),
         syncTags: ready(stableKeys => this._syncTags(stableKeys || [])),
         updateCase: ready((caseId, details) => this._updateCase(caseId, details || {})),
-        applyTemplate: ready((stableKeys, templateId) => this._applyTemplate(stableKeys, templateId)),
         syncCalendarLinks: ready(() => this._syncCalendarLinks(true))
       }
     };
